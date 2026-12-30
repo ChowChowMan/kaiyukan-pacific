@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1b21"><title>太平洋 · 水槽 | 大阪海游馆</title><style>
+:root{color-scheme:dark;--base:#0b191e;--ink:#edf1e8;--muted:#adc2bf;--mint:#a8d8cf;--line:#345058;--amber:#e1b58b;font-family:"Avenir Next","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-weight:450}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overscroll-behavior:none;overflow:hidden}body{background:var(--base);color:var(--ink)}button,a{font:inherit}button{color:inherit;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:4px}button[disabled]{cursor:default}#shell{display:flex;height:100%;height:100dvh;flex-direction:column}header{height:58px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(15px,3vw,54px);border-bottom:1px solid #355058;background:#0b1b20;z-index:2}.brand,.tools,.word,.iconbutton,.stage-caption,.stations,.titleline,.viewinfo,.hand{display:flex;align-items:center}.brand{gap:13px;min-width:0}.brandmark{width:29px;height:31px;position:relative;overflow:hidden;border:1.4px solid #a8d8cf;border-radius:14px 14px 5px 5px;color:#a8d8cf}.brandmark:before,.brandmark:after{content:'';position:absolute;width:39px;height:16px;border:1.4px solid;border-radius:50%;left:-7px;transform:rotate(-19deg)}.brandmark:before{top:12px}.brandmark:after{top:17px}.name{font-family:"Songti SC","Noto Serif CJK SC","Yu Mincho",serif;letter-spacing:.13em;font-size:20px;font-weight:650}.word{gap:16px}.word small{font-size:10px;font-weight:550;color:#bdd0cd;letter-spacing:.16em;line-height:1.35;border-left:1px solid #476066;padding-left:16px}.tools{gap:20px}.iconbutton{gap:8px;padding:8px 0;font-size:12px;color:#d1e4df;white-space:nowrap}.iconbutton:hover,.iconbutton[aria-pressed=true]{color:#ffcd99}.ico{height:16px;width:16px;display:inline-grid;place-items:center;flex:none;color:currentColor}.ico.book{border:1.4px solid;border-radius:2px;position:relative;width:16px;height:12px}.book:after{content:'';height:100%;border-left:1px solid;position:absolute;left:46%;top:0}.sun{font:19px/1 Georgia,serif}.full{background:linear-gradient(currentColor,currentColor) left top/5px 1.5px no-repeat,linear-gradient(currentColor,currentColor) left top/1.5px 5px no-repeat,linear-gradient(currentColor,currentColor) right top/5px 1.5px no-repeat,linear-gradient(currentColor,currentColor) right top/1.5px 5px no-repeat,linear-gradient(currentColor,currentColor) left bottom/5px 1.5px no-repeat,linear-gradient(currentColor,currentColor) left bottom/1.5px 5px no-repeat,linear-gradient(currentColor,currentColor) right bottom/5px 1.5px no-repeat,linear-gradient(currentColor,currentColor) right bottom/1.5px 5px no-repeat}
+#stage{position:relative;flex:1;min-height:0;isolation:isolate;overflow:hidden;background:#183e4b}#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#stage canvas:active{cursor:grabbing}.stage-caption{position:absolute;left:clamp(13px,3vw,54px);bottom:16px;gap:10px;font-size:11px;letter-spacing:.055em;text-shadow:0 1px 4px #000,0 1px 10px #000;pointer-events:none;color:#e4efec}.stage-caption:before{content:'';width:22px;height:1px;background:#c5e6dc}.hand{position:absolute;right:clamp(13px,3vw,54px);bottom:16px;font-size:10px;letter-spacing:.08em;color:#d4ded9;text-shadow:0 1px 5px #000,0 1px 8px #000;pointer-events:none}#stage:after{content:'';pointer-events:none;position:absolute;inset:77% 0 0;background:linear-gradient(transparent,#06121873);z-index:-1}#stage canvas{z-index:-2}footer{flex:0 0 auto;min-height:96px;border-top:1px solid #365158;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px clamp(15px,3vw,54px) max(14px,env(safe-area-inset-bottom));background:linear-gradient(115deg,#112930,#0b1d23 65%,#10282e)}.titleline{gap:13px}.titleline h1{font-family:"Songti SC","STSong","Yu Mincho",serif;font-weight:500;letter-spacing:.07em;font-size:clamp(26px,3vw,43px);margin:0;line-height:1.12}.titleline em{font:italic clamp(15px,1.7vw,23px)/1.1 Georgia,"Times New Roman",serif;color:#badbd2}.metadata{margin:6px 0 0;font-size:10px;letter-spacing:.08em;color:#a4c4be}.stations{gap:4px;padding:4px;border:1px solid #38575d;border-radius:5px;background:#0a1a20}.station{padding:9px 12px;min-height:35px;border-radius:2px;display:flex;gap:6px;align-items:center;font-size:12px;color:#b6cdc9;white-space:nowrap}.station i{font-style:normal;font-size:10px;letter-spacing:.06em;font-weight:650;color:#91aaa9}.station[aria-pressed=true]{background:#d6e6d9;color:#132a2d}.station[aria-pressed=true] i{color:#346062}.station:hover:not([aria-pressed=true]){background:#1c363c;color:white}.transport{display:flex;gap:10px;align-items:center}.round{width:34px;height:34px;border:1px solid #496166;border-radius:100%;display:grid;place-items:center;color:#e0eae5}.round:hover{background:#24434a}.pause{height:11px;width:9px;border-left:3px solid;border-right:3px solid}.play{display:block;border-left:9px solid;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;width:0;height:0;transform:translateX(1px)}.reset{font:20px/1 Georgia}.divider{height:20px;border-left:1px solid #3c555a}.guide{margin:auto;max-height:min(84dvh,740px);width:min(600px,calc(100vw - 28px));border:1px solid #54717a;border-radius:4px;color:var(--ink);background:#10252b;background:linear-gradient(147deg,#17383f,#0c2027 80%);padding:0;box-shadow:0 22px 95px #0009}.guide::backdrop{background:#031219a6;backdrop-filter:blur(4px)}.dlg-top{position:sticky;top:0;background:#143037;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3d5658;padding:16px 25px;z-index:1}.dlg-top h2{margin:0;font:500 23px "Songti SC",serif;letter-spacing:.1em}.close{width:32px;height:32px;font-size:23px}.guide-content{padding:3px 25px 24px;font-size:13px;line-height:1.75;color:#ccdbd5}.guide h3{font-size:14px;color:#f6f4e9;margin:17px 0 5px}.guide p{margin:6px 0 10px}.guide a{color:#b4e6d8;text-decoration-color:#769995;text-underline-offset:3px}.guide dl{display:grid;grid-template-columns:58px auto;gap:7px 14px}.guide dt{color:#9fd4c5}.guide dd{margin:0}.stats{display:flex;gap:9px;border-block:1px solid #3b5458;margin:15px 0;padding:10px 0}.stats>div{flex:1}.stats b{display:block;font:500 23px Georgia;color:#e9f3e7}.stats span{font-size:10px;color:#99b8b4}.vision{width:100%;height:82px;display:block;}#notice{position:absolute;inset:0;margin:0;display:grid;place-content:center;background:#0b222a;color:var(--ink);text-align:center;padding:16px;z-index:3;font-size:14px}#notice[hidden]{display:none}#sceneTag{position:absolute;top:17px;left:clamp(13px,3vw,54px);z-index:1;color:#e7ece2;text-shadow:0 1px 4px #06141d;line-height:1.36;font-size:11px;letter-spacing:.08em;pointer-events:none}#sceneTag:empty{display:none}.clean header,.clean footer,.clean .stage-caption,.clean .hand,.clean #sceneTag{display:none}#cleanReturn{display:none}.clean #cleanReturn{display:block;position:absolute;top:13px;right:13px;opacity:0;color:white;background:#182e35ab;border-radius:4px;padding:7px 12px}.clean #cleanReturn:hover,.clean #cleanReturn:focus-visible,.clean #stage:hover #cleanReturn{opacity:.7}body.export #cleanReturn{display:none!important}.key{font-family:ui-monospace,monospace;color:#ebf5ef}.guide-nav{display:flex;gap:14px;flex-wrap:wrap}.reduced{pointer-events:none}.keybar{font-size:11px;color:#99aba9}noscript{position:fixed;inset:0;z-index:20;background:#10262d;display:grid;place-content:center}
+@media(max-width:1020px){.titleline{display:block}.titleline em{font-size:15px}.titleline h1{display:inline-block;font-size:30px;margin-right:8px}.station{padding:8px}.transport{gap:6px}footer{gap:10px}.tools{gap:15px}}@media(max-width:790px){header{height:49px}.station{padding:7px 8px;font-size:11px}.station i{font-size:9px}.titleline em{display:none}.titleline h1{font-size:27px}.metadata{font-size:9px}.transport{gap:6px}.round{height:30px;width:30px}.word small{font-size:8px}.hand{display:none}footer{min-height:82px}}@media(max-width:640px){header{padding-inline:14px}.brand{gap:9px}.name{font-size:18px}.word{gap:9px}.word small{padding-left:9px}.brandmark{width:25px;height:28px}.tools{gap:14px}.tools .wide{display:none}.iconbutton{min-height:40px}.stage-caption{bottom:11px}footer{display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:11px 12px max(11px,env(safe-area-inset-bottom))}.titleline{display:flex}.titleline h1{font-size:25px}.titleline em{display:inline;font-size:15px}.metadata{margin-top:3px}.stations{order:3;grid-column:1/-1;justify-content:space-between}.station{padding:8px 5px;min-height:33px;gap:4px;flex:1;justify-content:center}.transport{justify-self:end}.guide-content{padding:0 18px 18px}.dlg-top{padding:10px 17px}.stage-caption:before{width:14px}}@media (max-height:510px) and (min-width:600px){header{height:38px}footer{min-height:56px;padding-block:6px}.titleline h1{font-size:23px}.titleline em,.metadata{display:none}.stage-caption{bottom:7px}.hand{bottom:7px}.guide{max-height:94dvh}}
+.atlaslink{gap:7px;color:#cbe6d8}.atlaslink b{border:1px solid #49615c;font:11px ui-monospace,monospace;border-radius:11px;padding:1px 7px;color:#d9c6a9}.atlas-lines{font:24px/1 Georgia}.atlas{width:min(790px,calc(100vw - 24px));max-height:92dvh;border-color:#526c68}.atlas-head{position:sticky;top:0;background:#153237;height:auto;min-height:69px;padding:15px 24px;align-items:center;z-index:2;border-bottom:1px solid #43605e}.atlas-head small,.trackhead span{color:#b5c7af;letter-spacing:.19em;font-size:9px}.atlas-head h2{margin:3px 0 0;font:500 25px 'Songti SC',serif;letter-spacing:.1em}.closeAtlas{font-size:27px;padding:2px 6px}.atlas-inner{padding:15px 24px 12px}.atlas-search{display:flex;align-items:center;gap:10px;border:1px solid #46655f;padding:7px 12px;border-radius:4px;background:#0c2227}.atlas-search label{font-size:12px;color:#a8c0b3}.atlas-search input{background:none;border:0;outline:none;font:inherit;font-size:13px;flex:1;min-width:0;color:#f2f2de}.atlas-search input::placeholder{color:#9aac9f}.atlas-filter{padding:5px 10px;border:1px solid #385854;border-radius:15px;font-size:11px;color:#c0d5c7}.atlas-filter[aria-pressed=true]{background:#d6e7d6;color:#153134}.atlas nav{display:flex;gap:6px;margin:12px 0}#plates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.plate{display:flex;flex-direction:column;min-width:0;text-align:left;background:linear-gradient(160deg,#214348,#182f35);border:1px solid #3b5a58;border-radius:4px;padding:0 11px 8px}.plate:hover,.plate:focus-visible{border-color:#b1cbbb;background:#284b4d}.plate-art{height:62px;position:relative;width:100%;display:flex;align-items:center;justify-content:center}.plate-no{position:absolute;top:6px;left:-3px;font:9px ui-monospace,monospace;letter-spacing:.12em;color:#aac0ae}.spec-photo{height:100%;max-width:100%;object-fit:contain}.spec-photo:not([src]){visibility:hidden}.plate-title{font-size:13px;font-weight:550;line-height:1.4}.plate-latin{font:italic 11px/1.4 Georgia,serif;color:#b0c6bb;overflow-wrap:anywhere}.atlas-pages{display:flex;align-items:center;justify-content:space-between;margin:12px 0 5px;font-size:11px;color:#bfd0c3}.atlas-pages button{border:1px solid #385853;border-radius:3px;padding:5px 8px}.atlas-pages button:disabled{opacity:.32}.atlas-foot{font-size:10px;line-height:1.6;color:#9fb7aa;margin:10px 0 0}.nohits{grid-column:1/-1;text-align:center;font-size:13px;padding:22px}#tracking{position:absolute;z-index:1;left:clamp(12px,3vw,54px);top:15px;width:min(304px,75vw);padding:10px 15px 12px;background:linear-gradient(125deg,#102a30ee,#10292fd9);border-left:2px solid #bcc6a2;border-radius:0 4px 4px 0;box-shadow:0 6px 25px #001c3233}.trackhead,.trackfoot{display:flex;align-items:center;justify-content:space-between}.trackhead button{font:21px/1 system-ui;color:#c0d2c7}#trackTitle{display:block;font:500 19px/1.4 'Songti SC',serif;color:#f1f2e3}#trackLatin{font:italic 11px/1.2 Georgia,serif;color:#b7d0c3}#trackNote{font-size:11px;line-height:1.55;color:#d3e4d8;margin:6px 0}.trackfoot{border-top:1px solid #435e60;padding-top:6px;font-size:11px}.trackfoot button{padding:0;color:#cfdfc5}.trackfoot a{color:#b5c8be;text-decoration:none}.clean #tracking{display:none} @media(max-width:640px){.atlas-lines{display:none}.atlaslink{font-size:11px;gap:4px}.atlaslink b{font-size:9px;padding:0 4px}.tools{gap:9px}.atlas-inner{padding:10px 12px}.atlas-head{padding:10px 13px;min-height:58px}.atlas{max-height:91dvh}#plates{grid-template-columns:repeat(2,1fr);gap:6px}.plate-art{height:45px}.plate-title{font-size:12px}.plate-latin{font-size:10px}.atlas-filter{font-size:10px;padding:4px 6px}#tracking{top:9px;padding:6px 10px;width:230px}#trackNote{font-size:10px}.word small{display:none}} 
+.atlas{width:min(930px,calc(100vw - 24px))}.atlas .plate{padding:0 10px 7px;overflow:hidden}.paired-art{width:calc(100% + 20px);margin:0 -10px 8px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#294148}.paired-art figure{margin:0;position:relative;min-width:0;height:84px;display:flex;align-items:center;justify-content:center}.paired-art .live-fig{background:#081920}.paired-art .model-fig{background:linear-gradient(145deg,#27474d,#182e36)}.paired-art img{display:block;width:100%;height:100%;object-fit:contain}.paired-art .real-photo{background:#0c2026}.paired-art .spec-photo{width:96%;height:93%}.paired-art figcaption{position:absolute;bottom:3px;left:4px;color:#edf2df;padding:1px 4px;background:#081b21c9;border-radius:2px;font-size:9px;font-weight:500;line-height:1.4}.row-heading,.row-counts,.filter-panel,.counts-pair{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%}.inumber{font:9px ui-monospace,monospace;color:#a8b9a8}.row-counts{border-top:1px solid #335353;padding-top:4px;margin-top:5px;font-size:10px;text-align:left;color:#bdcec4}.recorded{color:#e4c28b}.unlisted{color:#9aafa9}.count-method{border-top:1px solid #365451;margin-top:10px;padding:8px 0;font-size:12px;color:#c5d3c8}.count-method summary{cursor:pointer}.count-method p{margin:8px 0 0;font-size:11px;line-height:1.65}.spec-ident{display:grid;grid-template-columns:82px 1fr;gap:11px;margin:4px 0 8px}.spec-ident a{color:#c7d4c7;font-size:9px;text-decoration:none}.spec-ident img{width:82px;height:82px;object-fit:contain;display:block;margin-bottom:3px;border-radius:3px}.spec-ident i{display:block}.counts-pair{border-block:1px solid #416066;justify-content:initial;padding:5px 0;gap:20px}.counts-pair span{font-size:10px;color:#bbc5b6;display:grid;gap:2px}.counts-pair b{font-size:13px;font-weight:580;color:#f0e9d1}#trackEvidence{color:#c2d1ca;font-size:10px;line-height:1.5;margin:6px 0}#trackEvidence a{color:#d1c4a0}#tracking{width:min(350px,75vw);max-height:calc(100% - 52px);overflow:auto}.trackfoot{padding-top:5px}.atlas-head{min-height:64px}@media(max-width:640px){.atlas .plate{padding-inline:7px}.paired-art{width:calc(100% + 14px);margin-inline:-7px}.paired-art figure{height:63px}.row-counts{font-size:9px;gap:3px;flex-wrap:wrap}.filter-panel{flex-wrap:wrap;justify-content:start;gap:4px}.atlas nav{margin:8px 0}.spec-ident{grid-template-columns:54px 1fr;gap:6px}.spec-ident img{width:54px;height:54px}#tracking{width:250px;max-height:39%;padding:6px 10px}#trackNote{margin:4px 0}.counts-pair b{font-size:11px}.count-method{font-size:11px}} 
+.model-fig{background:radial-gradient(ellipse at 48% 48%,#465855 0%,#30413e 45%,#1f302f 100%)!important}.paired-art .spec-photo{height:99%;width:100%}.plate-title{font-family:"Songti SC","Yu Mincho",serif;font-size:15px}.titleline h1{font-weight:540}.guide.atlas{border-radius:5px}#tracking{background:linear-gradient(125deg,rgba(10,29,34,.94),rgba(13,37,41,.89));border-left-color:#ccb995;backdrop-filter:blur(7px)}.atlaslink b{font-variant-numeric:tabular-nums}
+#trackStudio{padding:4px 8px;border:1px solid #90aa99;border-radius:3px;color:#e1e9d6}#trackStudio[aria-pressed=true]{background:#ced9c6;color:#172b29}
+#admission{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% -15%,#124b55,transparent 65%),#07181e;color:#eef3e8;text-align:center}#admission section{width:min(82vw,360px)}#admission small{letter-spacing:.22em;color:#a2c8c6;font:11px Georgia,serif}#admission h2{font:normal 34px/1.6 serif;letter-spacing:.17em;margin:14px 0 27px}#admission progress{width:100%;height:4px;appearance:none;border:0;background:#29434a}#admission progress::-webkit-progress-bar{background:#29434a}#admission progress::-webkit-progress-value{background:#c7ceac;transition:width .18s}#admission p{font-size:13px;letter-spacing:.06em;color:#c0d6d5}#admission button{border:1px solid #a2c8c6;padding:10px 20px;color:inherit;background:none}#admission button[hidden]{display:none}
+#routePanel{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 10px;background:rgba(8,22,25,.91);border:1px solid #94ada755;color:#d6e7e2;z-index:21;font-size:12px;white-space:nowrap}#routePanel button{color:inherit;font-size:14px;min-width:28px;padding:6px}#routePanel button:disabled{opacity:.35}#routeCurtain{position:absolute;inset:0;display:grid;place-items:center;background:#0a1b20;color:#ebebda;letter-spacing:.14em;z-index:24;font:16px serif}#routePanel[hidden],#routeCurtain[hidden],body.clean #routePanel{display:none}#walkRoute{white-space:nowrap;color:inherit;font-size:12px}@media(max-width:680px){#routePanel{gap:2px;padding:4px;font-size:10px}#routePanel button{font-size:12px;padding:4px}}
+/* Tide Studies — a dark exhibition wall and an ivory impression drawn from the same live meshes. */
+body.tidal{--base:#0c181b;--ink:#e7e5db;--line:#405050;--muted:#9ca9a5;background:var(--base)}.tidal #shell>header{height:57px;padding:0 3.1vw;background:#101b1c;border-color:#344040}.tidal .brandmark{transform:scale(.77);color:#d6c297;border-color:currentColor}.tidal .word .name{font-weight:400;letter-spacing:.14em}.tidal .word small{font-size:8px;letter-spacing:.22em;color:#c0c8c1}.tidal .tools{gap:17px}.tidal .learn-open,.tidal .atlaslink{border:0;background:none;font-size:11px;font-weight:500;color:#c1cec4;padding:5px 0}.tidal .atlaslink b,.tidal .atlas-lines{display:none}.tide-choices{display:flex;align-items:center;gap:1px;border:1px solid #53615a;padding:2px;border-radius:3px}.tide-choices button{font-size:11px;padding:5px 10px;border-radius:1px;color:#b0bdb4;letter-spacing:.10em}.tide-choices button[aria-pressed=true]{color:#10231f;background:#d7d9c8}.tidal footer{background:#101b1c;min-height:95px;border-top:1px solid #394746}.tidal .titleline{display:block}.tidal .titleline h1{display:inline-block;margin:4px 10px 0 0;font-size:31px}.tidal .titleline em{font-size:18px;color:#b6c5bf}.tidal .metadata{font-size:9px;letter-spacing:.09em;color:#9baea5}.tidal .stations{border:none;border-radius:0;background:none;gap:7px}.tidal .station{color:#acb8af;border-radius:0;padding:8px 7px;border-bottom:1px solid transparent}.tidal .station[aria-pressed=true]{border-bottom-color:#c4ae87;background:none;color:#eadfc5}.tidal .station[aria-pressed=true] i{color:#d7c59d}.tidal .round{border-color:#41534e}.tidal .stage-caption{font-size:10px;letter-spacing:.12em}.tidal .hand{font-size:9px;color:#c9d0c5}.tidal #filmLegend{position:absolute;top:24px;left:3.2vw;color:#ece6d5;pointer-events:none;text-shadow:0 1px 8px #122024;display:flex;align-items:center;gap:8px;font:9px ui-monospace,monospace;letter-spacing:.16em}.tidal #filmLegend b{font-weight:500;letter-spacing:.28em}.tidal #filmLegend:before{content:'';display:block;background:currentColor;width:20px;height:1px}.tidal #stage:has(#tracking:not([hidden])) #filmLegend,.is-learning #filmLegend,.tidal #filmLegend[hidden],.tidal.clean #filmLegend{display:none}.tidal #tracking,.tidal .learn-dock{border-left:2px solid #c1ab80;background:rgba(12,31,34,.94);box-shadow:none}
+#folioPlate[hidden]{display:none!important}#folioPlate{position:absolute;inset:16px clamp(10px,2.1vw,38px) 17px;pointer-events:none;color:#28413d;border:1px solid rgba(59,76,64,.36);background:linear-gradient(90deg,transparent 0 99.8%,#5b6e6025 99.8%);font-size:12px}#folioPlate:before,#folioPlate:after{content:'+';position:absolute;color:#687267;font:17px/1 Georgia;background:#ebe5cf;padding:1px 3px}#folioPlate:before{left:-8px;top:-9px}#folioPlate:after{right:-8px;bottom:-9px}.folio-heading{position:absolute;top:16px;left:20px}.folio-heading small,.folio-heading b,.folio-label small,.folio-footnote{display:block;font:9px/1.65 ui-monospace,monospace;letter-spacing:.19em}.folio-heading h2{margin:4px 0;font:500 clamp(21px,2.35vw,36px)/1.25 'Songti SC','Yu Mincho',serif;letter-spacing:.10em}.folio-heading b{font-size:10px;color:#865e44}.folio-series{position:absolute;top:19px;right:21px;text-align:right;font:italic 16px Georgia;color:#6a7466}.folio-label{position:absolute;bottom:17px;left:20px;max-width:min(530px,61%)}.folio-label i{font:italic 23px/1.3 Georgia,'Times New Roman',serif;color:#203d37}.folio-label p{font:12px/1.6 'Songti SC',serif;margin:3px 0;color:#334d43}.folio-label small{font-size:9px;letter-spacing:.14em}.folio-buttons{position:absolute;right:18px;bottom:18px;pointer-events:auto;display:flex;gap:4px}.folio-buttons button{border:1px solid #738274;background:#ece6d5d9;color:#29433c;padding:7px 10px;font-size:11px;border-radius:1px}.folio-buttons button:hover,.folio-buttons button:focus-visible{background:#cad3bd}.in-folio #tracking,.in-folio .stage-caption,.in-folio .hand,.in-folio #sceneTag,.in-folio #stage:after,.clean #folioPlate{display:none!important}.in-folio #stage{background:#e8e0c9}.tidal.in-folio .station[aria-pressed=true]{color:#acb8af;border-bottom-color:transparent}.tidal.in-folio #light{opacity:.42}.tidal.clean #stage:after{display:none}
+@media(max-width:780px){.tidal #shell>header{height:49px}.tidal .tools{gap:9px}.tidal .titleline h1{font-size:25px}.tidal .titleline em{font-size:15px}.tidal .stations{gap:2px}.tidal footer{min-height:70px}.folio-label i{font-size:18px}}@media(max-width:640px){.tidal .brand{gap:4px}.tidal .brandmark,.tidal .word small,.tidal .tools .divider,.tidal .titleline:before,.tidal #filmLegend b,.folio-series{display:none}.tidal .tools{gap:8px}.tidal #shell>header{padding:0 10px}.tidal .word .name{font-size:15px;letter-spacing:.03em}.tide-choices button{padding:5px 6px;font-size:10px;letter-spacing:0}.tidal .atlaslink,.tidal .learn-open{font-size:10px}.tidal footer{padding:8px 10px}.tidal .station{padding:5px 3px}.tidal #filmLegend{top:14px;font-size:8px}.folio-label{left:12px;bottom:55px;max-width:calc(100% - 24px)}.folio-label p{font-size:11px}.folio-heading{left:12px;top:10px}.folio-buttons{bottom:10px;right:10px}.folio-buttons button{padding:5px 7px}.tidal #sunText{display:none}.tidal .tools #openGuide{display:none}}@media(max-height:520px){.folio-label p,.folio-series{display:none}.folio-label i{font-size:15px}.folio-heading{top:5px;left:10px}.folio-heading h2{font-size:18px}.folio-heading small{display:none}.folio-label,.folio-buttons{bottom:6px}.tidal #filmLegend{top:5px}}
+
+/* The label describes an installation, not animal or astronomical observations. */
+#astralMark{position:absolute;top:19px;left:clamp(13px,3.2vw,54px);pointer-events:none;font:10px/1.4 ui-monospace,monospace;letter-spacing:.15em;color:#e7d5d5;text-shadow:0 1px 5px #090a18;border-left:2px solid #c5a3b7;padding-left:10px}#astralMark[hidden],.astral-on #filmLegend,.astral-on #stage:has(#tracking:not([hidden])) #astralMark,.clean #astralMark{display:none}.astral-on #shell>header,.astral-on #shell>footer{background:#171824;border-color:#413646}.astral-on .tide-choices{border-color:#695664}.astral-on .tide-choices button[aria-pressed=true]{background:transparent;color:#bfb8c3}.astral-on .tide-choices #astralSwitch[aria-pressed=true]{background:#dfc9d4;color:#30242f}.astral-on .titleline:before{content:'星 海 习 作   /   STELLAR TIDE';color:#cba8b6}.astral-on .station[aria-pressed=true]{border-bottom-color:#c8a4bc}.astral-on .stage-caption:before{background:#dfbac7}@media(max-width:700px){#astralMark{font-size:8px;letter-spacing:.09em;top:12px}.tidal .tools{gap:5px}.tidal .tide-choices button{font-size:10px;padding:5px}.tidal .word .name{font-size:14px}}@media(max-width:400px){.tidal .tools #openGuide,.tidal .word small,.tidal .brandmark{display:none}.tidal #shell>header{padding:0 8px}.tidal .tools{gap:5px}.tidal .learn-open{padding:3px 0}}
+
+/* Pacific Live — reserve the centre of the glass for the animals. */
+body.tidal {--sea:#061722;--foam:#dff5f4;--glint:#83e0db}
+.tidal #shell>header,.tidal #shell>footer {background:var(--sea);border-color:#27404b}
+.tidal .brandmark {color:var(--glint);transform:none}
+.tidal .titleline em {color:#94b4c3}
+.tidal .station[aria-pressed=true],.tidal .station[aria-pressed=true] i {color:var(--glint);border-color:var(--glint)}
+.tidal .round {border-color:#496370;color:var(--foam)}
+.tidal #stage:after {background:linear-gradient(transparent,#02101ded);inset:78% 0 0}
+@media(min-width:800px) and (min-height:530px){
+  .tidal #shell>header {height:62px}
+  .tidal #shell>footer {min-height:80px;padding-block:12px}
+  .tidal .station {font-size:14px;padding:10px 14px}
+  .tidal .station i {font-size:12px}
+  .tidal .hand,.tidal .stage-caption {font-size:12px}
+  .tidal .tools {gap:22px}
+  .tidal .tools button {font-size:13px}
+}
+@media(min-width:800px) and (max-width:1020px){
+  .tidal .titleline em{display:none}
+  .tidal .station{padding:9px}
+}
+body #admission{
+  background:linear-gradient(180deg,#03172855,#0215259c 45%,#020e1dea),
+    url("previews/water.jpg") center / cover no-repeat,#041b29;
+}
+#admission section{width:min(82vw,420px);text-shadow:0 2px 18px #001422}
+#admission h2{font:400 clamp(32px,6vw,60px)/1.35 "Songti SC",SimSun,serif;letter-spacing:.12em;margin:18px 0}
+#admission small{color:#c8eff7}
+#admission progress{height:2px}
+#admission progress::-webkit-progress-value{background:#97efeb}
+#admission p{color:#def3f3}
+#admission .summary{font-size:12px;letter-spacing:.15em;margin:0 0 24px}
+#survey {position:absolute;right:3vw;top:20px;z-index:2;color:#eafafa;display:flex;align-items:flex-end;flex-direction:column;gap:8px;max-height:calc(100% - 40px)}
+#survey[hidden],.clean #survey,.in-folio #survey,#surveyPanel[hidden]{display:none}
+#stage:has(#surveyPanel:not([hidden])) .hand{display:none}
+#surveyToggle {display:flex;align-items:center;gap:9px;flex:none;font-size:13px;letter-spacing:.1em;color:inherit;border:1px solid #a3e5f760;padding:9px 14px;border-radius:24px;background:#031d30bf}
+#surveyToggle:hover,#surveyToggle[aria-expanded=true]{color:#082030;background:#bcf5ef}
+#surveyPanel {width:min(326px,94vw);padding:18px 20px;overflow:auto;background:#061c2af5;border:1px solid #49708080;box-shadow:0 16px 60px #00172850;border-radius:12px;overscroll-behavior:contain}
+#surveyPanel small{color:#8cc5c8;font:11px/1.4 system-ui;letter-spacing:.1em}
+#surveyPanel h2{margin:5px 0;font:normal 23px/1.5 SimSun,serif}
+#surveyPanel p{font:13px/1.7 system-ui;margin:6px 0 10px;color:#c3d9e1}
+#stage #survey canvas{position:static;display:block;cursor:default;width:100%;height:auto;max-height:30vh;object-fit:contain;margin:4px auto 9px;touch-action:auto}
+.surveyRows button{display:flex;align-items:center;justify-content:space-between;color:#e0eff2;width:100%;border-top:1px solid #31505c;padding:9px 4px;font-size:12px}
+.surveyRows button:hover{background:#103544}
+.surveyRows b{color:var(--tag);font-size:16px}
+.surveyRows span{font-variant-numeric:tabular-nums}
+@media(max-height:650px){
+ #survey{top:10px;max-height:calc(100% - 20px)}
+ #surveyPanel{padding:12px}
+ #stage #survey canvas{max-height:25vh}
+}
+@media(max-width:600px){
+ .tidal #shell>header{height:auto;min-height:50px;flex-wrap:wrap;gap:5px;padding-block:7px}
+ .tidal .tools{flex-wrap:wrap;justify-content:space-between;gap:5px}
+ .tidal .tools button{font-size:11px}
+ #surveyToggle{padding:7px 10px;font-size:11px}
+}
+/* Leave the centre of the water uninterrupted. */
+body.ocean{--gold:#efcf98;--paper:#fff8e9;--edge:clamp(22px,4vw,88px);color:var(--paper);font-family:"Microsoft YaHei",sans-serif}
+.ocean #shell>header,.ocean #shell>footer{
+ position:absolute;left:0;right:0;z-index:4;background:none;border:0;padding:0 var(--edge);pointer-events:none;color:var(--paper)
+}
+.ocean #shell>header{top:0;height:94px}
+.ocean #shell>footer{bottom:0;height:112px;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.ocean #shell>header>*,.ocean #shell>footer>*{pointer-events:auto}
+.ocean.clean #shell>footer,.ocean #shell>footer>div:first-of-type,.ocean #stage .hand,.ocean #caption,.ocean #stage #astralMark{display:none}
+.ocean #stage:after{inset:0;background:linear-gradient(180deg,#00131eda,transparent 19%,transparent 70%,#00121edb),linear-gradient(90deg,#00122942,transparent 48%);z-index:-1}
+.ocean .brandmark{width:50px;height:40px;border:0;border-radius:0;color:var(--gold)}
+.ocean .brandmark:before,.ocean .brandmark:after{display:none}
+.ocean .brand{gap:13px}
+.ocean .word{display:grid;gap:4px}
+.ocean .word .name{font:22px SimSun,serif;letter-spacing:.28em}
+.ocean .word small{font:9px Georgia;letter-spacing:.21em;color:#d8e3e2;border:0;padding:0}
+.ocean .word small br{display:none}
+.ocean .word small{font-size:0}
+.ocean .word small:after{content:"K A I Y U K A N";font-size:9px;letter-spacing:.15em}
+.ocean .tools,.ocean .tide-choices{gap:clamp(18px,2.5vw,50px);border:0;background:none}
+.ocean .tools button,.ocean #sceneOpen,.ocean #walkRoute{font-size:14px;font-weight:400;letter-spacing:.08em;border:none;background:none;color:var(--paper);padding:8px 0;text-shadow:0 1px 8px #021d38}
+.ocean .tools button:hover,.ocean #shell button:hover,.ocean #sceneOpen:hover{color:var(--gold)}
+.ocean #stage #survey{top:100px;right:var(--edge);max-height:calc(100% - 212px)}
+.ocean #surveyToggle{border:0;background:#0017284d;color:#ffe8bc;font-size:12px;padding:9px 12px}
+.ocean #surveyPanel{border-radius:4px}
+.ocean #stage #tracking{top:94px;max-height:calc(100% - 208px);overflow:auto}
+.ocean #routePanel{bottom:104px}
+.ocean .stations{grid-column:2;grid-row:1;gap:clamp(8px,1.5vw,32px);padding:0}
+.ocean .station,.ocean .station[aria-pressed=true]{position:relative;border:0;display:flex;flex-direction:column;gap:5px;color:#c5d6dd;font-size:13px;letter-spacing:.12em;padding:10px}
+.ocean .station i{font:16px Georgia;color:inherit}
+.ocean .station[aria-pressed=true],.ocean .station[aria-pressed=true] i{color:var(--gold)}
+.ocean .station[aria-pressed=true]:after{content:'';position:absolute;bottom:-4px;width:20px;height:1px;background:currentColor}
+.ocean .transport{grid-column:3;grid-row:1;justify-self:end;gap:12px}
+.ocean .transport .round{width:39px;height:39px;border-color:#cfebe573;background:transparent}
+.ocean #brush,.ocean #shutter{display:flex;align-items:center;gap:10px;color:var(--paper);font:14px "Microsoft YaHei",sans-serif;letter-spacing:.1em}
+.ocean #brush{grid-column:1;grid-row:1;justify-self:start;padding:12px 0}
+.ocean #brush svg{color:var(--gold);width:28px;height:28px}
+.ocean #shutter{border-radius:30px;border:1px solid #f8dbab99;padding:11px 18px;color:var(--gold);margin-left:6px}
+.ocean #shell #shutter:hover,.ocean #shell #brush[aria-pressed=true]{color:#8fffe9}
+.ocean #stage #ink{z-index:0;pointer-events:none;mix-blend-mode:screen}
+.ocean #stage.inking #ink{pointer-events:auto;cursor:crosshair;z-index:1}
+.exposure-shutter{position:absolute;left:0;top:0;z-index:2;pointer-events:none;width:96px;height:96px}
+.exposure-shutter[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .exposure-shutter circle:last-child{animation:expose-film 3.22s ease-out both}
+ @keyframes expose-film{from{stroke-dasharray:2 48}to{stroke-dasharray:47 3}}
+}
+.inking #survey,#inkNote,.ocean #brush[hidden],.ocean #shutter[hidden]{display:none}
+.inking #inkNote{display:block;position:absolute;bottom:120px;left:50%;transform:translateX(-50%);pointer-events:none;font-size:14px;white-space:nowrap;letter-spacing:.09em;text-shadow:0 1px 4px #000}
+#postcard{overflow:hidden;margin:auto;padding:0;background:none;border:0;max-width:92vw;max-height:94dvh;color:var(--paper)}
+#postcard::backdrop{background:#000e1ed9;backdrop-filter:blur(9px)}
+#postcard img{margin:auto;display:block;max-height:77dvh;max-width:90vw}
+#postcard div{display:flex;gap:10px;min-width:min(355px,89vw);justify-content:space-between;align-items:center;margin-top:18px}
+#postcard a,#postcard button{color:inherit;font:14px sans-serif;text-decoration:none;letter-spacing:.1em}
+#postcard a{color:#002235;background:var(--gold);padding:12px 19px;border-radius:30px}
+.ocean.in-folio #shell>header,.ocean.in-folio #shell>footer{position:relative;background:#071a24;flex-shrink:0;height:72px}
+.ocean #stage:has(#tracking:not([hidden])) #survey{display:none}
+@media(max-width:900px){
+ .ocean .tools,.ocean .tide-choices{gap:14px}
+ .ocean #shell .tools button{font-size:12px}
+ .ocean #shutter span{display:none}
+ .ocean #shutter{padding:9px}
+ .ocean .transport{gap:7px}
+ .ocean .station{padding:6px}
+}
+@media(max-width:700px){
+ body.ocean{--edge:16px}
+ .ocean #shell>header{height:66px;flex-wrap:nowrap}
+ .ocean .brandmark{display:block;width:36px}
+ .ocean .brandmark svg{width:36px}
+ .ocean .word,.ocean .divider{display:none}
+ .ocean .tools,.ocean .tide-choices{gap:10px}
+ .ocean #shell .tools button{font-size:11px;letter-spacing:0}
+ .ocean #shell>footer{height:calc(76px + env(safe-area-inset-bottom));grid-template-columns:1fr auto;grid-template-rows:1fr;padding-bottom:env(safe-area-inset-bottom)}
+ .ocean .stations{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-evenly}
+ .ocean #shell .station{flex:0 0 auto;flex-direction:row;gap:4px;font-size:12px;padding:5px 3px}
+ .ocean .station i{font-size:13px}
+ .ocean .transport{grid-column:2;grid-row:1;display:flex;white-space:nowrap;width:max-content}
+ .ocean #shutter span{display:inline;white-space:nowrap}
+ .ocean #shell #shutter{padding:8px 12px;font-size:12px}
+ .ocean #stage #survey{top:68px;max-height:calc(100% - 208px)}
+ .ocean #stage #tracking{top:66px;bottom:auto;max-height:calc(100% - 202px)}
+ .inking #inkNote{bottom:88px}
+ .ocean.in-folio #shell>footer{height:60px;display:flex;justify-content:center}
+ .ocean.in-folio .transport{display:none}
+}
+@media(max-height:560px){
+ .ocean #shell>header,.ocean #shell>footer{height:58px}
+ .ocean #stage #survey{top:60px;max-height:calc(100% - 122px)}
+ .ocean #routePanel{bottom:66px}
+}
+@media(prefers-reduced-motion:no-preference){#postcard[open] img{animation:print-in .45s ease-out}@keyframes print-in{from{transform:translateY(14px);opacity:0}}}
+body #admission{
+ background:radial-gradient(ellipse at 50% -22%,#257484 0%,#10465b 33%,#05283c 58%,#021424 95%);
+ overflow:auto;padding:24px
+}
+#admission .arrival{display:block;width:100%;margin:18px auto 0;overflow:visible}
+#admission h2{font-size:clamp(34px,5vw,55px);letter-spacing:.23em;text-indent:.23em;margin:12px 0;color:#fff4de}
+#admission .summary{margin-bottom:16px}
+#admission progress::-webkit-progress-value{background:#ffe0a1}
+#admission p[role=status]{font-size:12px;letter-spacing:.12em}
+#admission small{color:#e8d3ae}
+@media(prefers-reduced-motion:no-preference){
+ .arrival .drifter{animation:buoyancy 6s ease-in-out infinite alternate}
+ @keyframes buoyancy{from{transform:translate(-6px,7px)}to{transform:translate(10px,-7px)}}
+}
+@media(max-height:560px){#admission .arrival{width:50%}}
+.ocean #stage #tracking{background:#051e30e8;border-color:#eac98d;padding:20px;backdrop-filter:blur(14px)}
+.ocean #stage #trackTitle{font:normal 21px SimSun,serif;color:var(--paper)}
+.ocean #stage #trackNote,.ocean #stage #trackEvidence{font-size:13px;line-height:1.68}
+.ocean #stage #trackLatin{font:italic 14px Georgia,serif;color:#c9dddb}
+@media(max-width:360px){.ocean .tools,.ocean .tide-choices{gap:6px}.ocean #shell #shutter span{display:none}}
+@media(max-height:560px) and (max-width:700px){.ocean #shell>footer{height:60px}.ocean #stage #tracking{max-height:calc(100% - 178px)}}
+.ocean .inking #inkNote{
+  z-index:2;display:flex;align-items:center;gap:18px;padding:10px 18px;
+  border-radius:30px;background:#02172abc;color:#d9f7f3;
+  font-size:13px;letter-spacing:.07em;line-height:1.6
+}
+#inkNote button{pointer-events:auto;color:var(--gold);padding:3px 0 3px 15px;border-left:1px solid #eac98d55;font-size:14px}
+#inkNote button[hidden]{display:none}
+@media(max-width:620px){
+ .ocean .inking #inkNote{flex-direction:column;gap:2px;border-radius:12px;font-size:12px;max-width:94vw;white-space:normal;text-align:center;width:max-content}
+ #inkNote button{border:0;padding:4px}
+}
+@media(max-height:520px){.ocean .inking #inkNote{bottom:80px}}
+#postcard #edition{color:var(--gold);border:1px solid #eac98d8c;border-radius:24px;padding:10px 16px}
+#postcard #edition:hover{background:#59493380}
+#postcard img{max-height:min(77dvh,calc(94dvh - 72px))}
+@media(max-width:450px){#postcard a,#postcard button{font-size:12px;padding:8px 4px;letter-spacing:0}
+#postcard #edition,#postcard a{padding:10px}#postcard div{gap:4px}}
+
+.ocean .light-actions{grid-column:1;grid-row:1;display:flex;align-items:center;gap:14px;justify-self:start;white-space:nowrap}
+.ocean #clearLight{font:14px system-ui;color:var(--paper);padding:10px 4px}
+.ocean #clearLight[hidden]{display:none}
+@media(max-width:420px){
+ .ocean .light-actions{gap:6px}
+ .ocean #clearLight{font-size:12px}
+ .ocean #shell #brush[aria-pressed=true]{gap:4px;font-size:12px}
+ .ocean #shell:has(#brush[aria-pressed=true]) #shutter span{display:none}
+}
+.scene-open{display:inline-flex;align-items:center;gap:.3em;max-width:12em;font:inherit;color:inherit;background:#142325;border:1px solid #687371;border-radius:4px;padding:.35em .45em;cursor:pointer}
+.scene-open-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scene-open-caret,.scene-open-shuffle{font-size:.8em;opacity:.75}
+#sceneGallery{--gold:#efce91;--line:#94b2c433;--song:Georgia,"Songti SC",SimSun,serif;position:fixed;inset:0;box-sizing:border-box;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0 max(4vw,(100vw - 1640px)/2) 3vh;border:0;color:#f6f3e9;background:radial-gradient(ellipse at 32% 35%,#16354a,transparent 68%),#06121e;text-align:left;overflow:auto;font:14px/1.5 "Microsoft YaHei",sans-serif}
+#sceneGallery[open]{display:flex;flex-direction:column}
+#sceneGallery [hidden]{display:none}
+#sceneGallery button{font:inherit;background:none;border:none;color:#bfd0da;letter-spacing:.04em;cursor:pointer;white-space:nowrap;border-radius:0;padding:8px;box-shadow:none;min-width:0;height:auto}
+#sceneGallery button:hover,#sceneGallery button[aria-pressed=true]{color:var(--gold)}
+#sceneGallery button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.museum-top,.museum-nav,.museum-groups,.scene-gallery-tabs,.museum-actions,.museum-strip{display:flex;align-items:center}
+.museum-top{height:10vh;min-height:64px;flex:none;border-bottom:1px solid var(--line);gap:20px}
+.museum-top strong{font:normal 23px var(--song);letter-spacing:.16em}
+#sceneGallery small{color:var(--gold);font:12px Georgia,serif;letter-spacing:.19em}
+#sceneShuffle{margin-left:auto}
+#sceneGallery .scene-gallery-close{font:30px/1 Georgia;color:white}
+.museum-main{flex:1;min-height:320px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(292px,1fr);gap:4vw;align-items:center;padding:3vh 0}
+.museum-frame{position:relative;height:100%;max-height:39vw;overflow:hidden;box-shadow:0 12px 40px #01091488}
+.museum-frame img,.museum-original,.museum-original input{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
+.museum-original img{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.museum-original i{position:absolute;left:var(--split);top:50%;transform:translate(-50%,-50%);background:#fff4db;color:#102435;font:22px/36px Georgia;text-align:center;width:36px;border-radius:50%}
+.museum-original:before{content:"";position:absolute;left:var(--split);height:100%;border-left:2px solid #fff4db;z-index:1;pointer-events:none}
+.museum-original i{z-index:2;pointer-events:none}
+.museum-original input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.museum-original:has(input:focus-visible) i{outline:2px solid #173654}
+.museum-title{font:clamp(36px,4.1vw,80px)/1.25 var(--song);letter-spacing:.09em;margin:3vh 0 6px}
+.museum-info em{font:italic clamp(20px,1.9vw,36px) Georgia;color:#e4c992}
+.museum-info p{text-wrap:pretty;font-size:clamp(14px,1.16vw,19px);line-height:2;color:#c4d4dc;margin:3vh 0 4vh;max-width:26em}
+.museum-actions{gap:10px}
+#sceneGallery .museum-actions button{padding:12px 16px;border:1px solid #e8ce9966;color:var(--gold)}
+#sceneGallery .museum-actions .scene-apply{background:#f0d7a6;color:#112433}
+#sceneGallery .museum-actions button:hover{background:white;color:#112433}
+.museum-nav{border-top:1px solid var(--line);min-height:54px;height:8vh;flex:none;gap:10px}
+.museum-groups{overflow:auto;scrollbar-width:none;gap:2vw}
+.scene-gallery-tabs{gap:2vw}
+#sceneGallery .museum-groups button{flex:none;padding:9px 0;border-bottom:2px solid transparent}
+#sceneGallery .museum-groups [aria-pressed=true]{border-color:var(--gold)}
+.museum-counter{margin-left:auto;color:#c2d1da;white-space:nowrap;font:15px Georgia;letter-spacing:.1em}
+#sceneGallery .museum-nav>button{border:1px solid var(--line);border-radius:50%;font:20px/34px Georgia;padding:0;width:36px;flex:none}
+.museum-strip{position:relative;gap:1vw;overflow-x:auto;flex:none;scrollbar-width:thin;scrollbar-color:#778b95 transparent;padding-bottom:5px}
+#sceneGallery .scene-card{position:relative;padding:0;width:calc((100% - 5vw)/6);min-width:125px;flex:none;height:clamp(84px,14vh,170px);overflow:hidden}
+.scene-card img{width:100%;height:100%;object-fit:cover;display:block}
+.scene-card span{position:absolute;inset:auto 0 0;padding:26px 12px 9px;background:linear-gradient(transparent,#020e1cf2);text-align:left}
+#sceneGallery .scene-card[aria-pressed=true]:after{content:"";position:absolute;inset:0;border:2px solid var(--gold)}
+@media(max-width:760px){
+ #sceneGallery{padding:0 5vw 16px;font-size:13px}
+ .museum-top{gap:8px;height:7vh;min-height:53px}
+ .museum-top strong{font-size:18px}
+ .museum-top small,.museum-counter{display:none}
+ .museum-main{display:flex;flex-direction:column;gap:18px;align-items:stretch;justify-content:center;min-height:auto;flex:1 0 auto;padding:16px 0}
+ .museum-frame{height:56vw;max-height:35vh;min-height:158px}
+ .museum-title{display:inline-block;margin:10px 12px 0 0;font-size:30px}
+ .museum-info small{display:block}
+ .museum-info em{font-size:18px}
+ .museum-info p{margin:12px 0 16px;max-width:none;line-height:1.8}
+ .museum-nav{gap:6px;height:58px}
+ .museum-groups,.scene-gallery-tabs{gap:0;justify-content:space-between;flex:1}
+ .scene-gallery-tabs{margin-left:4vw}
+ .museum-groups button span{display:none}
+ .museum-strip{scrollbar-width:none}
+ .museum-info{min-height:215px}
+ .museum-nav{font-size:clamp(12px,3.5vw,15px)}
+ #sceneGallery .museum-nav>button{width:32px;line-height:30px}
+ .museum-strip{gap:10px}
+ #sceneGallery .scene-card{min-width:116px;height:78px}
+}
+
+#floorPicker{display:flex;gap:4px}
+#floorPicker button{background:transparent;color:#bad1d6;padding:8px 12px;border:1px solid #a3cbd538;border-radius:3px;font:13px/1.4 "Microsoft YaHei",sans-serif}
+#floorPicker [aria-pressed=true]{background:#eed5a3;color:#102738}
+#atlas .atlasIntro{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#atlas .plate{border-radius:3px}
+#atlas[data-study=print] .plate:hover{border-color:#e6c894}
+#atlas .row-heading{justify-content:flex-start}
+#atlas .inumber{display:none}
+#atlas .plate-latin{color:#b9d0d5}
+#atlas .plate{background:transparent;border-color:#8ab6c22b}
+#atlas .plate:hover,#atlas .plate:focus-visible{border-color:#efcf98}
+#atlas{scrollbar-width:thin;scrollbar-color:#62919a55 transparent}
+#atlas[data-study=print] .inumber{display:none}
+.ocean.in-folio #shell>footer{display:none}
+.ocean.in-folio #assetToast{top:84px;bottom:auto!important;left:50%!important;transform:translateX(-50%)}
+.ocean #surveyPanel #mapClose{float:right;padding:1px 7px;background:none;border:none;font:24px Georgia;color:#eed5a3}
+.ocean #shell:has(#surveyPanel:not([hidden])) .stations{visibility:hidden}
+.ocean #stage #survey{max-height:calc(100% - 178px)}
+.ocean #surveyPanel{padding:12px 16px}
+.ocean #surveyPanel h2{font-size:19px;margin:1px 0}
+.ocean #surveyPanel p{margin:5px 0;font-size:12px}
+.ocean #stage #surveyPanel canvas{max-height:clamp(92px,calc(100dvh - 537px),220px);margin:0 auto 3px}
+.ocean #surveyPanel #floorPicker{margin:6px 0}
+.ocean #surveyPanel #walkRoute{margin-bottom:4px;padding:7px 0}
+.ocean #surveyPanel #floorPicker button{padding:6px}
+@media(max-width:760px){.ocean #stage #survey{max-height:calc(100% - 214px)}.ocean #stage #surveyPanel canvas{max-height:clamp(95px,calc(100dvh - 560px),210px)}}
+@media(max-width:480px){#atlas[data-study=print] .row-heading:after{font-size:10px;white-space:nowrap}}
+
+.ocean .tools #surveyToggle{background:none;color:var(--paper);padding:8px 0;white-space:nowrap}
+.ocean .tools #surveyToggle[hidden],.ocean.in-folio #sceneOpen{display:none}
+#floorPicker{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}
+.ocean #surveyPanel #walkRoute{display:block;padding:10px 0;width:100%;background:#efd39d;color:#102738;text-shadow:none;margin-bottom:12px}
+#surveyPanel #walkRoute:hover{background:#ffebc7}
+#surveyPanel{scrollbar-width:thin}
+@media(max-width:700px){#surveyPanel #floorPicker button{padding:6px}}
+
+
+.museum-meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.museum-meta small{margin-right:auto}
+#sceneGallery .museum-meta button{position:static;background:none;border:none;border-radius:0;font:14px system-ui;color:#c2d9e2;padding:8px 0;min-height:42px}
+#sceneGallery .museum-meta button:is(:hover,[aria-pressed=true]){color:var(--gold)}
+#galleryHalls{scrollbar-width:thin;scrollbar-color:#78939a55 transparent}
+@media(max-width:760px){
+ .museum-meta{gap:12px;margin:-9px 0 6px}
+ #sceneGallery .museum-meta button{font-size:13px}
+}
+
+#sceneGallery .museum-counter{display:block;margin:0 auto 0 0;font:14px Georgia,serif;color:#ead2a3;letter-spacing:.09em}
+.museum-frame{touch-action:pan-y}
+.museum-original{touch-action:none}
+#atlas{width:min(980px,94vw);max-height:92dvh;border:1px solid #c2e4ec25;border-radius:5px;background:#061d2b;color:#e6f0ee;scroll-padding-top:90px}
+#atlas .atlas-head{background:#061d2bf5;backdrop-filter:blur(12px);border-color:#e2d3ad33}
+#atlas .atlas-head small,#atlasCount{color:#edcf98;letter-spacing:.15em;font:12px Georgia,serif}
+#atlas .atlas-head h2{color:#ffedd4;letter-spacing:.12em}
+#atlas .atlas-search{border:0;border-radius:0;border-bottom:1px solid #9dc5d140;background:none;padding:9px 0}
+#atlas .atlas-search:focus-within{border-color:#edcf98}
+#atlas .atlas-filter{background:none;color:#bfd6e0;border-color:transparent;border-radius:0}
+#atlas .atlas-filter[aria-pressed=true]{border-bottom:1px solid #edcf98;color:#edcf98}
+#atlas .atlasIntro{justify-content:space-between}
+#atlas #plates{gap:clamp(10px,1.5vw,20px)}
+#atlas #plates .plate{border-color:transparent;background:linear-gradient(#0b2b3a,#071f2f);padding-bottom:14px}
+#atlas #plates .plate:is(:hover,:focus-visible){outline:1px solid #eaca93;outline-offset:-1px}
+#atlas #plates .model-fig{height:clamp(94px,12vw,156px);background:radial-gradient(ellipse,#33515a,#0b2b3a 76%)!important}
+#atlas .plate-title{font-size:clamp(16px,1.33vw,21px);letter-spacing:.075em}
+#atlas .plate-latin{font-size:12px;line-height:1.5}
+#atlas .atlas-foot{margin-top:24px}
+@media(max-width:650px){
+ #atlas .atlas-search input{font-size:16px}
+ #atlas #plates .model-fig{height:clamp(85px,24vw,125px)}
+ #atlas .plate-latin{font-size:11px}
+ #atlas #atlasFilters{gap:2px}
+ #atlas .atlas-filter{padding-inline:4px}
+}
+
+#atlas .filter-panel{justify-content:space-between}
+#atlas #atlasCount{white-space:nowrap;flex:none;letter-spacing:.06em;font-size:12px;color:#bad1d6;font-weight:400}
+
+/* In landscape the neighbouring works and the two actions should fit
+   without a vertical scroll. Let long translations expand the middle row. */
+@media (min-width:560px) and (max-height:560px) and (orientation:landscape){
+ #sceneGallery[open]{
+   display:grid;grid-template-columns:auto minmax(0,1fr);
+   grid-template-rows:auto minmax(min-content,1fr) auto;
+   padding:env(safe-area-inset-top) max(3vw,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(3vw,env(safe-area-inset-left))
+ }
+ #sceneGallery .museum-top{grid-column:1/-1;min-height:46px;height:auto;gap:14px}
+ #sceneGallery .museum-top small{display:none}
+ #sceneGallery .museum-top strong{font-size:18px}
+ #sceneGallery .museum-main{
+   grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(266px,37%);
+   min-height:0;gap:3vw;padding:9px 0;align-items:center
+ }
+ #sceneGallery .museum-frame{height:100%;min-height:144px;max-height:34vw}
+ #sceneGallery .museum-info{min-height:0}
+ #sceneGallery .museum-meta{margin:0;gap:12px}
+ #sceneGallery .museum-meta button{min-height:42px;padding:4px 0;font-size:13px}
+ #sceneGallery .museum-title{display:inline-block;margin:0 12px 0 0;font-size:26px}
+ #sceneGallery .museum-info em{font-size:16px}
+ #sceneGallery .museum-info p{font:14px/1.55 system-ui;margin:8px 0 12px;max-width:none}
+ #sceneGallery .museum-actions button{min-height:44px;font-size:14px;padding:8px 12px}
+ #sceneGallery .museum-nav{gap:6px;padding-right:14px;min-height:0;height:auto}
+ #sceneGallery .museum-nav>button{width:44px;height:44px}
+ #sceneGallery .museum-counter{font:13px system-ui;letter-spacing:0;margin-right:8px}
+ #sceneGallery .museum-strip{gap:8px;padding:7px 0 0;scrollbar-width:none;border-top:1px solid var(--line)}
+ #sceneGallery .scene-card{min-width:94px;width:calc((100% - 40px)/6);height:clamp(48px,14dvh,78px)}
+ #sceneGallery .scene-card span{font-size:13px;padding:16px 8px 5px}
+}
+@media (min-width:560px) and (max-width:800px) and (max-height:560px) and (orientation:landscape){
+ #sceneGallery .museum-counter{display:none}
+}
+#listen{display:inline-grid;place-items:center;padding:0;color:#f5efdf}
+.ocean .transport #listen[aria-pressed=true]{color:var(--gold);border-color:currentColor;background:#132b37a8}
+#tracking #measure{margin:8px 0;padding:7px 12px;color:#efd39d;border:1px solid #efd39d70;border-radius:20px;background:none}
+#measure[hidden]{display:none}
+@media(max-width:365px){
+ .ocean #shell #shutter span{display:none}
+ .ocean #shell #shutter{padding:8px}
+ .ocean #shell #brush{letter-spacing:0;gap:4px;font-size:12px}
+}
+#scaleStudy button{background:transparent;color:#f7dbab;font:13px system-ui;border:1px solid #f7dbab66;min-height:40px;flex:1}
+#scaleStudy #seekWhale{background:#f7dbab;color:#082235;padding:9px 14px}
+#scaleStudy{width:min(560px,92vw);margin:auto;background:#092638;color:#fff5e4;border:1px solid #476575;padding:clamp(20px,4vw,44px);text-align:left}
+#scaleStudy::backdrop{background:#031426bd}
+#scaleStudy button:first-child{float:right;border:0;font-size:24px;width:42px}
+#scaleStudy h2{font:normal 28px SimSun,serif;margin:24px 0}
+#scaleStudy p{color:#c3d6da;line-height:1.7;font-size:14px}
+#scaleStudy label{display:flex;align-items:center;gap:12px;margin-top:22px}
+#scaleStudy input{flex:1;min-width:50px;height:44px;accent-color:#efce91}
+#scaleStudy .measureBar{padding:10px;margin:12px 0;background:repeating-linear-gradient(to right,#8edfdc 0 calc(var(--unit) - 2px),#082435 calc(var(--unit) - 2px) var(--unit));color:#052234}
+#scaleStudy .measureBar:nth-of-type(2){background:repeating-linear-gradient(to right,#f1d395 0 calc(var(--unit) - 2px),#082435 calc(var(--unit) - 2px) var(--unit));clip-path:inset(0 7.1% 0 0)}
+#scaleStudy .measureBar b{background:#092638;color:white;padding:4px}
+#watchCue{position:absolute;bottom:165px;left:50%;transform:translateX(-50%);font:18px/1.7 SimSun,serif;color:#fff8e8;text-shadow:0 1px 5px #000;text-align:center;width:min(92%,640px);pointer-events:none}
+.clean #watchCue,.resting #encounter{display:none}
+.ocean #shell>header,.ocean #shell>footer{transition:opacity .65s}
+.ocean.resting #shell>header,.ocean.resting #shell>footer{opacity:0;pointer-events:none}
+#postcard:has(#keepsakes:not([hidden]))>img{max-height:62dvh}
+#keepsakes:not([hidden]){display:flex;justify-content:center;gap:8px;margin:12px auto;align-items:center}
+#postcard #keepsakes a{border-radius:2px;padding:2px;background:#fff6dc}
+#postcard #keepsakes img{height:min(7dvh,58px);width:min(14vw,82px);object-fit:cover}
+#postcard #keepsakes:before{content:'本次留影';font-size:12px}
+#liteReturn{color:#fae1ae;display:inline-block;padding:12px 16px}
+@media(max-width:720px){
+ #watchCue{font-size:15px;bottom:208px}
+ .ocean #shell .tools button,.ocean #lightPalette button,.ocean .atlas-filter,.ocean .atlas-pages button{min-height:42px}
+ #atlas .filter-panel{flex-wrap:wrap}
+ .ocean .tools #sceneOpen{max-width:8em;white-space:nowrap}
+ .ocean .tools #sceneOpen .scene-open-prefix{display:none}
+ #postcard div{min-width:0;gap:6px}
+ #postcard a,#postcard button{font-size:12px;padding:10px 6px;letter-spacing:0}
+ #stage #surveyPanel button{min-height:42px}
+}
+@media(max-height:540px){#watchCue{bottom:114px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ocean #shell>header,.ocean #shell>footer{transition:none}}
+
+#rigStatus:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#a3dcd6}
+#rigStatus button{color:var(--glint,#ffda94);min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:760px),(max-height:540px){
+ .ocean #stage #tracking{width:min(390px,calc(100% - 24px));left:12px;top:64px;padding:0 12px;max-height:calc(100% - 206px);overscroll-behavior:contain;border-radius:4px}
+ #tracking .trackhead{position:sticky;top:0;z-index:1;background:#062235}
+ #tracking #trackId{display:none}
+ #tracking #recordToggle:not([hidden]){flex:1;display:flex;align-items:center;justify-content:space-between;color:#fff6de;gap:8px;min-height:48px;text-align:left}
+ #tracking #recordToggle strong{font:18px/1.4 'Songti SC',SimSun,serif;letter-spacing:.08em}
+ #tracking #recordToggle small{font:13px system-ui;color:#f1d59a;white-space:nowrap}
+ #tracking #trackEnd{width:44px;height:44px}
+ #trackDetails{padding:4px 4px 12px}
+ #trackDetails #trackTitle{display:none}
+ #trackDetails .trackfoot{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #trackDetails .trackfoot>*{display:grid;place-items:center;font-size:13px;min-height:44px;border:1px solid #f0d39a44;border-radius:3px}
+ #rigStatus:not([hidden]){padding:0 5px 8px;justify-content:space-between}
+}
+@media(max-height:540px){
+ .ocean #stage #tracking{top:52px;max-height:calc(100% - 164px);width:min(328px,calc(100% - 24px))}
+}
+
+/* Shared display. Keep the aquarium visible behind the start control. */
+.kiosk.attract #cleanReturn,.kiosk.attract #routePanel,
+#kioskWelcome[hidden],#kioskNotice[hidden]{display:none!important}
+#kioskWelcome{
+ position:fixed;inset:0;z-index:9100;width:100%;height:100%;border:0;
+ padding:0 16px max(8vh,env(safe-area-inset-bottom));border-radius:0;
+ background:linear-gradient(transparent 48%,rgba(2,15,24,.14) 68%,rgba(2,15,24,.76));
+ display:grid;align-items:end;justify-items:center;cursor:pointer;touch-action:manipulation;
+ color:#fff9ea;text-align:center
+}
+#kioskWelcome span{
+ display:grid;gap:12px;padding:20px clamp(24px,5vw,72px);background:rgba(4,28,39,.79);
+ border:1px solid #e5c59294;border-radius:3px;box-shadow:0 8px 52px #00111e50
+}
+#kioskWelcome:focus-visible span{outline:2px solid #fcdfab;outline-offset:6px}
+#kioskWelcome small{font:500 clamp(11px,1vw,16px)/1.4 system-ui;letter-spacing:.22em;color:#f0d4a5}
+#kioskWelcome strong{font:400 clamp(22px,2.2vw,42px)/1.3 "Songti SC",SimSun,serif;letter-spacing:.18em;text-indent:.18em}
+#kioskNotice{
+ position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ background:#062332f7;border:1px solid #e5c59294;color:#fff9ea;border-radius:8px;
+ font:500 15px/1.65 system-ui;text-align:center;white-space:nowrap;padding:12px 20px;
+ z-index:9200;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 20px #00111e80
+}
+#kioskNotice span{color:#f3cc93;font-variant-numeric:tabular-nums}
+
+.kiosk #postcard a,.kiosk #atlas a[target="_blank"],.kiosk #tracking a[target="_blank"]:not(#trackPhotoLink){display:none!important}
+.kiosk #trackPhotoLink{pointer-events:none}
+.kiosk #postcard img{pointer-events:none;-webkit-touch-callout:none}
+.kiosk .brand{cursor:pointer}
+
+.ocean .tools #sceneOpen.at-water .scene-open-label{display:none}
+.ocean .tools #sceneOpen.at-water .scene-open-prefix{display:inline}
+
+.ocean #windowSeat{grid-column:2;grid-row:1;justify-self:center;align-items:center;display:flex;gap:12px;padding:12px 6px;letter-spacing:.16em;font:15px system-ui;color:#f5e6c9;background:none;white-space:nowrap}
+.ocean #windowSeat:before,.ocean #windowSeat:after{content:'';height:1px;width:36px;background:linear-gradient(90deg,transparent,#efd39d)}
+.ocean #windowSeat:after{transform:rotate(180deg)}
+.ocean #windowSeat[hidden],.ocean #shell:has(.inking) #windowSeat{display:none}
+@media(max-width:700px){
+ .ocean #shell>footer{grid-template-columns:auto 1fr auto;gap:6px}
+ .ocean #shell .transport{grid-column:3}
+ .ocean #shell #windowSeat{font-size:13px;letter-spacing:.05em;padding:14px 3px}
+ .ocean #windowSeat:before,.ocean #windowSeat:after{display:none}
+ .ocean #shell #shutter span{display:none}
+ .ocean #shell #shutter{padding:8px;margin-left:0}
+}
+
+#galleryHalls{position:fixed;inset:0;margin:0;border:none;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;color:#fbf5e7;background:radial-gradient(ellipse at 20% 0%,#123648,transparent 65%),#041320;overflow:auto;font:15px/1.5 "Microsoft YaHei",sans-serif;--serif:Georgia,"Songti SC",SimSun,serif;--warm:#f3d29a;text-align:left;overscroll-behavior:contain}
+#galleryHalls *{box-sizing:border-box}
+#galleryHalls button,#galleryHalls a{cursor:pointer;color:inherit;letter-spacing:.035em;font:inherit;padding:0;margin:0;border:0;background:none;min-width:0;min-height:0;border-radius:0;box-shadow:none;text-shadow:none}
+#galleryHalls [hidden]{display:none}
+#galleryHalls button:focus-visible,#galleryHalls a:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+#galleryHalls button:hover,#galleryHalls a:hover{color:var(--warm)}
+.hall-wrap{width:min(91%,1570px);margin:auto;padding:0 0 7vh}
+.hall-bar,.hall-heading,.hall-photos>div>div{display:flex;align-items:center;gap:18px}
+.hall-bar{border-bottom:1px solid #c3e3f033;min-height:70px;height:9vh}
+#galleryHalls .hall-home{font:22px var(--serif);letter-spacing:.09em}
+.hall-bar>span{font:12px Georgia;letter-spacing:.18em;color:var(--warm)}
+#galleryHalls .hall-saved{margin-left:auto;color:var(--warm);padding:12px 4px}
+#galleryHalls .hall-close{font:32px Georgia;width:40px;height:44px}
+#galleryHalls .hall-saved[hidden]+.hall-close{margin-left:auto}
+.hall-heading{margin:clamp(20px,3.8vh,50px) 0 2.6vh;justify-content:space-between}
+.hall-heading strong{font:clamp(27px,2.6vw,46px) var(--serif);letter-spacing:.08em}
+.hall-heading span,.hall-note{color:#b5cdda;font-size:14px}
+.hall-row,.hall-photos{display:grid;gap:clamp(10px,1vw,18px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.hall-row.picks{grid-template-columns:repeat(6,minmax(0,1fr))}
+#galleryHalls .hall-row button{position:relative;display:block;text-align:left;overflow:hidden}
+.hall-row img,.hall-photos img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover}
+.hall-caption{display:grid;padding-top:10px;gap:4px}
+.hall-caption strong{font:clamp(18px,1.5vw,27px) var(--serif);letter-spacing:.08em}
+.hall-caption>span{color:#bdd2dc;font-size:clamp(12px,1vw,16px)}
+.hall-section{font:18px var(--serif);letter-spacing:.1em;color:var(--warm);margin:4vh 0 2.3vh}
+.hall-row.works{row-gap:28px}
+.hall-photos img{object-fit:contain;background:#0004;height:clamp(180px,25vh,300px)}
+#galleryHalls .hall-enlarge{display:block;width:100%}
+.hall-photos>div>div{font-size:13px;gap:14px;margin:10px 0;color:#bed4df}
+.hall-photos span{margin-right:auto;min-width:0;overflow-wrap:anywhere}
+#galleryHalls .hall-photos a,#galleryHalls .hall-photos button{white-space:nowrap;color:var(--warm)}
+.hall-zoom{padding:0;background:none;border:none;max-width:96vw;max-height:94dvh;cursor:zoom-out}
+.hall-zoom::backdrop{background:#010c19ed}
+.hall-zoom img{display:block;max-width:96vw;max-height:94dvh}
+#sceneGallery .save-work,main.exhibit .save-work{position:absolute;top:14px;right:14px;z-index:3;font:14px/1.25 sans-serif;background:#031221d9;color:#fff6da;border:1px solid #fff6;border-radius:24px;min-height:36px;padding:8px 14px}
+#sceneGallery .save-work[aria-pressed=true],main.exhibit .save-work[aria-pressed=true]{color:#ffdb87}
+main:not(.exhibit) .save-work,#frame:has(#compare:not([hidden])) .save-work,.museum-frame:has(.museum-original:not([hidden])) .save-work{display:none}
+#sceneGallery .hall-return{color:var(--gold)}
+#postcard div{flex-wrap:wrap;justify-content:center}
+#postcard{overflow-y:auto}
+#postcard #keepPrint{color:#ffd995;min-height:38px}
+#postcard>img{max-height:min(74dvh,calc(94dvh - 105px))}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .hall-row img{transition:filter .35s,transform .6s}
+ .hall-row button:hover img{filter:brightness(1.15)}
+ .doors button:hover img{transform:scale(1.045)}
+}
+@media(max-width:1000px){
+ .hall-row.picks{grid-template-columns:repeat(3,1fr)}
+ .hall-row.works,.hall-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .hall-bar{height:auto;min-height:59px;gap:9px}
+ .hall-bar>span,.museum-top strong:has(+small+.hall-return){display:none}
+ #galleryHalls .hall-home{font-size:17px}
+ #galleryHalls .hall-saved{font-size:13px}
+ .hall-heading{margin:22px 0 18px;flex-wrap:wrap;gap:8px}
+ .hall-heading strong{font-size:23px}
+ .hall-heading span{font-size:12px}
+ .hall-row.picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hall-section{font-size:16px;margin:24px 0 16px}
+ .hall-photos{grid-template-columns:1fr}
+ .hall-photos>div>div{min-height:38px}
+ #sceneGallery .save-work,main.exhibit .save-work{top:8px;right:8px;font-size:12px;padding:7px 10px}
+ #postcard>img{max-height:min(65dvh,calc(94dvh - 113px))}
+}
+.hall-stage{display:grid;grid-template-columns:1.65fr minmax(345px,1fr);gap:3vw}
+#galleryHalls .hall-home{font:15px system-ui;min-height:44px}
+#galleryHalls .hall-poster{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:5%;text-align:left;color:#fff7df;gap:8px;background:#061725}
+.hall-poster img,.hall-poster:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hall-poster:before{content:"";background:linear-gradient(0deg,#001324ed,transparent 66%),linear-gradient(160deg,#00112282,transparent 40%);z-index:-1}
+.hall-poster span{position:absolute;top:9%;font:14px system-ui;letter-spacing:.13em;text-shadow:0 1px 5px #000}
+.hall-poster strong{font:clamp(33px,3.5vw,61px) var(--serif);letter-spacing:.15em}
+.hall-poster small,.hall-poster b{font:15px system-ui;letter-spacing:.06em}
+.hall-poster b{position:absolute;right:5%;color:var(--warm);border-bottom:1px solid;padding-bottom:5px}
+.hall-row.doors{display:grid;grid-template-columns:1fr;gap:0}
+#galleryHalls .doors button{display:grid;grid-template-columns:26% 1fr auto auto;align-items:center;gap:4%;padding:10px 0;border-bottom:1px solid #b3d8df33}
+#galleryHalls .doors button:first-child{border-top:1px solid #b3d8df33}
+.doors button:after{content:'→';color:var(--warm);font-size:19px}
+#galleryHalls .doors button[aria-current=location]{
+ background:linear-gradient(90deg,transparent,#89cecf17 40%,transparent);
+ border-bottom-color:#ebcf9373
+}
+#galleryHalls .doors button[aria-current=location] strong{color:var(--warm)}
+.doors img{height:clamp(52px,7.5vh,98px);aspect-ratio:auto}
+.hall-mark{font:13px var(--serif);color:var(--warm);white-space:nowrap}
+.doors .hall-caption{padding:0}
+@media(max-width:1050px){
+ .hall-poster b{font-size:13px}
+ .hall-poster small{font-size:13px}
+ .doors .hall-caption span{font-size:12px}
+}
+@media(max-width:760px){
+ .hall-stage{grid-template-columns:1fr;gap:15px}
+ #galleryHalls .hall-poster{height:clamp(188px,54vw,332px);gap:4px}
+ .hall-poster strong{font-size:29px}
+ .hall-poster small,.hall-poster b,.hall-poster span{font-size:12px}
+ #galleryHalls .doors button{padding:9px 0;gap:3%}
+ .doors img{height:clamp(46px,6.25vh,64px)}
+ .hall-mark{font-size:12px}
+ .hall-bar{padding-top:env(safe-area-inset-top)}
+ .hall-wrap{padding-bottom:calc(5vh + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+ .hall-mark{display:none}
+ #galleryHalls .doors button{grid-template-columns:26% 1fr auto}
+ .hall-poster b{font-size:11px}
+}
+/* The marker sits on the projected animal, not on a fixed screen location. */
+.ocean #fishCue,.ocean #workCue{position:absolute;z-index:8;pointer-events:auto;color:#fff8e8;box-sizing:border-box}
+.ocean #fishCue[hidden],.ocean #workCue[hidden],.clean #fishCue,.clean #workCue,.inking #fishCue,.inking #workCue{display:none!important}
+.ocean #fishCue{display:grid;place-items:center;top:0;left:0;width:48px;height:48px;border:none;background:transparent;padding:0;overflow:visible;cursor:pointer;touch-action:manipulation}
+#fishCue i{width:19px;height:19px;box-sizing:border-box;border:1.5px solid #ffe0a6;border-radius:50%;box-shadow:0 1px 9px #04182588;display:grid;place-items:center}
+#fishCue i:after{content:'';width:6px;height:6px;border-radius:50%;background:#ffe5b2}
+#fishCue i:before{content:'';position:absolute;border:1px solid #fff0c8;border-radius:50%;width:18px;height:18px}
+#fishCue:after{content:'';position:absolute;bottom:34px;width:1px;height:20px;background:#f9d8a0}
+#fishCue span{position:absolute;bottom:54px;left:50%;transform:translateX(calc(-50% + var(--shift,0px)));white-space:nowrap;padding:9px 15px;background:#031d2ce8;border:1px solid #e9c7878f;border-radius:5px;font:14px/1.45 system-ui;letter-spacing:.055em;box-shadow:0 5px 21px #03121a38}
+#fishCue.below:after{top:34px;bottom:auto}#fishCue.below span{top:54px;bottom:auto}
+#fishCue:hover span,#fishCue:focus-visible span{color:#062637;background:#ffe2ab}
+.ocean #workCue{--highlight:#ffdfaa;left:50%;transform:translateX(-50%);bottom:108px;display:flex;align-items:center;width:max-content;max-width:94vw;background:linear-gradient(110deg,#041e2bf2,#082635dd);border:1px solid #efcf954d;border-radius:6px;box-shadow:0 5px 24px #00121b38}
+#workCue[data-hall=B]{--highlight:#a4f8f1}
+#workCue[data-hall=E]{--highlight:#c4c6ff}
+.ocean #workCue .try-work{display:flex;align-items:center;gap:14px;padding:7px 14px 7px 17px;min-width:0;min-height:54px;border-radius:5px;background:none;border:none;color:var(--highlight);text-align:left}
+.ocean #workCue .try-work:hover{background:#b5dbf019}
+#workCue span{color:#fff9ea;font:15px/1.5 system-ui;text-wrap:balance;white-space:normal}
+#workCue svg{flex:none}
+#workCue b{font:14px/1.4 system-ui;white-space:nowrap}
+.ocean #workCue .dismiss-work{flex:none;border:0;background:none;color:#c6d5d8;font:22px/1 system-ui;width:46px;height:46px;padding:0 4px 0 0}
+.ocean #workCue .dismiss-work:before{content:"";border-left:1px solid #fff3;float:left;height:21px}
+.ocean #shell .tools #sceneOpen.at-water{border:1px solid #e8c78c85;padding:9px 15px;border-radius:28px;color:#ffe1ab;background:#061e2c80;gap:7px}
+.ocean #sceneOpen .scene-open-caret{font:16px/1 system-ui;transform:translateY(-2px)}
+.ocean #stage #tracking{border-radius:12px;border:1px solid #e1ce9e57;box-shadow:0 10px 27px #03182233}
+.ocean #stage #trackEnd{min-width:38px;min-height:38px}
+.ocean #shell button:focus-visible,#sceneGallery button:focus-visible,#galleryHalls button:focus-visible{outline:2px solid #ffdfaa;outline-offset:3px}
+@media(max-width:800px){
+ .ocean #workCue .try-work{min-height:48px;padding:6px 9px 6px 14px;gap:10px}
+ #workCue span,#workCue b{font-size:13px}
+ #workCue svg{width:21px}
+ .ocean #shell .tools #sceneOpen.at-water{font-size:13px;padding:7px 10px;gap:3px}
+}
+@media(max-width:420px){
+ .ocean #shell .tools #sceneOpen.at-water{padding:6px 9px;letter-spacing:0}
+}
+@media(max-width:359px){#workCue svg{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ #fishCue i:before{animation:echo-fish 2.4s ease-out infinite}
+ #workCue:not([hidden]),#fishCue:not([hidden]) span{animation:arrival-note .52s ease-out}
+ @keyframes echo-fish{0%{transform:scale(.85);opacity:.95}85%,100%{transform:scale(2.5);opacity:0}}
+ @keyframes arrival-note{from{opacity:0}to{opacity:1}}
+}
+.ocean #shell .tools #sceneOpen:not(.at-water){background:#062131a6;border:1px solid #f7e2bc66;padding:8px 14px;border-radius:30px;color:#fff6de}
+.ocean #shell .tools #sceneOpen:hover{background:#0a3449;border-color:#ffe0ad}
+.ocean #galleryHalls .hall-heading span{line-height:1.6}
+.ocean #sceneGallery .museum-actions{flex-wrap:wrap}
+.ocean #sceneGallery .museum-actions button[aria-busy=true]{position:relative;overflow:hidden}
+.ocean #sceneGallery .museum-actions button[aria-busy=true]::after{content:"";position:absolute;left:16%;right:16%;bottom:5px;height:2px;background:currentColor;opacity:.65;border-radius:2px}
+@media(prefers-reduced-motion:no-preference){
+ .ocean #sceneGallery .museum-actions button[aria-busy=true]::after{animation:gallery-tide 1.1s ease-in-out infinite alternate}
+}
+@keyframes gallery-tide{from{transform:translateX(-30%) scaleX(.33)}to{transform:translateX(30%) scaleX(.33)}}
+.ocean #sceneGallery .museum-actions button{border-radius:24px;min-height:44px}
+.ocean #sceneGallery .museum-actions:has(.museum-light:not([hidden])) .scene-apply{background:transparent;color:#ffe3b3}
+.ocean #sceneGallery .museum-actions .museum-light{background:#f3d8a5;color:#112433}
+.ocean #sceneGallery .museum-actions button:hover{background:white;color:#112433}
+.ocean #tracking.folded .trackhead{background:transparent}
+.ocean #tracking.folded #recordToggle strong:before{content:'跟随中';font:12px system-ui;color:#f2d29e;margin-right:10px;letter-spacing:.06em}
+@media(min-width:761px) and (min-height:541px){
+ .ocean #stage #tracking.direct-follow{padding:0 14px;width:340px}
+ .ocean #tracking.direct-follow #trackId{display:none}
+ .ocean #tracking.direct-follow #recordToggle{display:flex;align-items:center;justify-content:space-between;flex:1;color:#fff6df;min-height:54px}
+ .ocean #tracking.direct-follow #recordToggle strong{font:19px/1.4 var(--serif,serif)}
+ .ocean #tracking.direct-follow #recordToggle small{font:13px system-ui;color:#f4d7a7;white-space:nowrap}
+ .ocean #tracking.direct-follow #trackDetails{padding:0 5px 18px}
+}
+@media(max-width:480px){.ocean #shell .tools #sceneOpen:not(.at-water){padding:7px 10px}}
+@media(max-width:380px){.ocean #tracking.folded #recordToggle strong:before{display:none}}
+
+.ocean #visitTip{position:absolute;z-index:8;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);pointer-events:auto;color:#fff6e1;border:1px solid #e9c78760;background:#041f30ed;min-height:44px;white-space:nowrap;padding:10px 18px;font:14px system-ui;letter-spacing:.05em;border-radius:5px}
+.ocean #visitTip.light-tip{color:#ffdfaa;left:4%;transform:none}
+.ocean #visitTip.light-tip:before{content:'';position:absolute;left:27px;width:1px;height:24px;top:100%;background:linear-gradient(#f5d9a6,transparent)}
+.ocean #visitTip[hidden],.clean #visitTip,.inking #visitTip{display:none}
+.ocean .inking #inkNote.demonstrate{border:1px solid #fdd99788;background:#042335ee;color:#fff2cd;padding:12px 18px}
+#inkNote.demonstrate span:before{content:'';display:inline-block;vertical-align:middle;margin-right:14px;width:8px;height:8px;border:1px solid #fff5cd;border-radius:50%;background:#f1be67;box-shadow:0 0 10px #ffdb93}
+@media(prefers-reduced-motion:no-preference){
+ #visitTip:not([hidden]){animation:arrival-note .44s ease-out}
+ #inkNote.demonstrate span:before{animation:traceTip 2.3s ease-in-out infinite}
+ @keyframes traceTip{0%,100%{transform:translate(-5px,1px)}50%{transform:translate(6px,-4px);box-shadow:-6px 2px 4px #edcd88}}
+}
+@media(max-width:760px),(max-height:540px){
+ .ocean #visitTip{bottom:calc(78px + env(safe-area-inset-bottom));font-size:13px}
+}
+#fishHover{position:absolute;left:0;top:0;z-index:10;pointer-events:none;white-space:nowrap;padding:9px 14px;border:1px solid #efd19b70;border-radius:5px;color:#ffe4ae;background:#031d2ced;font:14px/1.4 system-ui;letter-spacing:.05em}
+.clean #fishHover,.inking #fishHover,#fishHover[hidden],.ocean:has(canvas.over-fish) #fishCue{display:none!important}
+canvas.over-fish{cursor:pointer!important}
+#listen.needs-sound{color:#ffdf9e;box-shadow:inset 0 0 0 1px #ffdf9e88;border-radius:50%}
+#listen.needs-sound::after{content:"开启音乐";position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;color:#091c2b;background:#ffe2ad;border-radius:20px;font:12px/1.4 system-ui;letter-spacing:.06em}
+#listen[aria-pressed=false] svg{background:linear-gradient(45deg,transparent 46%,currentColor 48% 52%,transparent 54%)}
+@media(max-width:760px){
+ #shell:has(#tracking:not([hidden])) #listen.needs-sound::after{display:none}
+}
+/* Observation deck */
+.ocean #shell.observation>header{padding:env(safe-area-inset-top) 3vw 0;height:calc(90px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#00101deb,#021421ab 55%,transparent)}
+.ocean #shell.observation .brand{display:flex;gap:14px;align-items:center;min-width:0}
+#shell.observation .word{display:none}
+#shell.observation .brandmark{display:grid;place-items:center;height:44px;width:48px}
+#placeLabel{display:grid;gap:4px;border-left:1px solid #eed6a75c;padding-left:16px;color:#fff6da;text-align:left}
+#placeLabel b{font:23px/1.1 SimSun,"Songti SC",serif;letter-spacing:.17em}
+#placeLabel small{font:10px/1.2 Georgia;letter-spacing:.2em;color:#b9d6dd}
+.ocean #shell.observation header .tools{display:flex;gap:4px;padding:2px 6px;background:none;border:0}
+#shell.observation header .tools .divider{display:none}
+.ocean #shell.observation header .tools :is(#play,#listen,#restore,#immersive){position:relative;display:grid;place-items:center;width:44px;height:44px;min-width:0;min-height:0;background:none;border:0;margin:0;padding:0;color:#def2f2;border-radius:50%}
+.ocean #shell.observation header .tools button:is(:hover,[aria-pressed=true]){color:#ffda98!important;background:#0c273788!important}
+.ocean #shell.observation>footer{display:flex;justify-content:center;align-items:flex-end;height:auto;min-height:0;bottom:max(24px,env(safe-area-inset-bottom));padding:0;pointer-events:none}
+#shell.observation>footer .transport,#shell.observation>footer .titleline,.ocean #shell.observation #observe [hidden],.ocean.clean #shell.observation>footer,.ocean.in-folio #shell.observation>footer,.ocean #shell.observation:has(.inking) #windowSeat{display:none!important}
+.ocean #observe{display:flex;align-items:stretch;justify-content:center;gap:5px;padding:6px 14px;position:relative;background:linear-gradient(90deg,#031927d6,#052030f5 30%,#052030f5 70%,#031927d6);border:0;border-radius:6px;box-shadow:0 5px 22px #00101826;pointer-events:auto}
+.ocean #observe .light-actions{display:flex;align-items:center;gap:3px}
+.ocean #shell.observation #observe button{box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;font:15px/1.3 system-ui;letter-spacing:.055em;color:var(--museum-cream);background:none;padding:7px 12px;min-width:102px;height:48px;white-space:nowrap;border:0;border-radius:4px;margin:0;text-shadow:none}
+.ocean #shell.observation #observe button svg{display:block;width:23px;height:23px;color:#b0d4d8}
+.ocean #shell.observation #observe button:hover{background:#c4e3ef17}
+.ocean #shell.observation #observe button:hover svg{color:#ffe4a8}
+.ocean #shell.observation #observe #brush{background:none;color:var(--museum-gold);min-width:92px}
+.ocean #shell.observation #observe #brush svg{color:inherit}
+.ocean #shell.observation #observe #brush[aria-pressed=true]{background:#a8e5df;color:#052030}
+.ocean #shell.observation #observe #clearLight{min-width:54px}
+.ocean #shell.observation #observe #clearLight:before{content:"↺";font:22px/26px Georgia}
+.ocean #shell.observation #observe :is(#brush,#shutter) span{display:inline}
+.ocean #observe :is(.scene-open-caret,.scene-open-shuffle,.scene-open-label,.atlas-lines),#observe #openAtlas b,.ocean #observe #windowSeat:before,.ocean #observe #windowSeat:after{display:none!important}
+.ocean #shell.observation #observe #sceneOpen .scene-open-prefix{display:inline;font-size:0}
+#observe .scene-open-prefix:after{content:'美术馆';font:15px/1.3 system-ui;letter-spacing:.055em}
+.ocean #shell.observation #observe #sceneOpen:not(.at-water) svg{color:#ffda98}
+.ocean #shell.observation #stage #tracking.folded{width:max-content;max-width:93vw;background:linear-gradient(95deg,#021825ed,#031b2bca);border-radius:0 5px 5px 0;padding:0 8px 0 15px;border:0;border-left:2px solid #f3ce87;top:calc(98px + env(safe-area-inset-top));left:3vw}
+#shell.observation #tracking.folded #recordToggle{gap:26px}
+.ocean #shell.observation #visitTip{bottom:calc(120px + env(safe-area-inset-bottom))}
+.ocean #shell.observation #visitTip.light-tip{left:50%;transform:translateX(-50%)}
+#shell.observation #visitTip.light-tip:before{left:50%}
+.ocean #shell.observation #workCue{bottom:max(122px,16vh)}
+@media(max-width:760px),(max-height:540px){
+ .ocean #shell.observation>header{height:calc(62px + env(safe-area-inset-top));padding-inline:4vw}
+ .ocean #shell.observation header .tools{gap:0;padding:0 3px}
+ .ocean #shell.observation header .tools :is(#play,#listen,#restore,#immersive){width:40px;height:40px}
+ .ocean #shell.observation .brand{gap:7px}
+ #shell.observation .brandmark,#shell.observation .brandmark svg{width:32px;height:32px}
+ #placeLabel{padding-left:9px;gap:3px}#placeLabel b{font-size:18px}#placeLabel small{font-size:8px;letter-spacing:.1em}
+ .ocean #shell.observation>footer{bottom:max(10px,env(safe-area-inset-bottom))}
+ .ocean #observe{padding:4px;gap:0}
+ .ocean #shell.observation #observe button,.ocean #shell.observation #observe #brush,.ocean #shell.observation #observe #clearLight{min-width:0;width:min(18vw,88px);padding:4px 0;letter-spacing:0;height:57px;font-size:12px;flex-direction:column;gap:5px}
+ .ocean #shell.observation #observe button svg{width:22px;height:22px}
+ #observe .scene-open-prefix:after{font-size:12px;letter-spacing:0}
+ .ocean #shell.observation #stage #tracking.folded{top:calc(65px + env(safe-area-inset-top));left:4vw;max-width:92vw}
+ #shell.observation #tracking.folded #recordToggle{gap:10px}
+ .ocean #shell.observation #visitTip,.ocean #shell.observation #workCue,.ocean #shell.observation .inking #inkNote{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){#shell.observation .brandmark{display:none}#placeLabel{border:none;padding-left:3px}}
+@media(max-height:450px){
+ .ocean #shell.observation #observe button,.ocean #shell.observation #observe #brush,.ocean #shell.observation #observe #clearLight{height:44px;flex-direction:row;width:96px}
+ .ocean #shell.observation #visitTip,.ocean #shell.observation #workCue,.ocean #shell.observation .inking #inkNote{bottom:68px}
+}
+#shell.observation #recordToggle .record-portrait{width:36px;height:36px;object-fit:cover;border-radius:50%;border:1px solid #f1d89c88}
+#shell.observation #tracking.folded #recordToggle{gap:12px;align-items:center;display:flex;min-height:52px}
+#shell.observation #tracking.folded #recordToggle strong:before{display:none}
+#shell.observation #tracking.folded #recordToggle small{margin-left:auto;padding-left:10px}
+#shell.observation #tracking.folded .trackhead{padding:0}
+#shell.observation #tracking.folded #trackEnd{margin-left:6px}
+@media(max-width:460px){
+ #shell.observation #recordToggle .record-portrait{width:30px;height:30px}
+ #shell.observation #tracking.folded #recordToggle{gap:7px}
+ #shell.observation #tracking.folded #recordToggle small{padding-left:2px}
+ #shell.observation #tracking.folded #recordToggle strong{font-size:15px;white-space:normal;line-height:1.3}
+}
+@media(max-width:359px){#shell.observation #recordToggle .record-portrait{display:none}}
+
+.ocean.clean #shell.observation>header{display:none!important}
+.ocean.resting #shell.observation :is(header,footer) *{pointer-events:none}
+.ocean #shell.observation #recordToggle .record-portrait:not([hidden]){display:block}
+.ocean #shell.observation #observe button{touch-action:manipulation}
+@media(max-width:359px){.ocean #shell.observation #recordToggle .record-portrait:not([hidden]){display:none}}
+@media(max-height:450px) and (max-width:515px){
+ .ocean #shell.observation #observe button,.ocean #shell.observation #observe #brush,.ocean #shell.observation #observe #clearLight{width:18vw;flex-direction:column;gap:2px;height:49px}
+}
+
+/* A single horizon line separates the controls from the glass. */
+.ocean #observe:before{
+ content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#add6de61 20%,#f5d3989c,#add6de61 80%,transparent)
+}
+.ocean #shell.observation #observe button:focus-visible{outline:2px solid var(--museum-gold);outline-offset:-2px}
+.ocean #shell.observation #observe #brush:is(:hover,:focus-visible):not([aria-pressed=true]){background:#f5d3981c}
+.ocean #shell.observation #stage #tracking #recordToggle strong{color:var(--museum-cream);font-family:var(--museum-serif)}
+.ocean #shell.observation #tracking.folded #recordToggle small{color:var(--museum-gold)}
+.ocean #shell.observation #tracking.folded #trackEnd{border-radius:4px}
+@media(min-width:761px) and (min-height:541px){
+ .ocean #shell.observation #observe{gap:12px}
+ .ocean #shell.observation #observe button{min-width:104px}
+ .ocean #shell.observation #workCue,.ocean #shell.observation #visitTip{bottom:calc(102px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px) and (min-height:451px){
+ .ocean #shell.observation #observe{padding:4px 1.5vw}
+ .ocean #shell.observation header .tools :is(#play,#listen,#restore,#immersive){height:44px;width:clamp(40px,11.3vw,44px)}
+}
+#atlas #plates{display:grid}
+#atlas #atlasFilters{border:0;padding:0}
+#atlas #atlasCount{font:14px system-ui;color:var(--museum-muted)}
+#atlas #plates .model-fig{margin:0}
+#atlas .inumber{display:none}
+#atlas button.plate{text-align:left}
+#atlas .atlas-search input{min-width:0;flex:1;background:none;border:none;outline:0}
+#atlas .atlas-search input::placeholder{color:#b8d1db}
+#atlas .atlas-filter{background:none}
+#atlas .atlas-head{left:auto;right:auto}
+#atlas .nohits{grid-column:1/-1}
+#atlas #plates button.plate:focus-visible{outline:2px solid var(--museum-gold);outline-offset:3px}
+/* One shared typographic scale and navigation rail for the entrance and the live museum. */
+:root{--museum-gold:#f5d398;--plate-radius:5px;--museum-cream:#fff5dd;--museum-muted:#b8d1db;--museum-line:#9fc8cf3b;--museum-bg:radial-gradient(ellipse at 15% 0%,#123647,transparent 64%),#031522;--museum-page:min(91%,1460px);--museum-serif:Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif}
+#collectionLink{color:var(--museum-cream);font:14px/1.4 system-ui;display:inline-flex;align-items:center;min-height:44px}
+#collectionLink:hover{color:var(--museum-gold)}
+#homeBrand img,.observation .brandmark img,.house-mark,#leaveCollection img{display:block;width:40px;height:40px}
+#homeBrand b,#placeLabel b{font-family:var(--museum-serif);color:var(--museum-cream)}
+#workRail button,#galleryHalls .hall-poster,#galleryHalls .hall-row img,.museum-frame{border-radius:var(--plate-radius)}
+#workRail button:focus-visible,#visitMap :focus-visible,#atlas button:focus-visible{outline:2px solid var(--museum-gold);outline-offset:2px}
+#galleryHalls,#atlas{background:var(--museum-bg);--serif:var(--museum-serif);--warm:var(--museum-gold);color:var(--museum-cream);font:15px/1.55 system-ui,sans-serif}
+#atlas.guide.atlas{position:fixed;inset:0;box-sizing:border-box;width:100%;max-width:none;height:100dvh;max-height:none;padding:0;margin:0;border:0;border-radius:0;overscroll-behavior:contain;overflow-y:auto;scroll-padding-top:92px}
+#galleryHalls .hall-wrap,#atlas .atlas-inner,#atlas .atlas-head{width:var(--museum-page);margin:auto;box-sizing:border-box}
+#galleryHalls .hall-bar,#atlas .atlas-head{display:flex;position:relative;top:auto;gap:16px;align-items:center;justify-content:flex-start;min-height:75px;height:auto;border:0;border-bottom:1px solid var(--museum-line);padding:env(safe-area-inset-top) 0 0;background:transparent;backdrop-filter:none}
+#atlas #leaveCollection,#galleryHalls .hall-home{display:flex;align-items:center;gap:16px;font:15px system-ui;letter-spacing:.04em;min-height:44px;background:none;border:0;color:var(--museum-cream);padding:0}
+#atlas .atlas-head>span,#galleryHalls .hall-bar>span{font:12px Georgia;letter-spacing:.18em;color:var(--museum-gold)}
+#atlas #closeAtlas,#galleryHalls .hall-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;padding:0;border:1px solid var(--museum-line);background:none;font:26px/1 Georgia;color:var(--museum-cream)}
+#atlas #closeAtlas{margin-left:auto}
+#atlas #closeAtlas:hover,#galleryHalls .hall-close:hover{background:#a9d9eb1f}
+#atlas .atlas-inner{padding:0 0 calc(34px + env(safe-area-inset-bottom))}
+#atlas .collection-title,#galleryHalls .hall-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:clamp(22px,4vh,52px) 0 2.8vh}
+#atlas #atlasTitle,#galleryHalls .hall-heading strong{margin:0;font:clamp(30px,2.9vw,48px)/1.25 var(--museum-serif);letter-spacing:.11em;color:var(--museum-cream)}
+#atlas .collection-title span,#galleryHalls .hall-heading>span{font:14px/1.55 system-ui;color:var(--museum-muted)}
+#atlas .atlas-search{float:right;max-width:40%;width:340px;height:46px;box-sizing:border-box;display:flex;align-items:center;padding:0 15px;gap:12px;background:#00131e66;border:1px solid var(--museum-line);border-radius:24px}
+#atlas .atlas-search:focus-within{border-color:var(--museum-gold)}
+#atlas .atlas-search label{font-size:0;width:14px;height:14px;border:1.5px solid var(--museum-muted);border-radius:50%;position:relative}
+#atlas .atlas-search label:after{content:"";position:absolute;bottom:-3px;right:-5px;width:7px;height:1.5px;background:var(--museum-muted);transform:rotate(45deg)}
+#atlas .atlas-search input{font-size:16px;color:#fff}
+#atlas .filter-panel{display:flex;align-items:center;gap:14px;min-height:46px;margin:0 0 24px;justify-content:flex-start}
+#atlas #atlasFilters{margin:0;display:flex;gap:8px}
+#atlas .atlas-filter{font:14px system-ui;color:#e3edf0;min-height:44px;padding:0 15px;border:1px solid transparent;border-radius:26px}
+#atlas .atlas-filter[aria-pressed=true]{border-color:transparent;color:var(--museum-gold);background:linear-gradient(currentColor,currentColor) center bottom/78% 2px no-repeat;border-radius:0}
+#atlas #plates{clear:both;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px) clamp(14px,1.6vw,28px)}
+#atlas #plates .plate{position:relative;display:block;margin:0;padding:0 0 14px;width:100%;background:none;border:0;border-radius:0;border-bottom:1px solid var(--museum-line);color:var(--museum-cream);overflow:visible}
+#atlas .plate .paired-art{margin:0 0 14px;width:100%;border-radius:var(--plate-radius);display:block;background:none;overflow:hidden}
+#atlas #plates .plate .model-fig{height:auto;aspect-ratio:1.84;background:radial-gradient(ellipse at 52% 39%,#285366,#0a293a 84%)!important}
+#atlas #plates .plate .spec-photo{width:100%;height:100%;object-fit:contain}
+#atlas #plates .row-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
+#atlas #plates .row-heading:after{content:"↗";color:var(--museum-gold);font:17px Georgia;margin-left:auto}
+#atlas #plates .plate-title{font:clamp(18px,1.42vw,26px)/1.4 var(--museum-serif);letter-spacing:.06em}
+#atlas #plates .plate-latin{display:block;color:var(--museum-muted);font:italic 15px/1.35 Georgia;min-height:1.35em}
+#atlas #plates .plate:hover{color:var(--museum-gold);outline:none;border-color:var(--museum-gold)}
+#atlas .atlas-foot{margin-top:34px;font:13px/1.7 system-ui;color:var(--museum-muted)}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ #atlas .spec-photo{transition:transform .5s ease}
+ #atlas .plate:hover .spec-photo{transform:scale(1.065)}
+}
+@media(max-width:1020px){
+ #atlas #plates{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #atlas .atlas-filter{padding-inline:10px}
+ #atlas #atlasCount{display:none}
+}
+@media(max-width:760px){
+ #atlas #plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ #atlas #plates .plate{padding-bottom:10px}
+ #atlas .atlas-search{float:none;max-width:none;width:100%}
+ #atlas .filter-panel{margin:7px 0 15px}
+ #atlas #atlasFilters{width:100%;justify-content:space-between;gap:0}
+ #atlas .atlas-filter{font-size:13px;padding-inline:8px}
+ #atlas .atlas-head>span,#galleryHalls .hall-bar>span{display:none}
+ #atlas .atlas-head,#galleryHalls .hall-bar,#atlas #leaveCollection{gap:9px;min-height:64px}
+ #atlas #leaveCollection,#galleryHalls .hall-home{font-size:14px}
+ #atlas .collection-title,#galleryHalls .hall-heading{flex-wrap:wrap;gap:6px;margin:20px 0 16px}
+ #atlas #atlasTitle,#galleryHalls .hall-heading strong{font-size:24px}
+ #atlas .collection-title span,#galleryHalls .hall-heading>span{font-size:12px}
+ #atlas #plates .plate-title{font-size:16px}
+ #atlas #plates .plate-latin{font-size:12px;min-height:2.7em}
+ #atlas .plate .paired-art{margin-bottom:8px}
+ #homeBrand img,.observation .brandmark img,.house-mark,#leaveCollection img{width:32px;height:32px}
+ header #collectionLink,header #sourceLink,header #visitGuide{font-size:12px;letter-spacing:0}
+ main:not(.exhibit) header small{gap:14px}
+}
+@media(max-width:490px){header #sourceLink{display:none}#atlas #plates .plate{align-self:start}}
+@media(max-width:365px){
+ #galleryHalls .hall-bar{gap:5px}
+ #galleryHalls .hall-saved{font-size:12px}
+ #atlas .atlas-filter{padding-inline:6px;font-size:12px}
+}
+
+#visitMap .compact-source{display:none}@media(max-width:490px){#visitMap .compact-source{display:block;font-size:14px;color:var(--museum-gold)}}
+
+#galleryHalls .hall-bar,#atlas .atlas-head{position:sticky;top:0;z-index:5;background:#082332}
+#atlas .atlas-inner{display:grid;grid-template-columns:1fr minmax(240px,32%);align-items:center}
+#atlas .collection-title,#atlas #plates,#atlas .atlas-foot{grid-column:1/-1}
+#atlas .filter-panel{grid-column:1;grid-row:2}
+#atlas .atlas-search{float:none;grid-column:2;grid-row:2;max-width:none;width:100%;margin:0 0 24px}
+#atlas .atlas-head,#galleryHalls .hall-bar{box-shadow:0 -1px 0 #082332,0 0 0 10vw #082332;clip-path:inset(0 -10vw)}
+@media(max-width:760px){
+ #atlas .atlas-inner{display:block}
+ #atlas .atlas-search{margin:0}
+}
+
+/* One navigation bar in both the lightweight and live rooms. */
+#galleryHalls .hall-bar,#atlas .atlas-head{
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ gap:0;min-height:76px;align-items:center;background:#071f2d;
+ box-shadow:0 -1px 0 #071f2d,0 0 0 10vw #071f2d;
+}
+#galleryHalls .house-mark{display:none}
+#galleryHalls .hall-home:before{content:"";width:38px;height:38px;background:url(tide.svg) center/contain no-repeat}
+#galleryHalls .hall-home,#atlas #leaveCollection{justify-self:start;white-space:nowrap;gap:10px;font-size:14px;min-height:44px}
+#atlas #closeAtlas,#galleryHalls .hall-close{justify-self:end;margin:0}
+:is(#galleryHalls,#atlas) .room-links{display:flex;align-items:stretch;gap:clamp(22px,4vw,64px);height:100%}
+:is(#galleryHalls,#atlas) .room-links>:is(button,span){
+ display:inline-flex;align-items:center;gap:10px;position:relative;color:#bfd5dc;
+ white-space:nowrap;min-height:44px;margin:0;padding:0;border:0;border-radius:0;
+ background:none;font:16px/1.4 system-ui;letter-spacing:.06em;box-shadow:none
+}
+:is(#galleryHalls,#atlas) .room-links svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+:is(#galleryHalls,#atlas) .room-links>[aria-current],:is(#galleryHalls,#atlas) .room-links>button:hover{color:var(--museum-gold)}
+:is(#galleryHalls,#atlas) .room-links>[aria-current]:after{
+ content:"";position:absolute;bottom:-1px;height:2px;left:0;right:0;background:currentColor
+}
+#galleryHalls .hall-heading{justify-content:flex-start;align-items:center;gap:18px}
+#galleryHalls .hall-heading .hall-saved{font:14px system-ui;white-space:nowrap;min-height:44px;letter-spacing:.02em}
+#atlas .collection-title{justify-content:flex-start;gap:18px;align-items:baseline}
+#galleryLink{min-height:44px;font:14px system-ui;color:var(--museum-cream);padding:0}
+#galleryLink:hover,#collectionLink:hover{color:var(--museum-gold)}
+@media(max-width:760px){
+ #atlas .atlas-head,#galleryHalls .hall-bar{min-height:64px}
+ #galleryHalls .hall-home:before,#atlas #leaveCollection img{display:none}
+ #galleryHalls .hall-home:after,#atlas #leaveCollection:after{content:attr(data-short);font:13px system-ui;letter-spacing:0}
+ #galleryHalls .hall-home,#atlas #leaveCollection{font-size:0;width:52px;gap:0;justify-content:flex-start}
+ :is(#galleryHalls,#atlas) .room-links{gap:24px}
+ :is(#galleryHalls,#atlas) .room-links>:is(button,span){font-size:14px;gap:7px;letter-spacing:.02em}
+ :is(#galleryHalls,#atlas) .room-links svg{width:19px;height:19px}
+ #galleryHalls .hall-heading,#atlas .collection-title{display:grid;grid-template-columns:1fr auto;gap:3px 8px}
+ #galleryHalls .hall-heading>span,#atlas .collection-title>span{grid-column:1/-1;grid-row:2}
+ #galleryHalls .hall-heading .hall-saved{grid-column:2;grid-row:1/3;font-size:13px}
+ #galleryHalls .hall-heading:has(.hall-saved)>span{grid-column:1}
+ header #galleryLink{font-size:12px}
+}
+@media(max-width:365px){
+ :is(#galleryHalls,#atlas) .room-links{gap:15px}
+ :is(#galleryHalls,#atlas) .room-links>:is(button,span){font-size:13px;gap:5px}
+ main:not(.exhibit) header small{gap:12px}
+}
+
+main header #homeBrand,main header small>*{white-space:nowrap;flex-shrink:0}
+main header :is(#galleryLink,#collectionLink){display:inline-flex;align-items:center;gap:8px}
+main header :is(#galleryLink,#collectionLink) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+main header #visitGuide{padding:0;min-height:44px}
+@media(max-width:760px){
+ main:not(.exhibit) header{gap:6px}
+ main:not(.exhibit) header small{gap:13px}
+ main header :is(#galleryLink,#collectionLink) svg{display:none}
+ main header #homeBrand b{letter-spacing:.14em}
+ #atlas .atlas-head,#galleryHalls .hall-bar{grid-template-columns:1fr auto 1fr}
+}
+@media(max-width:365px){
+ main:not(.exhibit) header small{gap:9px}
+ main header #homeBrand{column-gap:4px}
+ main header #homeBrand b{font-size:16px;letter-spacing:.1em}
+ main header #homeBrand span{letter-spacing:.13em}
+ main header #homeBrand img{width:28px;height:28px}
+ #galleryHalls .hall-home:after,#atlas #leaveCollection:after{font-size:12px}
+}
+
+/* The same fine current crosses the gallery and natural history headings. */
+#galleryHalls .hall-heading,#atlas .collection-title{
+ position:relative;isolation:isolate;align-items:center;display:grid;
+ grid-template-columns:1fr auto;gap:4px 10px;
+ margin:clamp(21px,3.4vh,48px) 0 clamp(19px,3vh,38px)
+}
+#galleryHalls .hall-heading::after,#atlas .collection-title::after{
+ content:"";position:absolute;inset:0 0 0 auto;width:70%;pointer-events:none;z-index:-1;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 730 115' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23e0cb98' stroke-width='.9' d='M0 56C160 95 220 -48 385 46 S610 -2 730 26M0 58C160 91 220 -40 385 49 S610 2 730 30M0 60C160 87 220 -32 385 52 S610 6 730 34M0 62C160 83 220 -24 385 55 S610 10 730 38M0 64C160 79 220 -16 385 58 S610 14 730 42M0 66C160 75 220 -8 385 61 S610 18 730 46M0 68C160 71 220 0 385 64 S610 22 730 50M0 70C160 67 220 8 385 67 S610 26 730 54M0 72C160 63 220 16 385 70 S610 30 730 58M0 74C160 59 220 24 385 73 S610 34 730 62M0 76C160 55 220 32 385 76 S610 38 730 66M0 78C160 51 220 40 385 79 S610 42 730 70M0 80C160 47 220 48 385 82 S610 46 730 74M0 82C160 43 220 56 385 85 S610 50 730 78'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 35%,#000 74%,transparent);opacity:.26
+}
+#atlas .collection-title::after{transform:scaleX(-1);opacity:.21}
+#galleryHalls .hall-heading::before,#atlas .collection-title::before,.band-title>small{
+ content:attr(data-eyebrow);color:var(--museum-gold);letter-spacing:.19em;
+ font:11px/1.5 Georgia,serif;padding-left:40px;
+ background:linear-gradient(currentColor,currentColor) left center/29px 1px no-repeat
+}
+#atlas .collection-title::before{content:"MARINE LIFE"}
+#galleryHalls .hall-heading>strong,#atlas #atlasTitle{grid-area:2/1}
+#atlas .collection-title>span,#galleryHalls .hall-heading>span{grid-area:3/1;color:#c4dbe3}
+#galleryHalls .hall-heading .hall-saved{grid-area:1/2/4;align-self:center}
+#galleryHalls .hall-poster:before{background:linear-gradient(0deg,#001322fa,transparent 59%),linear-gradient(148deg,#021824b8,transparent 48%)}
+#galleryHalls .hall-poster span{color:#fff9e9}
+#galleryHalls .hall-poster b{color:#ffe2ad}
+#galleryHalls :is(.picks,.works) button{align-self:start}
+#galleryHalls :is(.picks,.works) .hall-caption strong{display:flex;justify-content:space-between;align-items:center}
+#galleryHalls :is(.picks,.works) .hall-caption strong:after{content:'↗';font:16px Georgia;color:var(--museum-gold)}
+#galleryHalls .hall-section{display:flex;align-items:center;gap:20px}
+#galleryHalls .hall-section:after{content:'';flex:1;height:1px;background:var(--museum-line)}
+#atlas #plates .plate .model-fig{
+ position:relative;isolation:isolate;
+ background:radial-gradient(ellipse at 46% -22%,#417e8c 0%,#1d5365 38%,#0a3043 69%,#051e30)!important
+}
+#atlas #plates .plate:nth-child(3n+2){--sun-angle:88deg}
+#atlas #plates .plate:nth-child(3n){--sun-angle:65deg}
+#atlas #plates .model-fig:before{
+ content:'';position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(var(--sun-angle,116deg),transparent 9%,#abede90a 24%,transparent 34%,#aae7dc0f 39%,transparent 52%,#aff3e707 62%,transparent 77%),
+ radial-gradient(ellipse 43% 9% at 50% 81%,#00142169,transparent)
+}
+#atlas #plates .plate{display:flex;flex-direction:column;align-items:stretch}
+#atlas #plates .row-heading{margin-bottom:2px}
+#atlas #plates .plate-latin{min-height:0;overflow-wrap:anywhere}
+#atlas .field-cue,#tracking .field-cue{display:block;font:14px/1.55 system-ui;letter-spacing:.025em;color:#edd3a7}
+#atlas .field-cue{padding-top:8px;margin-top:auto}
+#atlas #plates .plate:is(:hover,:focus-visible) .paired-art{outline:1px solid #f4d2a982;outline-offset:-1px}
+#tracking .follow-name{text-align:left;display:grid;gap:1px;padding-block:8px;min-width:0}
+#tracking .field-cue{font-size:12px;color:#c2dce2;white-space:normal;letter-spacing:0}
+#tracking:not(.folded) .field-cue,#tracking .field-cue:empty{display:none}
+#shell.observation #tracking.folded .trackhead{background:transparent}
+#shell.observation #placeLabel small,#homeBrand span{color:var(--museum-gold)}
+#shell.observation #placeLabel b{letter-spacing:.16em}
+@media(max-width:760px){
+ #galleryHalls .hall-heading,#atlas .collection-title{margin:17px 0 15px;gap:3px 5px}
+ #galleryHalls .hall-heading::before,#atlas .collection-title::before{font-size:10px;letter-spacing:.14em}
+ #galleryHalls .hall-heading::after,#atlas .collection-title::after{width:59%;opacity:.18}
+ #atlas .field-cue{font-size:12px;letter-spacing:0;padding-top:5px}
+ #atlas #plates .plate{align-self:stretch}
+ #atlas .filter-panel{position:sticky;z-index:2;top:calc(64px + env(safe-area-inset-top));padding:5px 0;margin:5px 0 12px;background:#092735;box-shadow:0 0 0 8vw #092735;clip-path:inset(0 -8vw)}
+ #atlas.guide.atlas{scroll-padding-top:calc(130px + env(safe-area-inset-top))}
+}
+@media(max-height:560px){
+ #atlas .filter-panel{position:static}
+ #atlas.guide.atlas{scroll-padding-top:calc(84px + env(safe-area-inset-top))}
+ #tracking .field-cue{display:none}
+}
+@media(max-width:365px){
+ #galleryHalls .hall-heading::after{display:none}
+ #galleryHalls .hall-heading .hall-saved{font-size:12px}
+ #atlas .field-cue{letter-spacing:-.02em}
+}
+
+/* The short lead-in stays inside the existing two-line nameplate.
+   Keep the observation cue visible for quick arrivals and show a status
+   in its place on a slower connection. Failures retain the retry button. */
+#tracking .approach-text{display:none}
+#tracking #rigStatus.approaching:not([hidden])::before{
+ content:"";height:2px;flex:0 0 42px;border-radius:2px;
+ background:linear-gradient(90deg,#78ced366,#ffe4a8,#78ced366) 0 0 / 220% 100%;
+ animation:portrait-glint 1.6s ease-in-out infinite alternate
+}
+@supports selector(:has(*)){
+ @media (min-height:561px){
+  #tracking.folded:has(#rigStatus.approaching:not([hidden])) .follow-name{position:relative}
+  #tracking.folded:has(#rigStatus.approaching:not([hidden])) .field-cue{animation:portrait-cue .22s .82s ease-out both}
+  #tracking.folded:has(#rigStatus.approaching:not([hidden])) .approach-text{
+    display:block;position:absolute;bottom:8px;white-space:nowrap;
+    font:12px/1.55 system-ui;letter-spacing:0;color:#aee4df;
+    animation:portrait-cue .24s .9s ease-in reverse both
+  }
+  #tracking.folded #rigStatus.approaching:not([hidden]){
+    position:absolute;inset:auto 15px 0 15px;display:block;
+    padding:0;pointer-events:none;overflow:hidden;border-radius:4px
+  }
+  #tracking.folded #rigStatus.approaching:not([hidden])::before{
+    display:block;width:100%;background-size:215% 100%
+  }
+  #tracking.folded #rigStatus.approaching span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+ }
+}
+@keyframes portrait-glint{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes portrait-cue{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #tracking #rigStatus.approaching:not([hidden])::before{animation:none;background-position:50% 0}
+}
+
+#tracking #rigStatus.approaching.receiving:not([hidden])::before{
+ animation:none;
+ background:linear-gradient(90deg,#79cfcf,#ffe4a8) left center / var(--received) 100% no-repeat,#78ced32b;
+}
+
+/* Keep exhibition images and specimen plates on the same baseline. */
+#galleryHalls :is(.picks,.works) button{
+ display:flex;flex-direction:column;align-items:stretch;align-self:stretch;
+ border-bottom:1px solid var(--museum-line);padding-bottom:14px
+}
+#galleryHalls :is(.picks,.works) .hall-caption{display:flex;flex:1;flex-direction:column;gap:5px}
+#galleryHalls :is(.picks,.works) .hall-caption strong{font:clamp(18px,1.42vw,26px)/1.4 var(--museum-serif);letter-spacing:.06em}
+#galleryHalls :is(.picks,.works) .hall-caption>span{margin-top:auto;color:#edd3a7}
+#galleryHalls :is(.picks,.works) button:is(:hover,:focus-visible){border-color:var(--museum-gold)}
+#atlas .atlas-search{border-radius:var(--plate-radius)}
+#atlas .atlas-search:focus-within{border-color:var(--museum-gold)}
+main:not(.exhibit) header :is(#galleryLink,#collectionLink,#visitGuide){color:var(--museum-cream);min-height:44px}
+main:not(.exhibit) header :is(#galleryLink,#collectionLink,#visitGuide):hover{color:var(--museum-gold)}
+@media(max-width:760px){
+ #galleryHalls :is(.picks,.works) .hall-caption strong{font-size:16px}
+ #galleryHalls :is(.picks,.works) button{padding-bottom:10px}
+ main:not(.exhibit) header{padding-top:max(9px,env(safe-area-inset-top));padding-bottom:9px;border-bottom:1px solid var(--museum-line)}
+ main:not(.exhibit) header small{gap:clamp(9px,3.65vw,18px)}
+ main:not(.exhibit) header :is(#galleryLink,#collectionLink,#visitGuide){font-size:clamp(12px,3.4vw,14px)}
+}
+/* Sound follows the active gallery surface, including top-layer dialogs. */
+#galleryHalls .hall-tools{justify-self:end;display:flex;align-items:center;gap:10px}
+:is(#galleryHalls,#sceneGallery,main.exhibit) button.room-sound{
+ display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;
+ color:#b6d0d8;background:none;border:0;border-radius:50%;cursor:pointer;
+}
+:is(#galleryHalls,#sceneGallery,main.exhibit) button.room-sound:is(:hover,[aria-pressed=true]){color:#f5d398}
+.room-sound[aria-pressed=true] .silent,main:not(.exhibit) .room-sound{display:none}
+@media(max-width:760px){
+ #galleryHalls .hall-tools{gap:0}
+ #galleryHalls .hall-bar{grid-template-columns:1fr auto 1fr}
+ #galleryHalls .room-links{gap:15px}
+ main.exhibit header{gap:8px}
+}
+@media(max-width:450px){
+ #galleryHalls .hall-bar{grid-template-columns:minmax(48px,1fr) auto minmax(88px,1fr)}
+ #galleryHalls .room-links svg{display:none}
+ #sceneGallery .museum-top{gap:4px}
+ #sceneGallery .museum-top button{padding-inline:5px;white-space:nowrap}
+ main.exhibit header #number{display:none}
+ main.exhibit header #back{padding-left:10px;white-space:nowrap}
+ main.exhibit header .room-sound{margin-left:auto}
+}
+
+#reviewFlag{position:fixed;bottom:0;right:0;z-index:99;color:#afc7c8;background:#0b2125;padding:2px 9px;font:10px/1.5 sans-serif;pointer-events:none}.paired-art:has(>.model-fig:only-child){grid-template-columns:1fr}.spec-ident:has(#trackPhotoLink[hidden]){grid-template-columns:1fr}#trackPhotoLink[hidden]{display:none}</style><link rel="preload" as="fetch" crossorigin href="assets-lite/48.glb"><meta name="pacific-light-128" content="lighting/c98f6d744fd61e8f.bin"><meta name="pacific-light-256" content="lighting/15ed53e7b1e21fe0.bin"><link rel="icon" type="image/svg+xml" href="tide.svg"></head><body class="tidal"><div id="admission"><section><small>OSAKA AQUARIUM　 /　 KAIYUKAN</small><svg class="arrival" viewBox="0 0 520 188" aria-hidden="true">
+<defs>
+ <linearGradient id="hide" x1="0" y1="0" x2="0.2" y2="1">
+   <stop stop-color="#65bebb"/><stop offset=".75" stop-color="#176276"/><stop offset="1" stop-color="#093849"/>
+ </linearGradient>
+ <pattern id="spots" width="26" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+  <path d="M2 0V15 M0 2H26" stroke="#ecffdb" stroke-width=".65" opacity=".56"/>
+  <circle cx="9" cy="7" r="1.55" fill="#fff5cb"/><circle cx="19" cy="6" r="1.25" fill="#fff5cb"/>
+  <circle cx="14" cy="13" r="1.2" fill="#fff5cb"/><circle cx="24" cy="12" r="1" fill="#fff5cb"/>
+ </pattern>
+ <path id="back" d="M88 111 Q123 106 140 98 L134 85 Q143 83 157 95 Q181 87 208 78 Q214 62 210 30 Q229 31 257 68 Q360 50 440 78 Q460 85 442 99 Q409 117 306 122 Q257 122 201 111 L181 120 L185 110 Q115 119 87 119 Q76 145 41 161 Q73 122 60 91 L27 23 Q57 30 88 111Z"/>
+</defs>
+<g stroke="#b8dcdc" stroke-width=".65" fill="none" opacity=".5">
+ <path d="M0 133Q105 151 269 106T520 81 M29 143Q120 152 260 122T507 98"/>
+ <circle cx="347" cy="90" r="83" stroke-dasharray="1 5"/><circle cx="347" cy="90" r="72"/>
+</g>
+<g class="drifter">
+ <use href="#back" fill="url(#hide)" stroke="#b2ceba" stroke-width="1"/>
+ <use href="#back" fill="url(#spots)" opacity=".8"/>
+ <path d="M87 116Q180 93 267 89T452 90Q423 122 303 124Q255 124 194 110Q112 122 87 116" fill="#c8e0d6" opacity=".68"/>
+ <path d="M165 105Q280 68 391 77M170 108Q277 81 373 87" fill="none" stroke="#bde0c5" opacity=".72"/>
+ <path d="M354 103Q330 133 269 160L294 108" fill="url(#hide)" stroke="#bad8c5" stroke-width=".8"/>
+ <path d="M354 103Q330 133 269 160L294 108" fill="url(#spots)" opacity=".7"/>
+ <path d="M383 90l-3 16m-4-16-3 17m-4-16-3 17m-4-16-3 17m-4-16-3 17M432 94l17-4" stroke="#144957" fill="none" stroke-width="2"/>
+ <circle cx="425" cy="89" r="3" fill="#092637" stroke="#ffebbf"/>
+</g></svg>
+<h2>太平洋</h2><p class="summary">43 种生物　·　21 幅艺术展景　·　实时三维复原</p><progress max="1" value="0" aria-label="入馆准备"></progress><p role="status">正在准备展馆…</p><button hidden>重新载入</button><a id="liteReturn" href="index.html#plates">切换到轻量图版 ↗</a></section></div><div id="shell"><header><a class="brand" href="index.html" aria-label="返回海遊館首页" style="color:inherit;text-decoration:none"><span class="brandmark" aria-hidden="true"></span><div class="word"><b class="name" lang="ja">海遊館</b><small>OSAKA AQUARIUM<br>KAIYUKAN</small></div></a><div class="tools"><nav class="tide-choices" aria-label="画面表现"><button id="astralSwitch" aria-pressed="true" title="星海艺术模式">星海</button><button id="tideCinema" aria-pressed="true">潮影</button></nav><button class="iconbutton atlaslink" id="openAtlas" aria-label="生物图鉴（43 种）" title="选择并跟随水槽里的一种鱼"><span class="atlas-lines" aria-hidden="true">≋</span><span>生物图鉴</span><b>43</b></button><i class="divider"></i><button class="iconbutton" id="immersive" title="隐藏界面 · H" aria-label="隐藏界面"><i class="ico full" aria-hidden="true"></i></button></div></header>
+<main id="stage" aria-label="太平洋水槽三维场景"><div id="notice" role="status">正在打开太平洋展馆…</div><span id="sceneTag"></span><span id="astralMark" hidden></span><aside id="tracking" hidden><div class="trackhead"><span id="trackId"></span><button id="trackEnd" title="回到刚才的观览位置" aria-label="结束跟拍">×</button></div><div class="spec-ident"><a id="trackPhotoLink" href="#" target="_blank" rel="noopener" aria-label="查看物种资料"><img id="trackReal" alt="" width="96" height="96"><span id="trackRealName"></span></a><div><strong id="trackTitle"></strong><i id="trackLatin"></i><p id="trackNote"></p></div></div><div class="counts-pair"><span>场景模型<b id="trackSim"></b></span><span>馆方记录<b id="trackObserved"></b></span></div><p id="trackEvidence"></p><div class="trackfoot"><button id="trackStudio" aria-pressed="false" title="同一条鱼的独立布光，可拖动环视">标本观察</button><button id="trackBack">‹ 生物图鉴</button><a href="#" id="trackSource" target="_blank" rel="noopener">馆方条目 ↗</a></div></aside><span class="stage-caption" id="caption" aria-live="polite">太平洋 · 水下观察</span><span class="hand" id="hint">拖动环顾　·　滚轮调焦</span><button id="cleanReturn">显示界面</button></main>
+<footer><div><div class="titleline"><h1>太平洋</h1><em>Pacific Ocean</em></div></div><div class="transport"><button id="play" class="round" aria-label="暂停游动" title="暂停 / 继续（空格）" aria-pressed="false"><i class="pause" aria-hidden="true"></i></button><button id="restore" class="round" aria-label="重置当前视角" title="重置当前视角（R）"><i class="reset" aria-hidden="true">↺</i></button></div></footer></div>
+<dialog class="guide atlas" id="atlas" aria-labelledby="atlasTitle"><header class="atlas-head"><button id="leaveCollection"><img src="tide.svg" alt="">← 继续观赏</button><span>FIELD COLLECTION</span><button class="closeAtlas" id="closeAtlas" aria-label="关闭生物图鉴">×</button></header><div class="atlas-inner"><div class="collection-title"><h2 id="atlasTitle">生物典藏</h2><span>选择一种生物，跟随它游入水槽</span></div><div class="atlas-search"><label for="speciesFind">查找</label><input id="speciesFind" type="search" placeholder="搜索中文名、日文名或学名" autocomplete="off"/></div><div class="filter-panel"><nav id="atlasFilters" aria-label="按分类筛选"></nav><strong id="atlasCount" aria-live="polite"></strong></div><div id="plates"></div><p class="atlas-foot">依据 <a target="_blank" rel="noopener" href="https://www.kaiyukan.com/connect/encyclopedia/?exhibitionArea=pacific&amp;classification=all&amp;isExhibition=on&amp;pager=1">海游馆在展图鉴 ↗</a>（2026-11-27）：主展区 41 种，另有 2 种将太平洋列为副展区。图版为三维模型，数量为场景配置，不代表当天展况。</p><details class="count-method"><summary>1,500 尾怎样得出？</summary><p><a href="https://www.newsgawakaru.com/knowledge/87033/" target="_blank" rel="noopener">2024 年 9 月原刊的采访 ↗</a>（2026 年 4 月转载）介绍太平洋水槽为约 50 种、1,500 个体。这是整缸概数，非同日逐种盘点。本模型将 1,500 作为密度目标：优先采用有日期的本槽记录；无法核实的部分主要分配给群游鱼。选中任一物种可查看模型数、实馆记录及其日期。不同日期的数字不能相加当作今天的库存。</p></details></div></dialog>
+<noscript>请启用 JavaScript 并使用支持 WebGL 2 的浏览器打开场景。</noscript><style>
+body #admission .arrival,body #admission .summary{display:none}
+body #admission{isolation:isolate;text-align:left;place-items:end start;overflow:auto;padding:clamp(28px,7vw,110px);background:#041b2b}
+#admission #plateCover,#admission::before{position:fixed;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:68% 50%;pointer-events:none}
+#admission::before{content:'';z-index:-1;background:linear-gradient(90deg,#011524dc,transparent 84%),linear-gradient(0deg,#021523fa,transparent 85%)}
+#admission section{width:min(480px,100%);text-shadow:0 1px 6px #001224;min-width:0}
+#admission h2{font-size:clamp(32px,5vw,68px);letter-spacing:.11em;text-indent:0;margin:6px 0 14px}
+#admission small{letter-spacing:.17em;color:#ffdfa6}
+#admission p#plateNote{font-size:15px;letter-spacing:.025em;line-height:1.85;color:#fff7e6;min-height:5.6em;margin:0}
+#admission progress{display:block;height:3px;margin:12px 0;background:#98b6bf55}
+#admission progress:indeterminate{background:linear-gradient(90deg,transparent 20%,#ffdb97 46%,transparent 72%) 0 0/220% 100%;animation:prepare 2.6s ease-in-out infinite}
+#admission progress:indeterminate::-webkit-progress-bar{background:transparent}
+@keyframes prepare{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){#admission progress:indeterminate{animation:none}}
+#admission p[role=status]{font-size:13px;letter-spacing:.04em;min-height:1.6em}
+#admission #liteReturn,#admission #nextNote{display:inline-flex;align-items:center;min-height:46px;padding:0 12px 0 0;border:0;color:#ffdd9d;font:14px system-ui;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+#admission #openingPause{margin-left:12px;padding:0 8px;min-height:46px;background:none;border:none;color:white;font:14px system-ui}
+#admission button#arrivalSound{position:fixed;top:max(20px,env(safe-area-inset-top));right:max(4vw,env(safe-area-inset-right));color:#fff2d9;border:1px solid #e8f7ff4a;border-radius:24px;background:#03172b9c;display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 16px;font:13px system-ui;letter-spacing:.06em;cursor:pointer;z-index:9}
+#admission #arrivalSound svg{color:#f3d49e}
+#admission #arrivalSound:hover{background:#06152ddc}
+#admission #arrivalSound[aria-pressed=false]{background:#ffe2ad;color:#031323}
+#admission #arrivalSound[aria-pressed=false] svg{color:inherit}
+#admission #openingBack{padding:0 8px;min-height:46px;background:none;border:0;color:#ffe0a6;font:14px system-ui}
+#admission #fishCue{position:fixed;top:0;left:0;display:grid;place-items:center;width:48px;height:48px;min-width:0;min-height:0;margin:0;padding:0;background:none;color:#fff8e8;border:0;overflow:visible;z-index:8;touch-action:manipulation}
+#admission[data-live] section{pointer-events:none}
+#admission[data-live] section :is(a,button){pointer-events:auto}
+#admission[data-live] :is(#openingPause,#openingBack){margin:0}
+#admission #nextNote{margin-left:12px;color:#e9f4f6}
+#admission button:not(#nextNote){margin-right:15px}
+#admission [hidden],#admission[data-error=true] #nextNote{display:none!important}
+@media(max-width:650px){
+ body #admission{padding:24px 6vw max(26px,env(safe-area-inset-bottom))}
+ #admission #plateCover{height:62svh;object-position:95% 50%}
+ #admission::before{background:linear-gradient(0deg,#041b2b 39%,#041b2b99 56%,transparent 80%)}
+ #admission section{padding-top:min(25vh,200px)}
+ #admission p#plateNote{font-size:14px}
+}
+@media(max-height:480px){body #admission{padding:15px 5vw}#admission section{padding:0}#admission p#plateNote{min-height:0;font-size:13px}#admission h2{margin:2px 0}}
+body #admission[data-live]:not([data-error]){background:transparent;padding:clamp(16px,4vw,54px) 6vw max(18px,env(safe-area-inset-bottom))}
+#admission[data-live]:not([data-error]) #plateCover,
+#admission[data-live]:not([data-error]) :is(h2,small,#plateNote,#nextNote){display:none}
+#admission[data-live]:not([data-error])::before{background:linear-gradient(0deg,#021523ed,transparent min(40vh,280px))}
+#admission[data-live] section{padding:0}
+body:has(#admission[data-live]) #shell :is(header,footer,#stage>*:not(canvas)),
+body:has(#admission[data-live]) #shell>*:not(#stage){visibility:hidden}
+
+
+body #admission.at-window:not([data-live]){background:#020e24;padding:5vh 6vw max(5.8svh,env(safe-area-inset-bottom))}
+#admission.at-window #plateCover{height:100%;object-position:80% 42%}
+#admission.at-window::before{background:linear-gradient(0deg,#010b1e91,transparent 40%),linear-gradient(60deg,#020b21a3,transparent 48%)}
+#admission.at-window section{width:min(100%,375px);padding:0}
+#admission.at-window small{display:flex;align-items:center;gap:13px;font:11px/1.5 Georgia,serif;letter-spacing:.22em;color:#f3d49e}
+#admission.at-window small:before{content:'';width:30px;height:1px;background:currentColor}
+#admission.at-window h2{font:normal clamp(34px,min(3.7vw,6.2svh),64px)/1.25 Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.13em;margin:12px 0;color:#fff9ed}
+#admission.at-window p#plateNote{min-height:0;font-size:14px;letter-spacing:.06em;color:#e0e8ed}
+#admission.at-window progress{height:2px;margin:26px 0 10px}
+#admission.at-window progress[value]{background:#a6cde12e}
+#admission.at-window progress::-webkit-progress-bar{background:transparent}
+#admission.at-window progress::-webkit-progress-value{background:#f3d49e;transition:width .36s ease-out}
+#admission.at-window progress::-moz-progress-bar{background:#f3d49e}
+#admission.at-window p[role=status]{color:#aec5d4;font-size:12px;line-height:1.7;letter-spacing:.09em;margin:0 0 10px}
+#admission.at-window .percent{float:right;font:italic 15px Georgia,serif;letter-spacing:.06em;color:#f5dfb8}
+#admission:is([data-live],[data-error]) .percent{display:none}
+#admission.at-window :is(#liteReturn,#nextNote){font-size:13px;letter-spacing:.06em;text-decoration:none;color:#d5e3e9}
+#admission.at-window #liteReturn{color:#f3d49e}
+#admission.at-window :is(#liteReturn,#nextNote):hover{color:white;text-decoration:underline}
+#admission.at-window #nextNote::before{content:"";width:1px;height:12px;background:#d5e3e94a;margin-right:22px}
+@media(max-aspect-ratio:1/1){
+ #admission.at-window #plateCover{object-position:60% 18%}
+ #admission.at-window::before{background:linear-gradient(0deg,#010b1eb5,transparent 58%)}
+ body #admission.at-window:not([data-live]){padding:5vh 7vw max(6svh,env(safe-area-inset-bottom))}
+ #admission.at-window section{width:min(100%,440px)}
+ #admission.at-window h2{font-size:clamp(32px,9vw,46px)}
+ #admission.at-window p#plateNote{font-size:13px}
+ #admission.at-window small{font-size:10px}
+}
+@media(max-height:540px){
+ body #admission.at-window:not([data-live]){padding:12px 5vw max(8px,env(safe-area-inset-bottom))}
+ #admission.at-window section{width:min(100%,294px)}
+ #admission.at-window small{font-size:9px}
+ #admission.at-window h2{font-size:27px;margin:6px 0}
+ #admission.at-window p#plateNote{font-size:12px}
+ #admission.at-window progress{margin:14px 0 6px}
+ #admission.at-window p[role=status]{margin:0}
+ #admission.at-window::before{background:linear-gradient(50deg,#010b1eeb,transparent 60%)}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ #admission.at-window:not([data-error]) section{animation:arrival-label .48s ease-out both}
+ @keyframes arrival-label{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+ /* The still and the swimmer have different silhouettes. Clear the plate
+    into the colour of the shaft of light before revealing the live window. */
+ #admission.at-window[data-live]:not([data-error]) #plateCover{
+   display:block;animation:window-plate .34s ease-in-out both
+ }
+ #admission.at-window[data-live]:not([data-error])::after{
+   content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;
+   background:linear-gradient(#000d16 var(--lintel,3%),#00101ee6 calc(var(--lintel,3%) + 4%),transparent 22%),
+     linear-gradient(68deg,transparent 36%,#b4f0ef12 41%,transparent 45%,#b4f0ef29 55%,transparent 61%),
+     radial-gradient(ellipse 60% 54% at 53% 23%,#7cbaca,transparent 70%),
+     linear-gradient(#062338,#0b546e 37%,#04354e 56%,#021523 88%);
+   animation:window-light .55s .30s ease-out both
+ }
+ @media(max-aspect-ratio: 3/5){
+   #admission.at-window[data-live]:not([data-error])::after{
+     --lintel:12%
+   }
+ }
+ @keyframes window-plate{from{opacity:1}to{opacity:0;visibility:hidden}}
+ @keyframes window-light{from{opacity:1}to{opacity:0;visibility:hidden}}
+}
+body #admission.specimen{background:radial-gradient(ellipse at 70% 47%,#23546a,#061e30 65%,#011422);align-items:center}
+#admission.specimen::before{display:none}
+#admission .spec-orbit{position:fixed;left:71%;top:49%;width:min(43vw,74svh);height:auto;transform:translate(-50%,-50%);z-index:-3;pointer-events:none}
+#admission .spec-orbit circle{fill:none;stroke:#d3eaf331;stroke-width:.7}
+#admission .spec-orbit .rim{stroke-dasharray:1 5;stroke-width:3}
+#admission .spec-orbit .trace{stroke:#ffdb97;stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .45s ease-out}
+#admission .spec-number{display:flex;align-items:center;gap:12px;color:#ffe0a6;font:12px Georgia,serif;letter-spacing:.17em;margin-bottom:26px}
+#admission .spec-number img{width:34px;height:34px}
+#admission.specimen #plateNote{min-height:4em}
+#admission.specimen progress{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+@media(prefers-reduced-motion:reduce){#admission .spec-orbit .trace{transition:none}}
+@media(max-height:520px){#admission .spec-number{display:none}#admission.specimen section{width:43vw}#admission.specimen #plateNote{min-height:0}}
+#admission.specimen #plateCover{object-fit:contain;width:50%;height:65%;left:46%;top:17%;object-position:center;filter:drop-shadow(0 20px 28px #00121d66)}
+#admission.specimen section{width:min(36vw,440px);padding:0}
+#admission.specimen h2{font:normal clamp(28px,3.5vw,52px)/1.3 Georgia,SimSun,serif}
+#admission.specimen small{font:italic 16px Georgia;letter-spacing:.05em}
+#admission.specimen #nextNote{display:none}
+@media(max-aspect-ratio:1/1){
+ body #admission.specimen{align-items:end;background:radial-gradient(ellipse at 50% 28%,#24566a,#061e30 64%,#011422)}
+ #admission .spec-orbit{left:50%;top:26svh;width:min(74vw,39svh)}
+ #admission .spec-number{position:absolute;top:max(12px,env(safe-area-inset-top));left:6vw}
+ #admission.specimen #plateCover{width:88%;left:6%;height:38svh;top:7svh}
+ #admission.specimen section{width:100%;padding-top:40svh}
+}
+body dialog#admission.recovery{position:fixed;inset:0;display:grid;max-height:none;max-width:none;width:100%;height:100%;box-sizing:border-box;border:none;margin:0;color:#fff;z-index:10000}
+#admission.recovery::backdrop{background:#031829}
+#admission.recovery #plateNote{display:none}
+#admission.recovery p[role=status]{font:15px/1.7 system-ui;color:#e6f2f7;margin:10px 0 20px}
+#admission.recovery button{border:none;background:#ffe2ab;color:#072134;padding:0 19px;min-height:48px;font:15px system-ui;letter-spacing:.07em;border-radius:24px}
+#admission.recovery :focus-visible{outline:2px solid white;outline-offset:4px}
+@media(max-height:420px){#admission.recovery p[role=status]{margin:6px 0}#admission.recovery section{padding:0}}
+body #admission.specimen[data-live]:not([data-error]){align-items:end;touch-action:none;cursor:grab}
+#admission.specimen[data-live] h2 span{display:inline-block;margin-left:1.2em;font:13px system-ui;letter-spacing:.08em;color:#c7e6ea}
+#admission.specimen[data-live]:not([data-error]) :is(.spec-orbit,.spec-number){display:none}
+#admission.specimen[data-live]:not([data-error]) section{padding:0;width:min(100%,440px)}
+#admission.specimen[data-live]:not([data-error]) h2{display:block!important;font-size:22px;margin:0 0 8px}
+#admission.specimen[data-live]:not([data-error])::before{display:block}
+@media(prefers-reduced-motion:no-preference){
+ #admission.specimen[data-live]:not([data-error])::after{content:"";position:absolute;inset:0;z-index:-1;background:#061e30;animation:portrait-light .8s ease-out both;pointer-events:none}
+ @keyframes portrait-light{to{opacity:0}}
+}
+</style>
+<script>
+(()=>{
+ const initial=document.getElementById('admission');
+ const template=initial.querySelector('section').cloneNode(true);
+ function cover(gate,params){
+ const section=gate.querySelector('section');
+ const works=[["water", "太平洋水槽", "先看鲸鲨，再看它身后的鱼群。随着距离拉开，银色的鳞片一点点融进蓝色，水的厚度也就显出来了。"], ["firefly", "萤火海", "触碰靠在一起的小鱼，看光从一条鱼传到下一条。再等一会儿，看远处的小鱼接住微光。"], ["inkwash", "水墨海", "朱日洇进远山，鲸鲨的白斑是纸上的留白。顺着鱼尾收笔，长按盖一枚朱印，让游鱼替你续墨。"], ["dunhuang", "敦煌海", "沿着鱼群舞一条金边飘带。长按让莲花逐瓣展开，与远处的圆形莲纹遥相呼应。"], ["stars", "星海", "沿鲸鲨背上的白斑连一串星。长按留下一颗环行星，等鱼群游近，看它们把星座连到哪里。"], ["nacre", "螺钿海", "黑漆上嵌着细碎贝母。沿蝠鲼的胸鳍划过，看指尖下的碎片从珍珠白转向青绿与淡紫。"], ["ukiyo", "浮世海", "远山沉进靛蓝色的波涛。轻点水面，等一圈水纹穿过波峰，再用手指勾出自己的浪花。"], ["lacquer", "漆金海", "朱日悬在黑漆上。沿鱼背划过，停在鱼群身边，等待金脉慢慢分枝。看鱼转身时的金箔如何与裂隙相接。"], ["aurora", "极光海", "横划拨响七道光弦，上下拖动改变光幕的高度。松手，光点向鱼群汇聚，再倒序归来。开启水下音景，听见高一个八度的回声。"], ["amber", "琥珀海", "轻点游鱼，把这一瞬封进琥珀。拖动琥珀，转一转、挪开它，看看那条鱼已经游到了哪里。"], ["exposure", "长曝光海", "按住鱼群，让它们的游迹在快门里多停片刻。再划一道蓝金色的光，比较手的速度和鱼的速度。"], ["cyanotype", "蓝晒海", "在鳐鱼身上停留两秒，圆形感光区会逐渐展开。趁鱼鳍与白斑在蓝底上反相显影时，按下留影。"], ["papercut", "纸雕海", "沿纸窗的边缘拖动，看重叠的刻纸依次让开。点在留白处，折一尾朱红的小鱼，陪蝠鲼穿过纸窗。"], ["abyss", "深渊海", "轻点暗处，发出一圈声波。近处的鳍先亮起来，远方的鱼群随后浮现。这是对声呐的艺术想象。"], ["glass", "彩窗海", "划过玫瑰窗，给玻璃嵌入宝石色。每次落笔换一种颜色，看鱼群穿过你留下的彩光。"], ["pointcloud", "点云海", "按住鲸鲨，牵出一簇发光的粒子。松开手，看看它们怎样追上游动的鲸鲨，重新拼出鱼鳍。"], ["embroidery", "刺绣海", "在鱼群旁落一针，拉出一段金线。松开手，让游鱼接过线头，在青绢上绣出自己的游迹。"], ["bubble", "气泡海", "按住吹出一颗泡泡，拖到鱼身上，看放大的斑纹。松手让它上浮，轻点就能戳破它。"], ["hourglass", "沙漏海", "先看几秒，再按住让时间停下。向上拖动，回看最近十秒内的游迹。向下拖动快进，松手恢复常速。"], ["ice", "冰镜海", "按住冰面，等一扇透明的窗慢慢融开。沿着鱼群划过，看霜花从边缘重新长进水痕。"], ["mosaic", "马赛克海", "沿壁画上的小鱼划过五处发光的缺口。等最后一块陶片归位，看鱼怎样转身游出壁画。"], ["pixel", "像素海", "一笔画出鱼的轮廓，停留换色，松手放游。你创作的鱼只在这幅作品中生活，不计入生物典藏。"]],key=params.get('mode');
+ const [id,title,first]=works.find(([id])=>id===key)||works[0];
+ const notes=[first,'找一找，鲸鲨背上的白点怎样排列？进入水槽后，点选鲸鲨就能跟着它游。','留意鳐鱼的胸鳍。它转弯时，哪一侧先抬起来？'];
+ const image=new Image();image.id='plateCover';image.alt='';image.fetchPriority='high';
+ // Let the small cover finish before allocating bandwidth to the decoder.
+ image.onload=()=>{
+   if(window.__pacific)return;
+   for(const file of ['draco_wasm_wrapper.js','draco_decoder.wasm']){
+     const link=document.createElement('link');
+     link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';
+     link.href='assets-lite/draco/'+file;document.head.append(link);
+   }
+ };
+ const fish=!key&&[["48", "鲸鲨", "Rhincodon typus", "宽而平的吻端在头部正前方开口。沿着体侧的纵脊看，白点和细条会一直延伸到尾柄。"], ["49", "路氏双髻鲨", "Sphyrna lewini", "从正面看，双眼相隔很远，位于宽头的两端；头部前缘有几个浅凹。"], ["265", "沙虎鲨", "Carcharias taurus", "吻尖、身厚，张口时能看见向外突出的细长牙齿。与体形较轻的礁鲨比较，可留意两枚背鳍的位置。"], ["239", "乌翅真鲨（黑鳍礁鲨）", "Carcharhinus melanopterus", "背鳍末端那一小块黑色，在鱼身转弯时特别显眼。"], ["234", "灰三齿鲨（白鳍礁鲨）", "Triaenodon obesus", "背鳍和尾鳍的白尖与黑鳍礁鲨恰成对照。馆方记载它白天常休息，入夜较活跃。"], ["232", "豹纹鲨", "Stegostoma fasciatum", "成鱼身上是点斑，而非幼鱼的横带。一眼认出它的好办法，是找那条特别长的尾巴。"], ["227", "日本须鲨", "Orectolobus japonicus", "头宽而扁，吻边长有像流苏一样的皮瓣，背部花纹有助于它伏在砂砾或岩石之间。"], ["226", "条纹斑竹鲨", "Chiloscyllium punctatum", "长身、细尾，胸鳍与腹鳍在底部支撑身体。幼鱼横带对比强，成鱼的颜色通常更素。"], ["233", "日本异齿鲨", "Heterodontus japonicus", "钝头、突起的眉脊和两枚背鳍是辨认线索。馆方也将它列在入口的 Aqua Gate 展区。"], ["231", "皱唇鲨", "Triakis scyllium", "背上浅褐条纹混有暗色点斑；馆方将它描述为性情温和的底栖鲨鱼。"], ["238", "日本半皱唇鲨", "Hemitriakis japanica", "与其他礁鲨相比，它体形纤细，背部灰褐。可把侧影与沙虎鲨的厚实身形并排比较。"], ["206", "礁蝠鲼", "Mobula alfredi", "宽嘴向前，两侧的头鳍可以卷起或展开。深色背上有浅色肩斑，与同缸的日本蝠鲼不同。"], ["64", "日本蝠鲼（棘尾蝠鲼）", "Mobula mobular", "宽大的翼尖、成对头鳍和细长尾巴构成轮廓。与礁蝠鲼相比，头后有暗色领斑，嘴较窄。"], ["50", "斑点鹰鳐", "Aetobatus ocellatus", "鸭嘴般突出的吻部和布满白点的背面最醒目。转弯时留意翼尖的波动。"], ["51", "爪哇牛鼻鲼", "Rhinoptera javanica", "头前缘有牛鼻般的凹口，头部下方一对半圆形头鳍能展开，在底部寻找食物。"], ["63", "波口鲎头鳐", "Rhina ancylostoma", "圆弧形宽吻、肩部隆脊，后半身却像鲨鱼。虽有两枚明显的背鳍，鳃孔仍在腹面。"], ["277", "澳洲尖犁头鳐", "Rhynchobatus australiae", "吻部呈尖长楔形，与同样拥有鲨形尾部、但头部宽圆的波口鲎头鳐相对照。"], ["242", "豹纹窄尾魟", "Himantura leoparda", "背部环状斑点连成豹斑或蜂巢般的图案；贴近底部时，比从远处看更容易辨认。"], ["236", "斑点尾魟", "Taeniurops meyeni", "宽厚的体盘上散布不规则斑纹，后方是细长的带状尾。"], ["52", "短尾魟", "Bathytoshia brevicaudata", "深色盘面上有浅色点斑；粗壮的尾基与其他细鞭尾魟形成对照。"], ["53", "尖吻土魟", "Telatrygon acutirostra", "最明显的特征在头部：吻又尖又长，延伸到菱形体盘之前。"], ["54", "粉鞭魟", "Himantura fai", "平展的胸鳍边缘交替起伏，身体不靠尾巴左右大幅摆动来推进。"], ["224", "赤魟", "Hemitrygon akajei", "小型底栖鳐，盘面并不鲜红。认它时可先看扁平轮廓，再看细长的尾部。"], ["82", "翻车鱼", "Mola mola", "后半身仿佛被截断，上下两枚高鳍对称划水。馆方 2025 年日志记下了它与沙虎鲨并游的情景。"], ["66", "鞍带石斑鱼", "Epinephelus lanceolatus", "宽厚的头、大口和圆尾形成沉重的侧影，与不停掠过水层的梭形鱼不同。"], ["65", "玛拉巴石斑鱼", "Epinephelus malabaricus", "细小的深褐斑点分布在身体各处；这是与相邻大型石斑鱼区分的线索。"], ["61", "褐石斑鱼", "Epinephelus bruneus", "大口厚唇，馆方记录过它停下来张口，让裂唇鱼清理口腔的行为。"], ["145", "裂唇鱼（清洁鱼）", "Labroides dimidiatus", "小而细长，深色纵带贯穿身侧。它会在较大鱼类身边清理寄生虫和残屑。"], ["149", "长印鱼", "Echeneis naucrates", "头顶的椭圆吸盘源自特化的背鳍；要找它，可以先找大鱼，再看大鱼身旁。"], ["57", "大眼鲹", "Caranx sexfasciatus", "银亮而侧扁，眼较大。成群转向时，一整片鱼侧会依次闪亮。"], ["56", "印度羽鳃鲐", "Rastrelliger kanagurta", "群游时靠近表层，以张大的嘴滤食浮游生物。体形比大眼鲹细长。"], ["58", "日本竹荚鱼", "Trachurus japonicus", "银色小群以同一方向移动；馆方记载它们有时会靠近鲸鲨获得庇护。"], ["59", "浪人鲹", "Caranx ignobilis", "额头高而陡，比同缸大眼鲹壮硕。馆方描述它常与少数同伴一起行动。"], ["228", "蓝鳍鲹", "Caranx melampygus", "身侧有小暗点，鳍带蓝色；与同属的浪人鲹相比，色彩是个好线索。"], ["230", "双带鲹", "Elagatis bipinnulata", "细长的梭形躯干上有两道蓝色纵线。鱼群改变朝向时，线条也随之显隐。"], ["229", "斐氏鲳鲹", "Trachinotus baillonii", "身体扁成卵形，身侧排列着几个深色斑点；它们是与卵形鲳鲹区别的关键。"], ["237", "卵形鲳鲹", "Trachinotus blochii", "额头圆钝、体型高，身侧没有斐氏鲳鲹那列显眼的黑斑。"], ["235", "东方狐鲣", "Sarda orientalis", "高速游泳的梭形鱼，尾柄后方有小离鳍；成鱼背部有暗色条纹。"], ["225", "大眼海鲢", "Megalops cyprinoides", "身侧大鳞闪银光，下颌上翘。它是这一组中靠近表层活动的鱼。"], ["62", "驼背笛鲷", "Lutjanus gibbus", "红色体侧和高起的背线很容易认。馆方特别提到它偏好水槽边缘。"], ["189", "四线笛鲷", "Lutjanus kasmira", "金黄色底色上横贯四道蓝色细线。馆方同时将它列为巴拿马湾与太平洋的居民。"], ["113", "星斑裸颊鲷", "Lethrinus nebulosus", "吻部向前突出，侧面有浅蓝斑点或短纹；馆方还提到了它红色的口腔。"], ["241", "雷氏胡椒鲷", "Plectorhinchus lessonii", "深色纵带配合带黑点的黄鳍，很容易与银灰色的群游鱼区分。"]].find(row=>row[0]===params.get('follow'));
+ if(fish){
+   if(fish[0]!=='48'&&gate===initial){
+     const link=document.createElement('link');
+     link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.fetchPriority='high';
+     link.href='assets-lite/'+fish[0]+'.glb';document.head.append(link);
+   }
+   gate.classList.add('specimen');gate.dataset.fish=fish[0];
+   gate.insertAdjacentHTML('afterbegin','<svg class="spec-orbit" aria-hidden="true" viewBox="0 0 400 400"><circle cx="200" cy="200" r="194" class="rim"/><circle cx="200" cy="200" r="184"/><circle cx="200" cy="200" r="184" pathLength="100" class="trace"/><circle cx="200" cy="200" r="140"/></svg>');
+   const label=document.createElement('div');label.className='spec-number';
+   label.innerHTML='<img src="tide.svg" alt="海遊館">';
+   label.append('生物典藏　/　'+fish[0].padStart(3,'0'));section.prepend(label);
+   image.src='previews/specimens/'+fish[0]+'.png';gate.prepend(image);
+ }else if(id==='water'){
+   gate.classList.add('at-window');
+   const picture=document.createElement('picture'),source=document.createElement('source');
+   source.media='(max-aspect-ratio: 1/1)';source.srcset='previews/prologue-phone.jpg';
+   picture.append(source,image);image.src='previews/prologue.jpg';gate.prepend(picture);
+ }else{image.src='previews/plates/'+id+'.jpg';gate.prepend(image);}
+ section.querySelector('small').textContent='海遊館　 /　 KAIYUKAN';
+ section.querySelector('h2').textContent=title;
+ const note=document.createElement('p');note.id='plateNote';note.textContent=first;note.setAttribute('aria-live','polite');
+ const progress=section.querySelector('progress');progress.removeAttribute('value');progress.before(note);
+ const status=section.querySelector('[role=status]');
+ status.textContent='正在准备水槽…';
+ const back=section.querySelector('#liteReturn');
+ if(id!=='water')back.href='index.html#plates/'+id;
+ const next=document.createElement('button');next.id='nextNote';next.textContent='换个发现';
+ let n=0;next.onclick=()=>{n=(n+1)%notes.length;note.textContent=notes[n]};
+ if(!fish&&id==='water'){
+   section.querySelector('small').textContent='KAIYUKAN　/　PACIFIC OCEAN';
+   notes[0]='入水后，轻点一条鱼就能跟着它游。';
+   notes[1]='看鲸鲨背上的白点，怎样连成一排排星光。';
+   notes[2]='鳐鱼转弯时，哪一侧的胸鳍先抬起来？';
+   note.textContent=notes[0];
+   const percent=document.createElement('span');percent.className='percent';percent.setAttribute('aria-hidden','true');
+   status.before(percent);
+ }
+ if(fish){
+   section.querySelector('small').textContent=fish[2];
+   section.querySelector('h2').textContent=fish[1];
+   note.textContent=fish[3];
+   back.textContent='← 返回生物典藏';
+   back.href='index.html#species/'+fish[0];
+   if(gate.dataset.error)return;
+   const trace=gate.querySelector('.trace');
+   new MutationObserver(()=>{trace.style.strokeDashoffset=100*(1-progress.position);}).observe(progress,{attributes:true,attributeFilter:['value']});
+ }else if(!gate.dataset.error)back.after(next);
+ }
+ cover(initial,new URLSearchParams(location.search));
+ // Start independently of the 3D bundle. When the first live frame arrives
+ // the soundscape adopts this exact audio clock, including any ringing notes.
+ function prelude(){
+   const roomRoots={"water":147,"inkwash":196,"dunhuang":220,"ukiyo":165,"nacre":294,"lacquer":147,"embroidery":330,"firefly":330,"stars":294,"aurora":196,"abyss":98,"amber":165,"exposure":196,"cyanotype":247,"hourglass":147,"papercut":262,"glass":392,"bubble":330,"ice":523,"mosaic":220,"pointcloud":247,"pixel":262};
+// The first bars must play even when the models and sampled instruments are
+// still in transit. Write ahead on the audio clock; a shader compile can
+// block the UI thread for longer than the space between two notes.
+function roomMusic(ac,bus,root){
+ const level=ac.createGain(),echo=ac.createDelay(),returnLevel=ac.createGain();
+ level.connect(bus);level.connect(echo).connect(returnLevel).connect(bus);
+ echo.delayTime.value=.39;returnLevel.gain.value=.16;
+ const keys=ac.createPeriodicWave(new Float32Array(6),Float32Array.of(0,1,.21,.095,.04,.013));
+ const voices=new Map(),samples=new Map(),pending=[],requests=new AbortController();
+ function tuneNote(node,step,pitch){
+   const hz=root*2**(step/12);
+   if(node.frequency)node.frequency.value=hz*pitch;
+   else{
+     const relative=hz/pitch;
+     node.playbackRate.value=relative*2**(-Math.round(Math.log2(relative)));
+   }
+ }
+ // Use the same two Sound takes as the exhibition score. Only layer future
+ // attacks. A late download never interrupts or repeats a sounding note.
+ function layer(when,step,weight,pan,name){
+   const buffer=samples.get(name);
+   if(!buffer){
+     if(!stopped)pending.push({when,step,weight,pan,name});
+     return;
+   }
+   const source=ac.createBufferSource(),gain=ac.createGain(),side=ac.createStereoPanner();
+   source.buffer=buffer;side.pan.value=pan;
+   const pitch=name==='felt'?524:220;
+   tuneNote(source,step,pitch);
+   gain.gain.value=weight*(name==='felt'?2.4:1.55);
+   source.connect(gain).connect(side).connect(level);
+   voices.set(source,{when,step,pitch});
+   source.onended=()=>{voices.delete(source);source.disconnect();gain.disconnect();side.disconnect();};
+   source.start(when);
+ }
+ function load(){
+   if(ac.state!=='running'||stopped)return;
+   ac.removeEventListener('statechange',load);
+   for(const name of ['felt','harp']){
+     fetch('audio/'+name+'.wav',{signal:requests.signal,priority:'low'})
+       .then(r=>{if(!r.ok)throw Error();return r.arrayBuffer();})
+       .then(bytes=>ac.decodeAudioData(bytes))
+       .then(buffer=>{
+         if(stopped)return;
+         samples.set(name,buffer);
+         for(const p of pending)if(p.name===name&&p.when>ac.currentTime+.035)
+           layer(p.when,p.step,p.weight,p.pan,name);
+       }).catch(()=>{}); // The written part is playable without the samples.
+   }
+ }
+ // Seconds, semitones above D3, touch, stereo position.
+ const notes=[
+   [0,12,.22,-.21],[.11,0,.106,.1],[.69,19,.16,.27],[1.62,26,.13,.12],
+   [2.98,21,.115,-.28],[4.12,19,.078,.19],
+   [6.4,7,.108,-.22],[6.56,16,.15,.11],[7.48,14,.115,.32],[9.13,12,.105,-.19],
+   [12.8,9,.1,.18],[13,21,.15,-.27],[13.83,26,.095,.24],[15.47,28,.105,.1],
+   [17.62,19,.088,-.12],[19.2,0,.1,-.2],[19.38,16,.11,.27],[20.91,14,.1,.15],
+   [22.36,7,.075,-.11],[23.24,12,.075,-.16]
+ ];
+ let at=0,origin=ac.currentTime+.024,stopped=false;
+ ac.addEventListener('statechange',load);load();
+ function strike(t,step,weight,pan){
+   const side=ac.createStereoPanner();side.pan.value=pan;side.connect(level);
+   const name=step<12||step===26?'harp':'felt';
+   layer(t,step,weight,pan,name);
+   if(samples.has(name))weight*=.48;
+   // A short bright string attack over a softly sustained fundamental.
+   for(const [pitch,amount,attack,decay] of [[1,1,.036,step<12?1.15:.82],[2.004,.29,.012,.18]]){
+     const o=ac.createOscillator(),g=ac.createGain();
+     o.setPeriodicWave(keys);tuneNote(o,step,pitch);
+     g.gain.setValueAtTime(0,t);
+     g.gain.linearRampToValueAtTime(amount*weight,t+attack);
+     g.gain.setTargetAtTime(0,t+attack,decay);
+     o.connect(g).connect(side);
+     voices.set(o,{when:t,step,pitch});
+     o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect();};
+     o.start(t);o.stop(t+decay*7);
+   }
+ }
+ function schedule(){
+   const now=ac.currentTime;
+   if(stopped||ac.state==='closed')return;
+   while(pending.length&&pending[0].when<=now)pending.shift();
+   if(origin+notes[at][0]<now-.2)origin=now+.04-notes[at][0];
+   while(origin+notes[at][0]<now+6){
+     const [time,...args]=notes[at++];
+     strike(Math.max(now+.01,origin+time),...args);
+     if(at===notes.length){at=0;origin+=25.6;}
+   }
+ }
+ schedule();
+ const clock=setInterval(schedule,2400);
+ return {
+   mix(amount,frequency){
+     // Keep the current phrase and its tails. Only notes still to come
+     // adopt the key of the selected exhibit.
+     if(frequency!==root){
+       root=frequency;
+       for(const [node,note] of voices)
+         if(note.when>ac.currentTime+.01)tuneNote(node,note.step,note.pitch);
+     }
+     level.gain.setTargetAtTime(amount,ac.currentTime,.85);
+   },
+   leave(){
+     stopped=true;clearInterval(clock);ac.removeEventListener('statechange',load);requests.abort();
+     level.gain.setTargetAtTime(0,ac.currentTime,.16);
+     for(const o of voices.keys())o.stop(ac.currentTime+1.1);
+   }
+ };
+}
+
+// Shared by the light gallery, the arrival plate and the live tank.
+// A sustained, breathing register under the existing instruments. Times
+// are on the audio clock, so the music carries through a busy video frame.
+function roomTone(ac,destination){
+ const level=ac.createGain();
+ level.gain.value=0;level.connect(destination);
+ // A band of soft surf masks small silences between voices. It keeps
+ // its phase as the visitor turns a page and does not follow the key.
+ const air=ac.createBufferSource(),low=ac.createBiquadFilter(),surf=ac.createGain();
+ const buffer=ac.createBuffer(1,48000,12000),samples=buffer.getChannelData(0);
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+ air.loop=true;air.buffer=buffer;
+ low.type='bandpass';low.frequency.value=395;low.Q.value=.8;
+ surf.gain.value=.0055;
+ air.connect(low).connect(surf).connect(level);air.start();
+ const drift=ac.createOscillator(),swellDepth=ac.createGain();
+ drift.frequency.value=.076;swellDepth.gain.value=.002;
+ drift.connect(swellDepth).connect(surf.gain);drift.start();
+ const wave=ac.createPeriodicWave(new Float32Array(5),Float32Array.of(0,1,.135,.04,.011));
+ let current,previous,disposed=false;
+ function chord(frequency,shade){
+   let root=frequency;
+   while(root>175)root*=.5;
+   while(root<88)root*=2;
+   const envelope=ac.createGain(),nodes=[];
+   envelope.gain.value=0;envelope.connect(level);
+   const t=ac.currentTime;
+   // Slow independent swells on the tonic, fifth and octave. Keep the
+   // treble airy, with a darker registration in deep water.
+   for(const [ratio,weight,pan,period,cents,phase] of [
+     [1,.008,-.16,17,0,.75],[1.5,.006,.38,13.7,1.2,3.1],
+     [2,.006*shade,-.59,10.3,-2.5,-1.1],[3,.0038*shade,.55,14.2,2,-1.95],
+     [4,.002*shade,-.28,8.6,1.7,2.65]
+   ]){
+     const voice=ac.createOscillator(),gain=ac.createGain(),side=ac.createStereoPanner();
+     voice.setPeriodicWave(wave);voice.frequency.value=root*ratio;voice.detune.value=cents;
+     side.pan.value=pan;gain.gain.value=weight;
+     const swell=ac.createOscillator(),depth=ac.createGain();
+     // Different starting phases prevent a collective surge on every page.
+     swell.setPeriodicWave(ac.createPeriodicWave(Float32Array.of(0,Math.sin(phase)),Float32Array.of(0,Math.cos(phase))));
+     swell.frequency.value=1/period;depth.gain.value=weight*(ratio>=2?.96:.72);
+     swell.connect(depth).connect(gain.gain);
+     voice.connect(gain).connect(side).connect(envelope);
+     voice.start(t);swell.start(t);nodes.push(voice,swell);
+   }
+   envelope.gain.setTargetAtTime(1,t,.76);
+   return {
+     frequency,shade,
+     fade(){envelope.gain.setTargetAtTime(0,ac.currentTime,.58);},
+     stop(delay){
+       const end=ac.currentTime+delay;
+       if(delay<.1)envelope.gain.setTargetAtTime(0,ac.currentTime,.012);
+       for(const node of nodes)node.stop(end);
+       nodes[0].onended=()=>envelope.disconnect();
+     }
+   };
+ }
+ let volume=0,theme;
+ return {
+   tune(id,frequency,browsing,opening=false){
+     if(disposed)return;
+     if(id==='water'||browsing){
+       const key=frequency*2**Math.round(Math.log2(147/frequency));
+       theme??=roomMusic(ac,destination,key);
+       theme.mix(opening&&id==='water'?1.55:browsing?.81:.95,key);
+     }else if(theme){
+       theme.leave();theme=null;
+     }
+     const shade=['abyss','inkwash','lacquer','amber'].includes(id)?.48:
+       ['glass','stars','ice','aurora','nacre'].includes(id)?1.35:.86;
+     if(current?.frequency!==frequency||current.shade!==shade){
+       previous?.stop(.075);
+       previous=current;previous?.fade();previous?.stop(3.6);
+       current=chord(frequency,shade);
+     }
+     const target=browsing?6.5:id==='water'?4.5:2.25;
+     if(target!==volume){level.gain.setTargetAtTime(target,ac.currentTime,.56);volume=target;}
+   },
+   dispose(){
+     if(disposed)return;
+     disposed=true;theme?.leave();air.stop();drift.stop();current?.stop(.06);previous?.stop(.06);level.disconnect();
+   }
+ };
+}
+
+function musicControl(button){
+ button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/><path class="silent" d="M3 3l18 18"/></svg><span></span>';
+ return on=>{
+   button.setAttribute('aria-pressed',String(on));
+   button.setAttribute('aria-label',on?'关闭音乐':'开启音乐');
+   button.querySelector('span').textContent=on?'音乐已开':'开启音乐';
+   button.querySelector('.silent').style.display=on?'none':'';
+ };
+}
+
+// The same toggle is available while a modal makes the main toolbar inert.
+function roomButtons(toggle){
+ const buttons=[];
+ for(const sel of ['.hall-close','.scene-gallery-close','main #number']){
+   const ref=document.querySelector(sel);
+   if(!ref)continue;
+   const b=document.createElement('button');
+   b.type='button';b.className='room-sound';
+   b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/><path class="silent" d="M3 3l18 18"/></svg>';
+   b.onclick=toggle;
+   if(ref.matches('.hall-close')){
+     const end=document.createElement('div');end.className='hall-tools';
+     ref.before(end);end.append(b,ref);
+   }else ref.before(b);
+   buttons.push(b);
+ }
+ return on=>{
+   for(const b of buttons){
+     b.title=on?'关闭音景':'开启音景';
+     b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on));
+   }
+ };
+}
+
+   const params=new URLSearchParams(location.search),key=params.get('mode');
+   if(params.get('kiosk')==='1'||typeof AudioContext==='undefined')return;
+   const id=Object.hasOwn(roomRoots,key)?key:'water',pref='kaiyukan.sound';
+   const sound=document.createElement('button');
+   sound.id='arrivalSound';sound.type='button';
+   const paint=musicControl(sound);
+   initial.append(sound);
+   let ac,bus,room,muted=false,timer;
+   try{muted=localStorage.getItem(pref)==='off';}catch{}
+   const display=()=>paint(!muted&&ac?.state==='running');
+   const sync=()=>{
+     clearTimeout(timer);
+     const silent=muted||document.hidden;
+     try{
+       if(!silent&&!ac){
+         ac=new AudioContext();bus=ac.createGain();
+         bus.gain.value=0;bus.connect(ac.destination);
+         room=roomTone(ac,bus);
+         room.tune(id,roomRoots[id],true,true);
+         window.pacificPrelude={ac,bus,room};
+         ac.onstatechange=display;
+       }
+       if(ac){
+         bus.gain.setTargetAtTime(silent?0:.30,ac.currentTime,silent?.062:.055);
+         if(silent)timer=setTimeout(()=>ac.suspend().catch(()=>{}),460);
+         else if(ac.state!=='running')ac.resume().then(display,display);
+       }
+     }catch{sound.hidden=true;}
+     display();
+   };
+   sound.onclick=()=>{
+     muted=sound.getAttribute('aria-pressed')==='true';
+     try{localStorage.setItem(pref,muted?'off':'on');}catch{}
+     sync();
+   };
+   const wake=e=>{
+     if(!muted&&ac?.state!=='running'&&e.isTrusted&&!sound.contains(e.target))sync();
+   };
+   initial.addEventListener('pointerup',wake);
+   initial.addEventListener('keydown',wake);
+   document.addEventListener('visibilitychange',sync);
+   function release(){
+     clearTimeout(timer);cancel.disconnect();
+     initial.removeEventListener('pointerup',wake);
+     initial.removeEventListener('keydown',wake);
+     document.removeEventListener('visibilitychange',sync);
+     document.removeEventListener('pacific-enter',release);
+     if(ac)ac.onstatechange=null;
+     if((muted||initial.dataset.error)&&ac){
+       delete window.pacificPrelude;room?.dispose();ac.close().catch(()=>{});
+     }
+     const live=document.getElementById('listen');
+     if(!initial.dataset.live||initial.dataset.error||!live){sound.remove();return;}
+     // During a long transfer the toolbar is still inert behind the whales.
+     sound.onclick=()=>live.click();
+     const mirror=new MutationObserver(()=>{
+       if(!initial.isConnected){mirror.disconnect();return;}
+       paint(live.getAttribute('aria-pressed')==='true');
+     });
+     mirror.observe(live,{attributes:true,attributeFilter:['aria-pressed']});
+     mirror.observe(initial.parentNode,{childList:true});
+   }
+   const cancel=new MutationObserver(()=>{if(initial.dataset.error)release();});
+   cancel.observe(initial,{attributes:true,attributeFilter:['data-error']});
+   document.addEventListener('pacific-enter',release);
+   sync();
+ }
+ prelude();
+ window.pacificCover=(gate,params)=>{
+   gate.append(template.cloneNode(true));
+   cover(gate,params);
+ };
+})();
+</script>
+<script defer src="pacific-5bf19d66615f.js" onerror="document.querySelector('#admission [role=status]').textContent='三维资源未能加载，请刷新页面或切换轻量图版。'"></script></body></html>

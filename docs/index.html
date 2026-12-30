@@ -1,0 +1,1619 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#021727"><meta name="description" content="从大阪海游馆太平洋水槽出发，观察鲸鲨、追随鱼群，探索二十一种海洋艺术展景。">
+<title>海遊館 · 太平洋水槽 | Pacific Ocean</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#021625;color:#fff9eb;font:16px/1.7 system-ui,sans-serif}
+:root{--gold:#f0d39a;--paper:Georgia,"Songti SC",SimSun,serif}
+main{height:100svh;min-height:600px;position:relative;isolation:isolate;display:flex;flex-direction:column;padding:5vh 6vw;overflow:hidden}
+#ocean,#original,.art,.wash{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-3}
+#original{clip-path:inset(0 100% 0 0);z-index:-2}
+.wash{z-index:-1;background:linear-gradient(90deg,#001023de,transparent 75%),linear-gradient(#00112486,transparent 32%,transparent 55%,#031724ed)}
+header,nav,.choices,.caption{display:flex;align-items:center;gap:22px}header{justify-content:space-between}
+b{font:24px var(--paper);letter-spacing:.36em}
+small,.no{letter-spacing:.19em;font:12px Georgia;color:var(--gold);letter-spacing:.17em}
+section{margin:auto 0;max-width:480px;text-shadow:0 2px 20px #001829}
+h1{font:normal clamp(56px,6.5vw,110px)/1.18 var(--paper);letter-spacing:.12em;margin:20px 0 0}
+em{font:italic 32px Georgia;color:var(--gold)}
+p{font-size:16px;max-width:27em;min-height:3.6em;margin:22px 0 28px;text-wrap:pretty}
+a,button{cursor:pointer;text-decoration:none;color:inherit;background:none;border:none;font:inherit;min-height:44px;padding:8px 0;letter-spacing:.045em}
+a:hover,button:hover{color:var(--gold)}
+#enter{background:var(--gold);color:#081c2d;padding:13px 22px;text-shadow:none;display:inline-block;border-radius:3px}
+#enter:hover{background:white}
+#light{border-bottom:1px solid var(--gold)}
+nav{border-top:1px solid #e4f2ff4d;padding-top:14px}.caption{margin-right:auto}.arrow{font-size:24px;width:46px;line-height:1;border-radius:50%;border:1px solid #fff7}
+#slider{margin:0}
+#compare{font-size:13px}
+[hidden]{display:none!important}
+#sourceLink{display:inline-flex;align-items:center;min-height:44px;padding:0;font:13px system-ui;letter-spacing:.08em}#back{font-size:14px}#traffic{font-size:12px;color:#d1dce2;margin-top:12px}
+@media(max-width:700px){
+ main{padding:24px 6vw max(20px,env(safe-area-inset-bottom));min-height:660px}
+ b{font-size:18px}header small{font-size:10px}
+ #ocean,#original,.art{height:58%;object-position:95% 50%}
+ .wash{background:linear-gradient(#00101ebd,transparent 18%,transparent 30%,#021625 58%)}
+ section{margin:auto 0 22px}h1{font-size:clamp(30px,9vw,42px);margin:10px 0 3px}em{font-size:21px}p{font-size:14px;margin:14px 0;min-height:4.8em}
+ nav,.choices,.caption{gap:12px}nav{font-size:13px}#traffic{font-size:11px}#enter{padding:12px 16px}
+ .caption small{letter-spacing:.08em}
+}
+@media(max-height:560px) and (orientation:landscape){main{height:auto;min-height:100svh;padding:14px 5vw}h1{font-size:40px;margin:6px 0}p{margin:8px 0;min-height:0;font-size:13px}section{padding:12px 0}nav{padding-top:5px}}
+
+/* Art plates keep a 16:10 aperture so that the entire composition is visible. */
+#frame{position:absolute;inset:0;z-index:-3}
+#frame img{user-select:none;-webkit-user-drag:none}
+main:not(.exhibit) #frame{pointer-events:none}
+@media(max-height:660px) and (orientation:portrait){
+ main:not(.exhibit){min-height:100svh;padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
+ main:not(.exhibit) p{min-height:0;margin:10px 0}
+ main:not(.exhibit) section{margin-bottom:12px}
+ main:not(.exhibit) h1{margin:4px 0}
+ main:not(.exhibit) nav{padding-top:7px}
+ main:not(.exhibit) #traffic{margin-top:8px}
+}
+main:not(.exhibit) :is(#compare,#rail,#toggle,#problem,#number){display:none}
+:focus-visible{outline:2px solid #ffdd95;outline-offset:4px}
+main.exhibit{
+ --margin:clamp(25px,4.6vw,100px);
+ height:auto;min-height:100svh;padding:max(20px,4svh,env(safe-area-inset-top)) max(var(--margin),env(safe-area-inset-right)) max(26px,4.5svh,env(safe-area-inset-bottom)) max(var(--margin),env(safe-area-inset-left));
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);
+ grid-template-rows:auto 1fr auto;column-gap:4vw;row-gap:3vh;grid-template-areas:"head head" "copy art" "nav nav";
+ background:radial-gradient(ellipse at 76% 30%,#103645,transparent 65%),#031724;
+}
+.exhibit header{grid-area:head}
+.exhibit header b{margin-right:auto}
+.exhibit #number{font:italic 18px Georgia;color:var(--gold);white-space:nowrap}
+#number span{font-size:13px;color:#b4c8cf}
+.exhibit #back{border-left:1px solid #fff3;padding:0 0 0 20px}
+.exhibit #frame{
+ grid-area:art;position:relative;inset:auto;justify-self:end;width:100%;aspect-ratio:8/5;
+ z-index:0;isolation:isolate;background:#021421;box-shadow:0 16px 50px #00101980;touch-action:pan-y pinch-zoom;
+}
+.exhibit #frame img{height:100%;width:100%;object-fit:contain;object-position:center;z-index:0}
+.exhibit #original{z-index:1;clip-path:inset(0 calc(100% - var(--split,0%)) 0 0)}
+.exhibit .wash{display:none}
+.exhibit section{grid-area:copy;max-width:none;min-width:0;margin:0;text-shadow:none}
+.exhibit h1{font-size:clamp(36px,4vw,85px);letter-spacing:.08em;margin:18px 0 5px}
+.exhibit em{font-size:clamp(20px,1.95vw,40px);font-weight:normal}
+.exhibit p{min-height:6.4em;margin:24px 0 26px;line-height:1.95;color:#d8e8ed;max-width:23em}
+.exhibit .choices{gap:14px;flex-wrap:wrap}
+.exhibit #enter{font-size:15px;padding:12px 17px}
+#toggle{display:inline-flex;gap:7px;align-items:center;font-size:14px;white-space:nowrap}
+#toggle::before{content:"";width:16px;height:16px;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+#toggle[aria-pressed=true]{color:var(--gold)}#toggle:disabled{opacity:.45;cursor:default}
+#compare{margin:0;display:block;position:absolute;inset:0;z-index:2}
+#slider{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;appearance:none;opacity:0;touch-action:pan-y pinch-zoom}
+#slider::-webkit-slider-thumb{appearance:none;width:1px;height:44px}
+#slider::-moz-range-thumb{width:1px;height:44px;border:0}
+#compare:has(:focus-visible){outline:2px solid var(--gold);outline-offset:4px}
+#seam{position:absolute;pointer-events:none;left:var(--split);width:2px;top:0;bottom:0;transform:translateX(-50%);background:#fff6df;box-shadow:0 0 6px #00142266}
+#seam::after{content:"↔";position:absolute;left:var(--grip,0px);top:69%;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font:21px Georgia;background:#051e2ce6;color:#ffedc6;border:1px solid #fff3d4}
+#compare span{position:absolute;top:13px;background:#001526cd;padding:3px 10px;color:#ffedc6;font-size:12px;pointer-events:none}
+#leftTag{left:12px}#rightTag{right:12px}
+#problem{position:absolute;inset:0;display:grid;justify-content:center;align-content:center;gap:10px;color:#e3ecef;background:#052133;z-index:4}
+#problem button{color:var(--gold);border:1px solid #ffdd9866}
+.exhibit nav{grid-area:nav;gap:18px;min-width:0;border-top:1px solid #9ed4dc42;padding-top:13px}
+.exhibit .caption{display:none}
+#rail{display:flex;min-width:0;flex:1;gap:clamp(18px,2.25vw,54px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:2px 4px}
+#rail::-webkit-scrollbar{display:none}
+#rail button{color:#a5bdc7;white-space:nowrap;flex:none;font-size:14px;letter-spacing:.06em;border-bottom:2px solid transparent}
+#rail button[aria-current],#rail button:hover{color:var(--gold);border-color:currentColor}
+#rail button:focus-visible{outline-offset:-2px}
+.exhibit .arrow{width:44px;flex:none;font-size:20px}
+.exhibit #prev{order:-1}
+@media(min-width:1510px){.exhibit p{font-size:19px}.exhibit #frame{max-width:113svh;justify-self:center}}
+@media(max-width:1080px){.exhibit .choices{gap:10px}.exhibit #enter{font-size:14px;padding:10px 13px}.exhibit p{margin:16px 0;min-height:5.8em;font-size:15px}.exhibit h1{margin:8px 0 0}.exhibit section small{font-size:11px;letter-spacing:.12em}}
+@media(max-width:920px) and (min-height:561px), (orientation:portrait){
+ main.exhibit{--margin:6vw;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "art" "copy" "nav";grid-template-rows:auto auto 1fr auto;row-gap:clamp(16px,3svh,40px)}
+ .exhibit #frame{width:calc(100% + 2 * var(--margin));justify-self:center;max-width:770px}
+ .exhibit section{width:min(100%,540px);justify-self:center}
+ .exhibit h1{font-size:clamp(35px,10vw,52px);margin:9px 0 0}
+ .exhibit em{font-size:22px}
+ .exhibit p{margin:16px 0 20px;min-height:5.6em;max-width:100%;font-size:15px;line-height:1.85}
+ .exhibit header{gap:15px}.exhibit #back{padding-left:14px}
+ .exhibit .choices{gap:21px}.exhibit #enter{padding:12px 18px;font-size:15px}
+ .exhibit nav{gap:12px;padding-top:10px}.exhibit .arrow{width:44px}
+}
+@media(max-width:700px) and (max-height:730px) and (orientation:portrait){
+ main.exhibit{row-gap:12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .exhibit h1{font-size:30px;margin:2px 0}.exhibit em{font-size:18px}
+ .exhibit p{min-height:0;font-size:14px;margin:8px 0 12px;line-height:1.6}
+ .exhibit section small{display:none}.exhibit .choices{gap:12px}.exhibit #enter{font-size:14px;padding:10px 13px}
+ .exhibit nav{padding-top:5px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ main{padding:6px 4vw max(8px,env(safe-area-inset-bottom));padding-inline:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));min-height:100svh}
+ main:not(.exhibit) #ocean{height:100%;object-position:62% 50%}
+ main:not(.exhibit) .wash{background:linear-gradient(90deg,#001222ed,transparent 84%),linear-gradient(#031a3170,transparent 40%,#031728b0)}
+ header b{font-size:18px}section{max-width:50%;padding:0;margin:auto 0}
+ section small{display:none}h1{font-size:34px;margin:0}em{font-size:18px}p{font-size:13px;line-height:1.55}
+ #enter{font-size:14px;padding:9px 12px}#traffic{margin-top:6px;font-size:11px}
+ main.exhibit{padding-block:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-bottom));padding-inline:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right));column-gap:3vw;row-gap:6px;grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+ .exhibit #frame{max-width:calc(160svh - 192px);justify-self:center}
+ .exhibit section{padding:0}
+ .exhibit h1{font-size:30px;margin:0}.exhibit em{font-size:18px}
+ .exhibit p{font-size:13px;line-height:1.55;margin:9px 0 14px;min-height:0}
+ .exhibit nav{padding-top:2px;gap:10px}
+ .exhibit #enter,#toggle{font-size:13px}
+}
+@media(max-width:680px) and (orientation:landscape) and (max-height:560px){
+ .exhibit #enter{padding:8px 7px}.exhibit .choices{gap:8px}#toggle{gap:5px}
+ .exhibit #toggle{font-size:12px;letter-spacing:0}
+ .exhibit #toggle::before{display:none}
+ .exhibit #enter{letter-spacing:0}
+ .exhibit .choices{flex-wrap:nowrap}
+ .exhibit #frame{max-width:calc(160svh - 186px)}
+ .exhibit h1{font-size:26px}.exhibit em{font-size:16px}.exhibit p{margin:6px 0 10px}
+ .exhibit #number{font-size:16px}
+ .exhibit section p{font-size:12px;line-height:1.5}
+ .exhibit nav{gap:8px}
+ .exhibit #rail{padding:0}
+ .exhibit header{gap:12px}
+}
+
+#frame[aria-busy=true] #ocean{visibility:hidden}
+#frame[aria-busy=true]::before{content:'正在载入图版…';position:absolute;inset:0;display:grid;place-items:center;font-size:14px;letter-spacing:.12em;color:#b6cbd3}
+#frame[aria-busy=true] #compare{visibility:hidden}
+#rail{--slots:15;gap:0;padding-inline:0;scroll-snap-type:x proximity}
+#rail button{flex:0 0 calc(100% / var(--slots));scroll-snap-align:start;min-width:0}
+#tip{display:none}
+@media(max-width:1240px){#rail{--slots:11}}
+@media(max-width:1050px){#rail{--slots:9}}
+@media(max-width:890px){#rail{--slots:7}}
+@media(max-width:735px){#rail{--slots:5}}
+@media(max-width:520px){
+ #rail{--slots:3}
+ #rail button{font-size:clamp(12px,3.72vw,15px);letter-spacing:.02em}
+}
+@media(orientation:portrait) and (min-height:750px) and (max-width:920px){
+ .exhibit #tip{position:absolute;display:flex;top:calc(100% + 12px);width:100%;justify-content:center;align-items:center;gap:12px;color:#adc6d1;font-size:12px;letter-spacing:.15em;pointer-events:none}
+ #tip::before,#tip::after{content:"";background:linear-gradient(90deg,transparent,#7cabb084);width:39px;height:1px}
+ #tip::after{transform:rotate(180deg)}
+ .exhibit section{padding-top:30px}
+}
+@media(min-width:550px) and (max-width:920px) and (orientation:portrait){.exhibit section{padding-top:35px}.exhibit p{min-height:0}}
+#rail button[aria-current]{color:#fff1c8}
+@media(min-width:620px) and (max-width:920px) and (min-height:561px) and (min-aspect-ratio: 4/5){
+ main.exhibit{grid-template-areas:"head head" "copy art" "nav nav";grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:auto 1fr auto}
+ .exhibit #frame{width:100%}.exhibit p{font-size:14px;margin:13px 0}
+}
+
+
+main:not(.exhibit) #ocean{height:100%;object-position:center;}
+main:not(.exhibit) .arrow{display:none}
+main:not(.exhibit) nav{border:none}
+main:not(.exhibit) .wash{background:linear-gradient(90deg,#01101ff5,transparent 64%),linear-gradient(#01142485,transparent 28%,transparent 62%,#021622f2)}
+main:not(.exhibit) section{max-width:min(460px,36vw)}
+main:not(.exhibit) p{min-height:0;margin:16px 0 24px;max-width:20em}
+@media(max-width:900px){
+ main:not(.exhibit) section{max-width:100%;margin:auto 0 0}
+ main:not(.exhibit) .wash{background:linear-gradient(#031828bf,transparent 25%,transparent 46%,#01182bc4 64%,#011323 95%)}
+ main:not(.exhibit) nav{padding:8px 0 0;margin:0}
+ main:not(.exhibit) h1{font-size:clamp(38px,7svh,64px);margin-top:6px}
+ main:not(.exhibit) p{margin:10px 0 16px;font-size:14px}
+ main:not(.exhibit) #meta{display:none}
+}
+@media(max-height:720px) and (max-width:700px){
+ main:not(.exhibit) :is(nav,p){display:none}
+ main:not(.exhibit) em{font-size:20px}
+ main:not(.exhibit) .choices{margin-top:14px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ main:not(.exhibit) section{margin:auto 0;max-width:50vw}
+ main:not(.exhibit) :is(p,nav,#meta){display:none}
+ main:not(.exhibit) .choices{margin-top:12px}
+ main:not(.exhibit) .wash{background:linear-gradient(90deg,#01182beb,transparent 70%)}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ main.approach :is(header,section,nav,.wash){opacity:0;transition:opacity .28s ease-out}
+}
+/* The entrance and the gallery share the same window and typographic scale. */
+:root{--edge:clamp(22px,5.8vw,118px);--paper:Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif;--gold:#f3d49e}
+body{background:#031622}
+main:not(.exhibit){min-height:660px;height:100svh;padding:0 var(--edge);display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:100%}
+#homeBrand{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:center;column-gap:12px;padding:0;min-height:44px;width:max-content}
+#homeBrand img{width:44px;grid-row:1/3}
+#homeBrand b{font:23px/1.25 var(--paper);letter-spacing:.24em}
+#homeBrand span{font:10px/1.3 Georgia;letter-spacing:.26em;color:#cfdfdf}
+header small{display:flex;gap:32px;align-items:center}
+header #visitGuide,header #sourceLink{font:14px/1.4 system-ui;color:#f1f1e9;letter-spacing:.08em}
+header #sourceLink{color:#e6ceaa}
+main:not(.exhibit) header{padding-top:max(24px,4svh,env(safe-area-inset-top))}
+main:not(.exhibit) #frame{overflow:hidden}
+main:not(.exhibit) #ocean{transform:scale(1.16);object-position:55% 48%}
+main:not(.exhibit) .wash{background:linear-gradient(90deg,#001321e8,rgba(0,18,34,.66) 22%,transparent 62%),linear-gradient(#011523 3%,#01152387 12%,transparent 28%,transparent 56%,#021522 89%)}
+main:not(.exhibit) section{width:100%;max-width:52%;margin:auto 0;padding:4svh 0;position:relative}
+main:not(.exhibit) #meta{font:12px/1.5 system-ui;letter-spacing:.21em;color:var(--gold);display:flex;align-items:center;gap:16px}
+main:not(.exhibit) #meta:before{content:"";width:38px;height:1px;background:var(--gold)}
+main:not(.exhibit) h1{font-size:clamp(72px,min(8vw,13svh),144px);letter-spacing:.13em;line-height:1.2;margin:16px 0 3px}
+main:not(.exhibit) em{display:block;font:italic clamp(24px,2.3vw,39px)/1.25 Georgia,serif;letter-spacing:.02em}
+main:not(.exhibit) p{max-width:29em;min-height:0;color:#d5e4e9;letter-spacing:.05em;line-height:1.9;font-size:clamp(14px,1.15vw,18px);margin:20px 0 27px}
+main:not(.exhibit) .choices,main:not(.exhibit) #traffic{display:inline-flex;vertical-align:middle;align-items:center}
+main:not(.exhibit) #traffic{font-size:12px;margin:0 0 0 16px;letter-spacing:.05em;color:#b8cdd4}
+#enter,.exhibit #toggle{border-radius:32px}
+main:not(.exhibit) #enter{display:inline-flex;gap:32px;align-items:center;justify-content:center;font-size:16px;letter-spacing:.12em;padding:14px 25px;line-height:1.45}
+#enter span{font:24px/1 Georgia;transition:transform .3s}
+#enter:hover span{transform:translateX(5px)}
+#homeSound{display:inline-flex;align-items:center;gap:8px;color:#e8f1f0;font-size:13px;white-space:nowrap}
+#homeSound[aria-pressed=true] svg,#homeSound:hover{color:var(--gold)}
+#homeSound[hidden],main.exhibit #homeSound{display:none}
+@media(max-width:920px){
+ main:not(.exhibit) .choices{gap:16px}
+ main:not(.exhibit) #traffic{display:block;margin:6px 0 0 4px}
+}
+main:not(.exhibit) nav,.exhibit .gallery-band{display:none}
+.exhibit #homeBrand{margin-right:auto}
+.gallery-band{display:grid;grid-template-columns:minmax(190px,1fr) 3.15fr;align-items:center;gap:3vw;border-top:1px solid #bbd4da55;padding:clamp(18px,3.4svh,50px) 0 max(4.5svh,env(safe-area-inset-bottom));transition:opacity .28s}
+.approach .gallery-band{opacity:0}
+.band-title{display:flex;flex-direction:column;align-items:flex-start}
+.band-title>span{color:#a7c0cb;font-size:13px;letter-spacing:.04em}
+#light{font:clamp(21px,1.87vw,30px)/1.3 var(--paper);letter-spacing:.09em;padding:5px 0;border:none;white-space:nowrap}
+#light span{font:18px Georgia;color:var(--gold)}
+#workRail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,34px)}
+#workRail button{position:relative;text-align:left;isolation:isolate;padding:0;overflow:hidden;min-height:100px;height:clamp(108px,15svh,186px);border-radius:5px;background:#092a3a;box-shadow:inset 0 0 0 1px #fff1}
+#workRail button:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#011523f7,transparent 85%),linear-gradient(90deg,#00152255,transparent)}
+#workRail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .65s}
+#workRail button:hover img,#workRail button:focus-visible img{transform:scale(1.07)}
+#workRail button span{position:absolute;left:7%;bottom:13%;display:grid;gap:2px}
+#workRail strong{font:clamp(18px,1.6vw,25px) var(--paper);letter-spacing:.12em}
+#workRail small{font:12px system-ui;color:#f0ddb5;letter-spacing:.1em}
+#workRail i{position:absolute;right:7%;bottom:12%;font:18px Georgia}
+#visitMap{width:min(470px,92vw);padding:clamp(22px,4vw,38px);border:1px solid #dfc29457;background:#062131;color:#fdf2dd;border-radius:15px}
+#visitMap::backdrop{background:#00101cbe}
+#visitMap form{float:right}
+#visitMap form button{font-size:26px;width:44px;padding:0;line-height:1}
+#visitMap h2{font:32px var(--paper);margin:10px 0 23px}
+#visitMap>a,#visitMap>button{display:grid;gap:5px;width:100%;text-align:left;border-top:1px solid #aac4d044;padding:15px 0;letter-spacing:.04em}
+#visitMap strong{font:19px var(--paper);color:var(--gold)}
+#visitMap strong:after{content:'↗';float:right}
+#visitMap span{font-size:14px;color:#c4d7df}
+#visitMap :is(a,button):hover strong{color:white}
+@media(max-width:850px) and (orientation:portrait){
+ main:not(.exhibit){min-height:610px;height:100svh}
+ main:not(.exhibit) header{padding-top:max(17px,env(safe-area-inset-top))}
+ header small{gap:17px}
+ header #visitGuide,header #sourceLink{font-size:12px;letter-spacing:.02em}
+ #homeBrand{column-gap:7px}#homeBrand img{width:34px}#homeBrand b{font-size:18px}#homeBrand span{font-size:8px}
+ main:not(.exhibit) #ocean{height:73%;transform:none;object-position:center 40%}
+ main:not(.exhibit) .wash{background:linear-gradient(#001424 0%,#001424eb 6%,transparent 26%,transparent 34%,#011829a8 47%,#031622 66%)}
+ main:not(.exhibit) section{align-self:end;margin:0;padding:0 0 3.3svh;max-width:100%}
+ main:not(.exhibit) #meta{font-size:10px;gap:10px}
+ main:not(.exhibit) h1{font-size:clamp(42px,7.1svh,76px);margin:7px 0 0}
+ main:not(.exhibit) em{font-size:21px}
+ main:not(.exhibit) p{font-size:14px;max-width:26em;margin:12px 0 17px;line-height:1.7}
+ main:not(.exhibit) #enter{padding:11px 20px;gap:19px;font-size:15px}
+ main:not(.exhibit) #traffic{font-size:11px;margin-left:10px}
+ .gallery-band{display:block;padding:10px 0 max(18px,env(safe-area-inset-bottom))}
+ .band-title{flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:6px}
+ .band-title small{display:none}.band-title>span{font-size:11px}
+ #light{font-size:19px}
+ #workRail{display:flex;gap:12px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * var(--edge));padding:0 var(--edge);scroll-padding-left:var(--edge)}
+ #workRail button{min-width:45%;height:clamp(95px,13.4svh,176px);scroll-snap-align:start}
+}
+@media(max-height:720px) and (orientation:portrait){
+ main:not(.exhibit){min-height:560px}
+ main:not(.exhibit) #ocean{height:66%;object-position:50% 48%}
+ main:not(.exhibit) .wash{background:linear-gradient(#001424ee,transparent 24%,transparent 30%,#031622bb 45%,#031622 62%)}
+ main:not(.exhibit) #meta{display:none}
+ main:not(.exhibit) section p{display:block;font:13px/1.45 system-ui;letter-spacing:0;margin:7px 0 0}
+ main:not(.exhibit) section{margin-bottom:0}
+ main:not(.exhibit) section{padding-bottom:14px}
+ main:not(.exhibit) .choices{margin-top:10px}
+ .gallery-band{padding-top:3px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ main:not(.exhibit){min-height:320px;height:100svh;grid-template-rows:auto 1fr}
+ main:not(.exhibit) section{padding:0 0 8px;max-width:58%}
+ main:not(.exhibit) header{padding-top:8px}
+ main:not(.exhibit) h1{font-size:48px;margin:4px 0}
+ main:not(.exhibit) em{font-size:20px}
+ main:not(.exhibit) #meta,main:not(.exhibit) p,.band-title small,#workRail{display:none}
+ .gallery-band{padding:6px 0;grid-template-columns:1fr}
+ .band-title{flex-direction:row;align-items:center;justify-content:space-between}
+ #light{font-size:18px}#homeBrand b{font-size:18px}
+ main:not(.exhibit) #enter{padding:10px 16px;font-size:14px}
+ main:not(.exhibit) #traffic{font-size:11px;margin-left:6px}
+}
+@media(min-width:640px) and (min-height:360px) and (max-height:600px) and (orientation:landscape){
+ main:not(.exhibit) section p{display:block;font:13px/1.45 system-ui;margin:6px 0 10px;letter-spacing:0}
+ main:not(.exhibit) .choices{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){#workRail img,#enter span{transition:none}}
+#galleryHalls{position:fixed;inset:0;margin:0;border:none;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;color:#fbf5e7;background:radial-gradient(ellipse at 20% 0%,#123648,transparent 65%),#041320;overflow:auto;font:15px/1.5 "Microsoft YaHei",sans-serif;--serif:Georgia,"Songti SC",SimSun,serif;--warm:#f3d29a;text-align:left;overscroll-behavior:contain}
+#galleryHalls *{box-sizing:border-box}
+#galleryHalls button,#galleryHalls a{cursor:pointer;color:inherit;letter-spacing:.035em;font:inherit;padding:0;margin:0;border:0;background:none;min-width:0;min-height:0;border-radius:0;box-shadow:none;text-shadow:none}
+#galleryHalls [hidden]{display:none}
+#galleryHalls button:focus-visible,#galleryHalls a:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+#galleryHalls button:hover,#galleryHalls a:hover{color:var(--warm)}
+.hall-wrap{width:min(91%,1570px);margin:auto;padding:0 0 7vh}
+.hall-bar,.hall-heading,.hall-photos>div>div{display:flex;align-items:center;gap:18px}
+.hall-bar{border-bottom:1px solid #c3e3f033;min-height:70px;height:9vh}
+#galleryHalls .hall-home{font:22px var(--serif);letter-spacing:.09em}
+.hall-bar>span{font:12px Georgia;letter-spacing:.18em;color:var(--warm)}
+#galleryHalls .hall-saved{margin-left:auto;color:var(--warm);padding:12px 4px}
+#galleryHalls .hall-close{font:32px Georgia;width:40px;height:44px}
+#galleryHalls .hall-saved[hidden]+.hall-close{margin-left:auto}
+.hall-heading{margin:clamp(20px,3.8vh,50px) 0 2.6vh;justify-content:space-between}
+.hall-heading strong{font:clamp(27px,2.6vw,46px) var(--serif);letter-spacing:.08em}
+.hall-heading span,.hall-note{color:#b5cdda;font-size:14px}
+.hall-row,.hall-photos{display:grid;gap:clamp(10px,1vw,18px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.hall-row.picks{grid-template-columns:repeat(6,minmax(0,1fr))}
+#galleryHalls .hall-row button{position:relative;display:block;text-align:left;overflow:hidden}
+.hall-row img,.hall-photos img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover}
+.hall-caption{display:grid;padding-top:10px;gap:4px}
+.hall-caption strong{font:clamp(18px,1.5vw,27px) var(--serif);letter-spacing:.08em}
+.hall-caption>span{color:#bdd2dc;font-size:clamp(12px,1vw,16px)}
+.hall-section{font:18px var(--serif);letter-spacing:.1em;color:var(--warm);margin:4vh 0 2.3vh}
+.hall-row.works{row-gap:28px}
+.hall-photos img{object-fit:contain;background:#0004;height:clamp(180px,25vh,300px)}
+#galleryHalls .hall-enlarge{display:block;width:100%}
+.hall-photos>div>div{font-size:13px;gap:14px;margin:10px 0;color:#bed4df}
+.hall-photos span{margin-right:auto;min-width:0;overflow-wrap:anywhere}
+#galleryHalls .hall-photos a,#galleryHalls .hall-photos button{white-space:nowrap;color:var(--warm)}
+.hall-zoom{padding:0;background:none;border:none;max-width:96vw;max-height:94dvh;cursor:zoom-out}
+.hall-zoom::backdrop{background:#010c19ed}
+.hall-zoom img{display:block;max-width:96vw;max-height:94dvh}
+#sceneGallery .save-work,main.exhibit .save-work{position:absolute;top:14px;right:14px;z-index:3;font:14px/1.25 sans-serif;background:#031221d9;color:#fff6da;border:1px solid #fff6;border-radius:24px;min-height:36px;padding:8px 14px}
+#sceneGallery .save-work[aria-pressed=true],main.exhibit .save-work[aria-pressed=true]{color:#ffdb87}
+main:not(.exhibit) .save-work,#frame:has(#compare:not([hidden])) .save-work,.museum-frame:has(.museum-original:not([hidden])) .save-work{display:none}
+#sceneGallery .hall-return{color:var(--gold)}
+#postcard div{flex-wrap:wrap;justify-content:center}
+#postcard{overflow-y:auto}
+#postcard #keepPrint{color:#ffd995;min-height:38px}
+#postcard>img{max-height:min(74dvh,calc(94dvh - 105px))}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .hall-row img{transition:filter .35s,transform .6s}
+ .hall-row button:hover img{filter:brightness(1.15)}
+ .doors button:hover img{transform:scale(1.045)}
+}
+@media(max-width:1000px){
+ .hall-row.picks{grid-template-columns:repeat(3,1fr)}
+ .hall-row.works,.hall-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .hall-bar{height:auto;min-height:59px;gap:9px}
+ .hall-bar>span,.museum-top strong:has(+small+.hall-return){display:none}
+ #galleryHalls .hall-home{font-size:17px}
+ #galleryHalls .hall-saved{font-size:13px}
+ .hall-heading{margin:22px 0 18px;flex-wrap:wrap;gap:8px}
+ .hall-heading strong{font-size:23px}
+ .hall-heading span{font-size:12px}
+ .hall-row.picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hall-section{font-size:16px;margin:24px 0 16px}
+ .hall-photos{grid-template-columns:1fr}
+ .hall-photos>div>div{min-height:38px}
+ #sceneGallery .save-work,main.exhibit .save-work{top:8px;right:8px;font-size:12px;padding:7px 10px}
+ #postcard>img{max-height:min(65dvh,calc(94dvh - 113px))}
+}
+.hall-stage{display:grid;grid-template-columns:1.65fr minmax(345px,1fr);gap:3vw}
+#galleryHalls .hall-home{font:15px system-ui;min-height:44px}
+#galleryHalls .hall-poster{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:5%;text-align:left;color:#fff7df;gap:8px;background:#061725}
+.hall-poster img,.hall-poster:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hall-poster:before{content:"";background:linear-gradient(0deg,#001324ed,transparent 66%),linear-gradient(160deg,#00112282,transparent 40%);z-index:-1}
+.hall-poster span{position:absolute;top:9%;font:14px system-ui;letter-spacing:.13em;text-shadow:0 1px 5px #000}
+.hall-poster strong{font:clamp(33px,3.5vw,61px) var(--serif);letter-spacing:.15em}
+.hall-poster small,.hall-poster b{font:15px system-ui;letter-spacing:.06em}
+.hall-poster b{position:absolute;right:5%;color:var(--warm);border-bottom:1px solid;padding-bottom:5px}
+.hall-row.doors{display:grid;grid-template-columns:1fr;gap:0}
+#galleryHalls .doors button{display:grid;grid-template-columns:26% 1fr auto auto;align-items:center;gap:4%;padding:10px 0;border-bottom:1px solid #b3d8df33}
+#galleryHalls .doors button:first-child{border-top:1px solid #b3d8df33}
+.doors button:after{content:'→';color:var(--warm);font-size:19px}
+#galleryHalls .doors button[aria-current=location]{
+ background:linear-gradient(90deg,transparent,#89cecf17 40%,transparent);
+ border-bottom-color:#ebcf9373
+}
+#galleryHalls .doors button[aria-current=location] strong{color:var(--warm)}
+.doors img{height:clamp(52px,7.5vh,98px);aspect-ratio:auto}
+.hall-mark{font:13px var(--serif);color:var(--warm);white-space:nowrap}
+.doors .hall-caption{padding:0}
+@media(max-width:1050px){
+ .hall-poster b{font-size:13px}
+ .hall-poster small{font-size:13px}
+ .doors .hall-caption span{font-size:12px}
+}
+@media(max-width:760px){
+ .hall-stage{grid-template-columns:1fr;gap:15px}
+ #galleryHalls .hall-poster{height:clamp(188px,54vw,332px);gap:4px}
+ .hall-poster strong{font-size:29px}
+ .hall-poster small,.hall-poster b,.hall-poster span{font-size:12px}
+ #galleryHalls .doors button{padding:9px 0;gap:3%}
+ .doors img{height:clamp(46px,6.25vh,64px)}
+ .hall-mark{font-size:12px}
+ .hall-bar{padding-top:env(safe-area-inset-top)}
+ .hall-wrap{padding-bottom:calc(5vh + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+ .hall-mark{display:none}
+ #galleryHalls .doors button{grid-template-columns:26% 1fr auto}
+ .hall-poster b{font-size:11px}
+}
+#atlas #plates{display:grid}
+#atlas #atlasFilters{border:0;padding:0}
+#atlas #atlasCount{font:14px system-ui;color:var(--museum-muted)}
+#atlas #plates .model-fig{margin:0}
+#atlas .inumber{display:none}
+#atlas button.plate{text-align:left}
+#atlas .atlas-search input{min-width:0;flex:1;background:none;border:none;outline:0}
+#atlas .atlas-search input::placeholder{color:#b8d1db}
+#atlas .atlas-filter{background:none}
+#atlas .atlas-head{left:auto;right:auto}
+#atlas .nohits{grid-column:1/-1}
+#atlas #plates button.plate:focus-visible{outline:2px solid var(--museum-gold);outline-offset:3px}
+/* One shared typographic scale and navigation rail for the entrance and the live museum. */
+:root{--museum-gold:#f5d398;--plate-radius:5px;--museum-cream:#fff5dd;--museum-muted:#b8d1db;--museum-line:#9fc8cf3b;--museum-bg:radial-gradient(ellipse at 15% 0%,#123647,transparent 64%),#031522;--museum-page:min(91%,1460px);--museum-serif:Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif}
+#collectionLink{color:var(--museum-cream);font:14px/1.4 system-ui;display:inline-flex;align-items:center;min-height:44px}
+#collectionLink:hover{color:var(--museum-gold)}
+#homeBrand img,.observation .brandmark img,.house-mark,#leaveCollection img{display:block;width:40px;height:40px}
+#homeBrand b,#placeLabel b{font-family:var(--museum-serif);color:var(--museum-cream)}
+#workRail button,#galleryHalls .hall-poster,#galleryHalls .hall-row img,.museum-frame{border-radius:var(--plate-radius)}
+#workRail button:focus-visible,#visitMap :focus-visible,#atlas button:focus-visible{outline:2px solid var(--museum-gold);outline-offset:2px}
+#galleryHalls,#atlas{background:var(--museum-bg);--serif:var(--museum-serif);--warm:var(--museum-gold);color:var(--museum-cream);font:15px/1.55 system-ui,sans-serif}
+#atlas.guide.atlas{position:fixed;inset:0;box-sizing:border-box;width:100%;max-width:none;height:100dvh;max-height:none;padding:0;margin:0;border:0;border-radius:0;overscroll-behavior:contain;overflow-y:auto;scroll-padding-top:92px}
+#galleryHalls .hall-wrap,#atlas .atlas-inner,#atlas .atlas-head{width:var(--museum-page);margin:auto;box-sizing:border-box}
+#galleryHalls .hall-bar,#atlas .atlas-head{display:flex;position:relative;top:auto;gap:16px;align-items:center;justify-content:flex-start;min-height:75px;height:auto;border:0;border-bottom:1px solid var(--museum-line);padding:env(safe-area-inset-top) 0 0;background:transparent;backdrop-filter:none}
+#atlas #leaveCollection,#galleryHalls .hall-home{display:flex;align-items:center;gap:16px;font:15px system-ui;letter-spacing:.04em;min-height:44px;background:none;border:0;color:var(--museum-cream);padding:0}
+#atlas .atlas-head>span,#galleryHalls .hall-bar>span{font:12px Georgia;letter-spacing:.18em;color:var(--museum-gold)}
+#atlas #closeAtlas,#galleryHalls .hall-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;padding:0;border:1px solid var(--museum-line);background:none;font:26px/1 Georgia;color:var(--museum-cream)}
+#atlas #closeAtlas{margin-left:auto}
+#atlas #closeAtlas:hover,#galleryHalls .hall-close:hover{background:#a9d9eb1f}
+#atlas .atlas-inner{padding:0 0 calc(34px + env(safe-area-inset-bottom))}
+#atlas .collection-title,#galleryHalls .hall-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:clamp(22px,4vh,52px) 0 2.8vh}
+#atlas #atlasTitle,#galleryHalls .hall-heading strong{margin:0;font:clamp(30px,2.9vw,48px)/1.25 var(--museum-serif);letter-spacing:.11em;color:var(--museum-cream)}
+#atlas .collection-title span,#galleryHalls .hall-heading>span{font:14px/1.55 system-ui;color:var(--museum-muted)}
+#atlas .atlas-search{float:right;max-width:40%;width:340px;height:46px;box-sizing:border-box;display:flex;align-items:center;padding:0 15px;gap:12px;background:#00131e66;border:1px solid var(--museum-line);border-radius:24px}
+#atlas .atlas-search:focus-within{border-color:var(--museum-gold)}
+#atlas .atlas-search label{font-size:0;width:14px;height:14px;border:1.5px solid var(--museum-muted);border-radius:50%;position:relative}
+#atlas .atlas-search label:after{content:"";position:absolute;bottom:-3px;right:-5px;width:7px;height:1.5px;background:var(--museum-muted);transform:rotate(45deg)}
+#atlas .atlas-search input{font-size:16px;color:#fff}
+#atlas .filter-panel{display:flex;align-items:center;gap:14px;min-height:46px;margin:0 0 24px;justify-content:flex-start}
+#atlas #atlasFilters{margin:0;display:flex;gap:8px}
+#atlas .atlas-filter{font:14px system-ui;color:#e3edf0;min-height:44px;padding:0 15px;border:1px solid transparent;border-radius:26px}
+#atlas .atlas-filter[aria-pressed=true]{border-color:transparent;color:var(--museum-gold);background:linear-gradient(currentColor,currentColor) center bottom/78% 2px no-repeat;border-radius:0}
+#atlas #plates{clear:both;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px) clamp(14px,1.6vw,28px)}
+#atlas #plates .plate{position:relative;display:block;margin:0;padding:0 0 14px;width:100%;background:none;border:0;border-radius:0;border-bottom:1px solid var(--museum-line);color:var(--museum-cream);overflow:visible}
+#atlas .plate .paired-art{margin:0 0 14px;width:100%;border-radius:var(--plate-radius);display:block;background:none;overflow:hidden}
+#atlas #plates .plate .model-fig{height:auto;aspect-ratio:1.84;background:radial-gradient(ellipse at 52% 39%,#285366,#0a293a 84%)!important}
+#atlas #plates .plate .spec-photo{width:100%;height:100%;object-fit:contain}
+#atlas #plates .row-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
+#atlas #plates .row-heading:after{content:"↗";color:var(--museum-gold);font:17px Georgia;margin-left:auto}
+#atlas #plates .plate-title{font:clamp(18px,1.42vw,26px)/1.4 var(--museum-serif);letter-spacing:.06em}
+#atlas #plates .plate-latin{display:block;color:var(--museum-muted);font:italic 15px/1.35 Georgia;min-height:1.35em}
+#atlas #plates .plate:hover{color:var(--museum-gold);outline:none;border-color:var(--museum-gold)}
+#atlas .atlas-foot{margin-top:34px;font:13px/1.7 system-ui;color:var(--museum-muted)}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ #atlas .spec-photo{transition:transform .5s ease}
+ #atlas .plate:hover .spec-photo{transform:scale(1.065)}
+}
+@media(max-width:1020px){
+ #atlas #plates{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #atlas .atlas-filter{padding-inline:10px}
+ #atlas #atlasCount{display:none}
+}
+@media(max-width:760px){
+ #atlas #plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ #atlas #plates .plate{padding-bottom:10px}
+ #atlas .atlas-search{float:none;max-width:none;width:100%}
+ #atlas .filter-panel{margin:7px 0 15px}
+ #atlas #atlasFilters{width:100%;justify-content:space-between;gap:0}
+ #atlas .atlas-filter{font-size:13px;padding-inline:8px}
+ #atlas .atlas-head>span,#galleryHalls .hall-bar>span{display:none}
+ #atlas .atlas-head,#galleryHalls .hall-bar,#atlas #leaveCollection{gap:9px;min-height:64px}
+ #atlas #leaveCollection,#galleryHalls .hall-home{font-size:14px}
+ #atlas .collection-title,#galleryHalls .hall-heading{flex-wrap:wrap;gap:6px;margin:20px 0 16px}
+ #atlas #atlasTitle,#galleryHalls .hall-heading strong{font-size:24px}
+ #atlas .collection-title span,#galleryHalls .hall-heading>span{font-size:12px}
+ #atlas #plates .plate-title{font-size:16px}
+ #atlas #plates .plate-latin{font-size:12px;min-height:2.7em}
+ #atlas .plate .paired-art{margin-bottom:8px}
+ #homeBrand img,.observation .brandmark img,.house-mark,#leaveCollection img{width:32px;height:32px}
+ header #collectionLink,header #sourceLink,header #visitGuide{font-size:12px;letter-spacing:0}
+ main:not(.exhibit) header small{gap:14px}
+}
+@media(max-width:490px){header #sourceLink{display:none}#atlas #plates .plate{align-self:start}}
+@media(max-width:365px){
+ #galleryHalls .hall-bar{gap:5px}
+ #galleryHalls .hall-saved{font-size:12px}
+ #atlas .atlas-filter{padding-inline:6px;font-size:12px}
+}
+
+#visitMap .compact-source{display:none}@media(max-width:490px){#visitMap .compact-source{display:block;font-size:14px;color:var(--museum-gold)}}
+
+#galleryHalls .hall-bar,#atlas .atlas-head{position:sticky;top:0;z-index:5;background:#082332}
+#atlas .atlas-inner{display:grid;grid-template-columns:1fr minmax(240px,32%);align-items:center}
+#atlas .collection-title,#atlas #plates,#atlas .atlas-foot{grid-column:1/-1}
+#atlas .filter-panel{grid-column:1;grid-row:2}
+#atlas .atlas-search{float:none;grid-column:2;grid-row:2;max-width:none;width:100%;margin:0 0 24px}
+#atlas .atlas-head,#galleryHalls .hall-bar{box-shadow:0 -1px 0 #082332,0 0 0 10vw #082332;clip-path:inset(0 -10vw)}
+@media(max-width:760px){
+ #atlas .atlas-inner{display:block}
+ #atlas .atlas-search{margin:0}
+}
+
+/* One navigation bar in both the lightweight and live rooms. */
+#galleryHalls .hall-bar,#atlas .atlas-head{
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ gap:0;min-height:76px;align-items:center;background:#071f2d;
+ box-shadow:0 -1px 0 #071f2d,0 0 0 10vw #071f2d;
+}
+#galleryHalls .house-mark{display:none}
+#galleryHalls .hall-home:before{content:"";width:38px;height:38px;background:url(tide.svg) center/contain no-repeat}
+#galleryHalls .hall-home,#atlas #leaveCollection{justify-self:start;white-space:nowrap;gap:10px;font-size:14px;min-height:44px}
+#atlas #closeAtlas,#galleryHalls .hall-close{justify-self:end;margin:0}
+:is(#galleryHalls,#atlas) .room-links{display:flex;align-items:stretch;gap:clamp(22px,4vw,64px);height:100%}
+:is(#galleryHalls,#atlas) .room-links>:is(button,span){
+ display:inline-flex;align-items:center;gap:10px;position:relative;color:#bfd5dc;
+ white-space:nowrap;min-height:44px;margin:0;padding:0;border:0;border-radius:0;
+ background:none;font:16px/1.4 system-ui;letter-spacing:.06em;box-shadow:none
+}
+:is(#galleryHalls,#atlas) .room-links svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+:is(#galleryHalls,#atlas) .room-links>[aria-current],:is(#galleryHalls,#atlas) .room-links>button:hover{color:var(--museum-gold)}
+:is(#galleryHalls,#atlas) .room-links>[aria-current]:after{
+ content:"";position:absolute;bottom:-1px;height:2px;left:0;right:0;background:currentColor
+}
+#galleryHalls .hall-heading{justify-content:flex-start;align-items:center;gap:18px}
+#galleryHalls .hall-heading .hall-saved{font:14px system-ui;white-space:nowrap;min-height:44px;letter-spacing:.02em}
+#atlas .collection-title{justify-content:flex-start;gap:18px;align-items:baseline}
+#galleryLink{min-height:44px;font:14px system-ui;color:var(--museum-cream);padding:0}
+#galleryLink:hover,#collectionLink:hover{color:var(--museum-gold)}
+@media(max-width:760px){
+ #atlas .atlas-head,#galleryHalls .hall-bar{min-height:64px}
+ #galleryHalls .hall-home:before,#atlas #leaveCollection img{display:none}
+ #galleryHalls .hall-home:after,#atlas #leaveCollection:after{content:attr(data-short);font:13px system-ui;letter-spacing:0}
+ #galleryHalls .hall-home,#atlas #leaveCollection{font-size:0;width:52px;gap:0;justify-content:flex-start}
+ :is(#galleryHalls,#atlas) .room-links{gap:24px}
+ :is(#galleryHalls,#atlas) .room-links>:is(button,span){font-size:14px;gap:7px;letter-spacing:.02em}
+ :is(#galleryHalls,#atlas) .room-links svg{width:19px;height:19px}
+ #galleryHalls .hall-heading,#atlas .collection-title{display:grid;grid-template-columns:1fr auto;gap:3px 8px}
+ #galleryHalls .hall-heading>span,#atlas .collection-title>span{grid-column:1/-1;grid-row:2}
+ #galleryHalls .hall-heading .hall-saved{grid-column:2;grid-row:1/3;font-size:13px}
+ #galleryHalls .hall-heading:has(.hall-saved)>span{grid-column:1}
+ header #galleryLink{font-size:12px}
+}
+@media(max-width:365px){
+ :is(#galleryHalls,#atlas) .room-links{gap:15px}
+ :is(#galleryHalls,#atlas) .room-links>:is(button,span){font-size:13px;gap:5px}
+ main:not(.exhibit) header small{gap:12px}
+}
+
+main header #homeBrand,main header small>*{white-space:nowrap;flex-shrink:0}
+main header :is(#galleryLink,#collectionLink){display:inline-flex;align-items:center;gap:8px}
+main header :is(#galleryLink,#collectionLink) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+main header #visitGuide{padding:0;min-height:44px}
+@media(max-width:760px){
+ main:not(.exhibit) header{gap:6px}
+ main:not(.exhibit) header small{gap:13px}
+ main header :is(#galleryLink,#collectionLink) svg{display:none}
+ main header #homeBrand b{letter-spacing:.14em}
+ #atlas .atlas-head,#galleryHalls .hall-bar{grid-template-columns:1fr auto 1fr}
+}
+@media(max-width:365px){
+ main:not(.exhibit) header small{gap:9px}
+ main header #homeBrand{column-gap:4px}
+ main header #homeBrand b{font-size:16px;letter-spacing:.1em}
+ main header #homeBrand span{letter-spacing:.13em}
+ main header #homeBrand img{width:28px;height:28px}
+ #galleryHalls .hall-home:after,#atlas #leaveCollection:after{font-size:12px}
+}
+
+/* The same fine current crosses the gallery and natural history headings. */
+#galleryHalls .hall-heading,#atlas .collection-title{
+ position:relative;isolation:isolate;align-items:center;display:grid;
+ grid-template-columns:1fr auto;gap:4px 10px;
+ margin:clamp(21px,3.4vh,48px) 0 clamp(19px,3vh,38px)
+}
+#galleryHalls .hall-heading::after,#atlas .collection-title::after{
+ content:"";position:absolute;inset:0 0 0 auto;width:70%;pointer-events:none;z-index:-1;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 730 115' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23e0cb98' stroke-width='.9' d='M0 56C160 95 220 -48 385 46 S610 -2 730 26M0 58C160 91 220 -40 385 49 S610 2 730 30M0 60C160 87 220 -32 385 52 S610 6 730 34M0 62C160 83 220 -24 385 55 S610 10 730 38M0 64C160 79 220 -16 385 58 S610 14 730 42M0 66C160 75 220 -8 385 61 S610 18 730 46M0 68C160 71 220 0 385 64 S610 22 730 50M0 70C160 67 220 8 385 67 S610 26 730 54M0 72C160 63 220 16 385 70 S610 30 730 58M0 74C160 59 220 24 385 73 S610 34 730 62M0 76C160 55 220 32 385 76 S610 38 730 66M0 78C160 51 220 40 385 79 S610 42 730 70M0 80C160 47 220 48 385 82 S610 46 730 74M0 82C160 43 220 56 385 85 S610 50 730 78'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 35%,#000 74%,transparent);opacity:.26
+}
+#atlas .collection-title::after{transform:scaleX(-1);opacity:.21}
+#galleryHalls .hall-heading::before,#atlas .collection-title::before,.band-title>small{
+ content:attr(data-eyebrow);color:var(--museum-gold);letter-spacing:.19em;
+ font:11px/1.5 Georgia,serif;padding-left:40px;
+ background:linear-gradient(currentColor,currentColor) left center/29px 1px no-repeat
+}
+#atlas .collection-title::before{content:"MARINE LIFE"}
+#galleryHalls .hall-heading>strong,#atlas #atlasTitle{grid-area:2/1}
+#atlas .collection-title>span,#galleryHalls .hall-heading>span{grid-area:3/1;color:#c4dbe3}
+#galleryHalls .hall-heading .hall-saved{grid-area:1/2/4;align-self:center}
+#galleryHalls .hall-poster:before{background:linear-gradient(0deg,#001322fa,transparent 59%),linear-gradient(148deg,#021824b8,transparent 48%)}
+#galleryHalls .hall-poster span{color:#fff9e9}
+#galleryHalls .hall-poster b{color:#ffe2ad}
+#galleryHalls :is(.picks,.works) button{align-self:start}
+#galleryHalls :is(.picks,.works) .hall-caption strong{display:flex;justify-content:space-between;align-items:center}
+#galleryHalls :is(.picks,.works) .hall-caption strong:after{content:'↗';font:16px Georgia;color:var(--museum-gold)}
+#galleryHalls .hall-section{display:flex;align-items:center;gap:20px}
+#galleryHalls .hall-section:after{content:'';flex:1;height:1px;background:var(--museum-line)}
+#atlas #plates .plate .model-fig{
+ position:relative;isolation:isolate;
+ background:radial-gradient(ellipse at 46% -22%,#417e8c 0%,#1d5365 38%,#0a3043 69%,#051e30)!important
+}
+#atlas #plates .plate:nth-child(3n+2){--sun-angle:88deg}
+#atlas #plates .plate:nth-child(3n){--sun-angle:65deg}
+#atlas #plates .model-fig:before{
+ content:'';position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(var(--sun-angle,116deg),transparent 9%,#abede90a 24%,transparent 34%,#aae7dc0f 39%,transparent 52%,#aff3e707 62%,transparent 77%),
+ radial-gradient(ellipse 43% 9% at 50% 81%,#00142169,transparent)
+}
+#atlas #plates .plate{display:flex;flex-direction:column;align-items:stretch}
+#atlas #plates .row-heading{margin-bottom:2px}
+#atlas #plates .plate-latin{min-height:0;overflow-wrap:anywhere}
+#atlas .field-cue,#tracking .field-cue{display:block;font:14px/1.55 system-ui;letter-spacing:.025em;color:#edd3a7}
+#atlas .field-cue{padding-top:8px;margin-top:auto}
+#atlas #plates .plate:is(:hover,:focus-visible) .paired-art{outline:1px solid #f4d2a982;outline-offset:-1px}
+#tracking .follow-name{text-align:left;display:grid;gap:1px;padding-block:8px;min-width:0}
+#tracking .field-cue{font-size:12px;color:#c2dce2;white-space:normal;letter-spacing:0}
+#tracking:not(.folded) .field-cue,#tracking .field-cue:empty{display:none}
+#shell.observation #tracking.folded .trackhead{background:transparent}
+#shell.observation #placeLabel small,#homeBrand span{color:var(--museum-gold)}
+#shell.observation #placeLabel b{letter-spacing:.16em}
+@media(max-width:760px){
+ #galleryHalls .hall-heading,#atlas .collection-title{margin:17px 0 15px;gap:3px 5px}
+ #galleryHalls .hall-heading::before,#atlas .collection-title::before{font-size:10px;letter-spacing:.14em}
+ #galleryHalls .hall-heading::after,#atlas .collection-title::after{width:59%;opacity:.18}
+ #atlas .field-cue{font-size:12px;letter-spacing:0;padding-top:5px}
+ #atlas #plates .plate{align-self:stretch}
+ #atlas .filter-panel{position:sticky;z-index:2;top:calc(64px + env(safe-area-inset-top));padding:5px 0;margin:5px 0 12px;background:#092735;box-shadow:0 0 0 8vw #092735;clip-path:inset(0 -8vw)}
+ #atlas.guide.atlas{scroll-padding-top:calc(130px + env(safe-area-inset-top))}
+}
+@media(max-height:560px){
+ #atlas .filter-panel{position:static}
+ #atlas.guide.atlas{scroll-padding-top:calc(84px + env(safe-area-inset-top))}
+ #tracking .field-cue{display:none}
+}
+@media(max-width:365px){
+ #galleryHalls .hall-heading::after{display:none}
+ #galleryHalls .hall-heading .hall-saved{font-size:12px}
+ #atlas .field-cue{letter-spacing:-.02em}
+}
+
+/* The short lead-in stays inside the existing two-line nameplate.
+   Keep the observation cue visible for quick arrivals and show a status
+   in its place on a slower connection. Failures retain the retry button. */
+#tracking .approach-text{display:none}
+#tracking #rigStatus.approaching:not([hidden])::before{
+ content:"";height:2px;flex:0 0 42px;border-radius:2px;
+ background:linear-gradient(90deg,#78ced366,#ffe4a8,#78ced366) 0 0 / 220% 100%;
+ animation:portrait-glint 1.6s ease-in-out infinite alternate
+}
+@supports selector(:has(*)){
+ @media (min-height:561px){
+  #tracking.folded:has(#rigStatus.approaching:not([hidden])) .follow-name{position:relative}
+  #tracking.folded:has(#rigStatus.approaching:not([hidden])) .field-cue{animation:portrait-cue .22s .82s ease-out both}
+  #tracking.folded:has(#rigStatus.approaching:not([hidden])) .approach-text{
+    display:block;position:absolute;bottom:8px;white-space:nowrap;
+    font:12px/1.55 system-ui;letter-spacing:0;color:#aee4df;
+    animation:portrait-cue .24s .9s ease-in reverse both
+  }
+  #tracking.folded #rigStatus.approaching:not([hidden]){
+    position:absolute;inset:auto 15px 0 15px;display:block;
+    padding:0;pointer-events:none;overflow:hidden;border-radius:4px
+  }
+  #tracking.folded #rigStatus.approaching:not([hidden])::before{
+    display:block;width:100%;background-size:215% 100%
+  }
+  #tracking.folded #rigStatus.approaching span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+ }
+}
+@keyframes portrait-glint{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes portrait-cue{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #tracking #rigStatus.approaching:not([hidden])::before{animation:none;background-position:50% 0}
+}
+
+#tracking #rigStatus.approaching.receiving:not([hidden])::before{
+ animation:none;
+ background:linear-gradient(90deg,#79cfcf,#ffe4a8) left center / var(--received) 100% no-repeat,#78ced32b;
+}
+
+/* Keep exhibition images and specimen plates on the same baseline. */
+#galleryHalls :is(.picks,.works) button{
+ display:flex;flex-direction:column;align-items:stretch;align-self:stretch;
+ border-bottom:1px solid var(--museum-line);padding-bottom:14px
+}
+#galleryHalls :is(.picks,.works) .hall-caption{display:flex;flex:1;flex-direction:column;gap:5px}
+#galleryHalls :is(.picks,.works) .hall-caption strong{font:clamp(18px,1.42vw,26px)/1.4 var(--museum-serif);letter-spacing:.06em}
+#galleryHalls :is(.picks,.works) .hall-caption>span{margin-top:auto;color:#edd3a7}
+#galleryHalls :is(.picks,.works) button:is(:hover,:focus-visible){border-color:var(--museum-gold)}
+#atlas .atlas-search{border-radius:var(--plate-radius)}
+#atlas .atlas-search:focus-within{border-color:var(--museum-gold)}
+main:not(.exhibit) header :is(#galleryLink,#collectionLink,#visitGuide){color:var(--museum-cream);min-height:44px}
+main:not(.exhibit) header :is(#galleryLink,#collectionLink,#visitGuide):hover{color:var(--museum-gold)}
+@media(max-width:760px){
+ #galleryHalls :is(.picks,.works) .hall-caption strong{font-size:16px}
+ #galleryHalls :is(.picks,.works) button{padding-bottom:10px}
+ main:not(.exhibit) header{padding-top:max(9px,env(safe-area-inset-top));padding-bottom:9px;border-bottom:1px solid var(--museum-line)}
+ main:not(.exhibit) header small{gap:clamp(9px,3.65vw,18px)}
+ main:not(.exhibit) header :is(#galleryLink,#collectionLink,#visitGuide){font-size:clamp(12px,3.4vw,14px)}
+}
+/* Sound follows the active gallery surface, including top-layer dialogs. */
+#galleryHalls .hall-tools{justify-self:end;display:flex;align-items:center;gap:10px}
+:is(#galleryHalls,#sceneGallery,main.exhibit) button.room-sound{
+ display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;
+ color:#b6d0d8;background:none;border:0;border-radius:50%;cursor:pointer;
+}
+:is(#galleryHalls,#sceneGallery,main.exhibit) button.room-sound:is(:hover,[aria-pressed=true]){color:#f5d398}
+.room-sound[aria-pressed=true] .silent,main:not(.exhibit) .room-sound{display:none}
+@media(max-width:760px){
+ #galleryHalls .hall-tools{gap:0}
+ #galleryHalls .hall-bar{grid-template-columns:1fr auto 1fr}
+ #galleryHalls .room-links{gap:15px}
+ main.exhibit header{gap:8px}
+}
+@media(max-width:450px){
+ #galleryHalls .hall-bar{grid-template-columns:minmax(48px,1fr) auto minmax(88px,1fr)}
+ #galleryHalls .room-links svg{display:none}
+ #sceneGallery .museum-top{gap:4px}
+ #sceneGallery .museum-top button{padding-inline:5px;white-space:nowrap}
+ main.exhibit header #number{display:none}
+ main.exhibit header #back{padding-left:10px;white-space:nowrap}
+ main.exhibit header .room-sound{margin-left:auto}
+}
+</style><link rel="icon" type="image/svg+xml" href="tide.svg"></head><body>
+<main>
+<div id="frame"><picture><source media="(max-aspect-ratio: 4/5)" srcset="previews/window-phone.jpg"><img id="ocean" src="previews/window.jpg"  alt="鲸鲨与鱼群的三维水槽渲染图" fetchpriority="high"></picture>
+<img id="original" alt=""><div class="wash"></div>
+<div id="compare" hidden>
+<input aria-label="左右拖动，对照原景与展景" type="range" id="slider" value="0">
+<i id="seam" aria-hidden="true"></i><span id="leftTag">原景</span><span id="rightTag"></span>
+</div>
+<div id="tip" aria-hidden="true"></div>
+<div id="problem" hidden><span role="alert">图版未能载入</span><button id="retryImage">重新加载</button></div>
+</div>
+<header><a id="homeBrand" href="index.html" aria-label="海遊館首页"><img src="tide.svg" alt=""><b>海遊館</b><span>KAIYUKAN</span></a>
+<small><button id="galleryLink" aria-haspopup="dialog">美术馆</button><a id="collectionLink" href="#species" aria-haspopup="dialog">生物典藏</a><button id="visitGuide" aria-haspopup="dialog">参观指南</button><a id="sourceLink" href="sources.html">展览说明 ↗</a></small><div id="number">01<span>　/　21</span></div><button id="back" hidden>全部展厅</button></header>
+<section aria-live="polite">
+<small id="meta">OSAKA　·　数字水族馆</small>
+<h1>太平洋</h1><em>The Pacific Ocean</em>
+<p>轻点一条鱼，跟着它游过太平洋。</p>
+<div class="choices"><a id="enter" href="aquarium.html">进入水槽 <span aria-hidden="true">⟶</span></a><button id="homeSound" type="button" hidden></button><button id="toggle" aria-pressed="false" aria-controls="compare">原景对照</button></div>
+<div id="traffic">首次加载约 15 MB</div>
+
+</section>
+<div class="gallery-band">
+ <div class="band-title"><small>PACIFIC GALLERY</small><button id="light" aria-haspopup="dialog">太平洋美术馆 <span>↗</span></button><span>5 个展厅 · 21 幅作品</span></div>
+ <div id="workRail" aria-label="精选展景"></div>
+</div>
+<nav aria-label="展览导览"><div class="caption"><small id="count">43 种生物　 /　21 幅展景</small></div><button class="arrow" id="prev" aria-label="上一幅">←</button><div id="rail" role="group" aria-label="选择艺术图版"></div><button class="arrow" id="next" aria-label="下一幅">→</button></nav>
+</main>
+<dialog id="visitMap" aria-labelledby="routeTitle">
+ <form method="dialog"><button aria-label="关闭参观指南">×</button></form>
+ <small>VISITOR GUIDE</small><h2 id="routeTitle">从哪里开始？</h2>
+ <a href="aquarium.html?guide=1"><strong>01　体验跟随引导</strong><span>点一下鱼身，镜头就会跟着它。拖动环顾，双指捏合或滚轮缩放。</span></a>
+ <a href="aquarium.html?mode=firefly&amp;paint=1"><strong>02　点亮鱼群</strong><span>进入萤火海，在小鱼身边按住一束光，看鱼群接力传光。</span></a>
+ <button id="mapArt"><strong>03　走进美术馆</strong><span>先看作品图版，再决定是否进入三维展景。网络较慢时也可以只看图版。</span></button>
+ <a class="compact-source" href="sources.html">展览说明与素材来源 ↗</a>
+</dialog>
+<dialog class="guide atlas" id="atlas" aria-labelledby="atlasTitle"><header class="atlas-head"><button id="leaveCollection"><img src="tide.svg" alt="">← 返回首页</button><span>FIELD COLLECTION</span><button class="closeAtlas" id="closeAtlas" aria-label="关闭生物典藏">×</button></header><div class="atlas-inner"><div class="collection-title"><h2 id="atlasTitle">生物典藏</h2><span>选一条鱼，随它游入水槽</span></div><div class="atlas-search"><label for="speciesFind">查找</label><input id="speciesFind" type="search" placeholder="搜索中文名、日文名或学名" autocomplete="off"/></div><div class="filter-panel"><nav id="atlasFilters" aria-label="按分类筛选"></nav><strong id="atlasCount" aria-live="polite"></strong></div><div id="plates"></div></div></dialog>
+<script>
+// Short visual prompts drawn from field-notes.tsv. IDs match the catalog.
+const fieldCues = {
+ 48:'沿白点看向尾鳍',49:'看头部两端的眼睛',265:'留意两枚背鳍的位置',
+ 239:'找背鳍尖上的黑斑',234:'找背鳍和尾鳍的白尖',232:'比一比尾巴和身体的长度',
+ 227:'看吻边垂下的流苏',226:'顺着细尾看向胸鳍',233:'找眼睛上方的眉脊',
+ 231:'看浅褐条纹间的暗斑',238:'看转身时纤细的侧影',
+ 206:'看起伏怎样传到翼尖',64:'看头部两侧的短鳍',50:'看转弯时起伏的翼尖',
+ 51:'找头部前缘的凹口',63:'从圆吻看到鲨形的尾巴',277:'看楔形的长吻',
+ 242:'找连成环的豹斑',236:'看斑纹怎样散在背上',52:'留意尾巴粗壮的根部',
+ 53:'看尖吻伸出菱形体盘',54:'看胸鳍边缘交替起伏',224:'看细尾拖过沙底',
+ 82:'看上下两片高鳍划水',66:'从厚实的头看到圆尾',65:'找身上细小的褐斑',
+ 61:'看大口与厚唇',145:'顺着深色纵带看向尾部',149:'在大鱼身旁找它',
+ 57:'等鱼群转身泛起银光',56:'看鱼群掠过上层水域',58:'看银色小群一同转向',
+ 59:'看高而陡的额头',228:'找银色鱼身上的蓝鳍',230:'看两道蓝线明暗变化',
+ 229:'数一数身侧的暗斑',237:'看圆额和卵形侧影',235:'找背部的暗色条纹',
+ 225:'看银鳞和上翘的下颌',62:'看红色鱼身隆起的背线',189:'数一数金黄身上的蓝线',
+ 113:'找吻部后方的浅蓝斑',241:'找黄鳍上的黑点'
+};
+
+function specimenOrder(table){
+ const front=['48','82','63','206','189','265','66','232','64'];const rows=[...front.map(id=>table.get(id)),...[...table.values()].filter(v=>!front.includes(v.id))];
+ return rows;
+}
+function specimenPicker(rows,choose,baked=true,stash=new Map(),setupPhoto=null){
+ const modal=document.getElementById('atlas'),grid=document.getElementById('plates'),filterbar=document.getElementById('atlasFilters'),find=document.getElementById('speciesFind'),counter=document.getElementById('atlasCount');
+ let category='',txt='',visible=rows,readPhotos=null;
+ const add=(el,tag,cls,text)=>{const o=document.createElement(tag);o.className=cls;if(text!=null)o.textContent=text;el.append(o);return o;};
+ function match(){let q=txt.trim().toLowerCase();visible=rows.filter(r=>(!category||r.group===category)&&(!q||[r.cn,r.ja,r.latin,r.en,r.id].some(s=>s.toLowerCase().includes(q))));}
+ modal.addEventListener('visitreset',()=>{
+   find.value=txt=category='';
+   drawTicket++;grid.replaceChildren();modal.scrollTop=0;
+ });
+ let drawTicket=0,watch,anchor;
+ modal.addEventListener('close',()=>{if(modal.open)return;watch?.disconnect();drawTicket++;});
+ modal.addEventListener('visitreset',()=>{anchor=null;});
+ function list(){
+   match();watch?.disconnect();grid.replaceChildren();modal.scrollTop=0;
+   const ticket=++drawTicket,imgs=[];
+   counter.textContent=visible.length+' 种';
+   filterbar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===category)));const selected=visible;if(!selected.length){add(grid,'p','nohits','没有匹配的物种。可以尝试日文名、学名或馆方编号。');return;}
+ // Give the first two rows a head start, without pulling in the entire
+ // collection on browsers with a large native lazy-loading margin.
+ const firstRows=innerWidth<=760?4:innerWidth<=1020?6:8;
+ const loadPortrait=(v,im)=>{im.src='previews/specimens/'+v.id+'.png';};
+ for(const [index,v] of selected.entries()){let b=add(grid,'button','plate');b.dataset.id=v.id;b.setAttribute('aria-label','跟随观察 · '+v.cn);const pl=add(b,'div','paired-art');if(v.photo){const fig=add(pl,'figure','live-fig'),pic=add(fig,'img','real-photo');pic.src=v.photo;pic.alt=v.cn+'｜大阪海游馆图鉴实拍';pic.width=212;pic.height=212;add(fig,'figcaption','', '馆方实拍');}const fig2=add(pl,'figure','model-fig'),im=add(fig2,'img','spec-photo');im.alt=v.cn+'｜本场景三维模型';if(baked){
+    im.decoding='async';im.width=488;im.height=218;
+    if(index<firstRows)im.fetchPriority='high';
+    im.onerror=()=>{im.onerror=null;if(v.photo){im.alt=v.cn+' · 馆方实拍';im.src=v.photo;}};
+    if(index<firstRows||anchor?.id===v.id)loadPortrait(v,im);
+    else imgs.push([v,im]);
+   }else if(stash.has(v.id))im.src=stash.get(v.id);else imgs.push([v,im]);if(v.photo)add(fig2,'figcaption','','三维模型');const top=add(b,'div','row-heading');const shortName=v.cn.split('（')[0];
+   const title=add(top,'strong','plate-title',txt.trim()&&!shortName.includes(txt.trim())&&v.cn.includes(txt.trim())?v.cn:shortName);
+   title.title=v.cn;add(top,'small','inumber',v.id.padStart(3,'0'));add(b,'i','plate-latin',v.latin);
+   const cue=add(b,'span','field-cue',fieldCues[v.id]);
+   cue.id='field-cue-'+v.id;
+   b.setAttribute('aria-describedby',cue.id);
+   b.onclick=()=>{
+   anchor={id:v.id,scroll:modal.scrollTop};
+   if(!setupPhoto)save();return choose(v.id);
+ };}
+ // Queue only nearby specimens. Rendering a single model can consume an entire frame.
+ if(!imgs.length)return;
+ const queue=[];
+ let running=false;
+ function paint(){
+   if(ticket!==drawTicket||!modal.open||!queue.length){running=false;return;}
+   const [v,img]=queue.shift();
+   try{
+     if(!stash.has(v.id)){
+       if(!readPhotos)readPhotos=setupPhoto();
+       const data=readPhotos(v);if(data)stash.set(v.id,data);
+     }
+     if(stash.has(v.id))img.src=stash.get(v.id);
+   }catch{img.remove();}
+   requestAnimationFrame(paint);
+ }
+ function addPhoto(pair){
+   if(baked){loadPortrait(...pair);return;}
+   queue.push(pair);
+   if(!running){running=true;requestAnimationFrame(paint);}
+ }
+ if(typeof IntersectionObserver==='undefined')imgs.forEach(addPhoto);
+ else{
+   const lookup=new Map(imgs.map(pair=>[pair[1],pair]));
+   watch=new IntersectionObserver(entries=>{
+     if(ticket!==drawTicket)return;
+     for(const e of entries)if(e.isIntersecting){watch.unobserve(e.target);addPhoto(lookup.get(e.target));}
+   },{root:modal,rootMargin:'220px 0px'});
+   for(const [,img] of imgs)watch.observe(img);
+ }
+ }
+ function open(){
+   if(!modal.open){modal.tabIndex=-1;modal.showModal();modal.focus({preventScroll:true});}
+   list();
+   if(anchor){
+     const target=grid.querySelector('[data-id="'+anchor.id+'"]');
+     if(target){modal.scrollTop=anchor.scroll;target.focus({preventScroll:true});target.scrollIntoView({block:"nearest"});}
+     anchor=null;
+   }
+ }
+document.getElementById('closeAtlas').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal){let b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close();}}); find.oninput=()=>{txt=find.value;list();};for(const [label,cat] of [['全部',''],['鲨类 · 11','鲨类'],['鳐类 · 12','鳐类'],['硬骨鱼 · 20','硬骨鱼']]){let b=add(filterbar,'button','atlas-filter',label);b.dataset.cat=cat;b.onclick=()=>{category=cat;list();};}
+ function save(){
+   try{sessionStorage.setItem('pacific.pick',JSON.stringify({category,txt,anchor}));}catch{}
+ }
+ function restore(id){
+   if(!rows.some(row=>row.id===id))return;
+   let saved;
+   try{saved=JSON.parse(sessionStorage.getItem('pacific.pick'));}catch{}
+   if(saved?.anchor?.id!==id)return;
+   category=saved.category;txt=find.value=saved.txt;anchor=saved.anchor;
+ }
+ modal.addEventListener('browse-specimens',()=>open());
+ return {open,save,restore};
+}
+
+// Shared by the lightweight site and the live tank. Do not load private data in kiosk mode.
+const halls=[
+ ['东方造境','墨、金箔与丝线','lacquer','inkwash dunhuang ukiyo nacre lacquer embroidery'],
+ ['光的生命','传光、拨弦与回声','stars','firefly stars aurora abyss'],
+ ['时间留痕','留住片刻，倒转游迹','amber','amber exposure cyanotype hourglass'],
+ ['材料之海','折纸、融冰与镶嵌','glass','papercut glass bubble ice mosaic'],
+ ['数字生命','解构与创造','pixel','pointcloud pixel']
+].map(([title,note,cover,list],i)=>({title,note,cover,letter:'ABCDE'[i],ids:list.split(' ')}));
+const picks=['inkwash','dunhuang','aurora','hourglass','papercut','pointcloud'];
+const verbs={
+ inkwash:'沿鱼尾落墨，长按盖印',dunhuang:'牵起飘带，长按开莲',ukiyo:'划出自己的浪花',nacre:'沿鱼背嵌入贝光',lacquer:'停在鱼群旁，等金线分枝',embroidery:'交给游鱼续绣',
+ firefly:'让鱼群接力传光',stars:'将白斑连成星座',aurora:'拨动七弦，等回音',abyss:'用声波照亮游鱼',
+ amber:'把这一刻封进琥珀',exposure:'按住鱼群，划出光带',cyanotype:'停留两秒，让鱼鳍显影',hourglass:'上滑，让鱼群倒游',
+ papercut:'轻触折出纸鱼',glass:'抬手换色，点亮彩窗',bubble:'吹泡放大鱼鳞',ice:'用指尖融开冰窗',mosaic:'修好五处缺口，唤醒壁画',
+ pointcloud:'牵出星尘，松手回聚',pixel:'一笔画鱼，松手放游'
+};
+const kiosk=new URLSearchParams(globalThis.location?.search).get('kiosk')==='1';
+const key='kaiyukan.favorites.v1';
+function favorites(){
+ try{
+   const list=JSON.parse(localStorage.getItem(key)||'[]');
+   return Array.isArray(list)?[...new Set(list.filter(id=>Object.hasOwn(verbs,id)))]:[];
+ }catch{return [];}
+}
+function favoriteButton(host,getId){
+ const b=document.createElement('button');b.className='save-work';
+ if(!kiosk)host.append(b);
+ function update(){
+   const id=getId();b.hidden=kiosk||!id||id==='water';
+   if(b.hidden)return;
+   const on=favorites().includes(id);
+   b.textContent=on?'★ 已收藏':'☆ 收藏';b.setAttribute('aria-pressed',String(on));
+ }
+ b.onclick=()=>{
+   const id=getId(),list=favorites();
+   try{localStorage.setItem(key,JSON.stringify(list.includes(id)?list.filter(k=>k!==id):[id,...list]));update();}
+   catch{b.textContent='无法保存到本机';}
+ };
+ b.onpointerdown=e=>e.stopPropagation();
+ window.addEventListener('storage',update);
+ return update;
+}
+async function photos(action,value){
+ if(kiosk)throw Error('shared device');
+ const db=await new Promise((resolve,reject)=>{
+   const req=indexedDB.open('KaiyukanPostcards',1);
+   req.onupgradeneeded=()=>req.result.createObjectStore('images',{keyPath:'id'});
+   req.onsuccess=()=>resolve(req.result);
+   req.onerror=req.onblocked=()=>reject(req.error);
+ });
+ try{
+   return await new Promise((resolve,reject)=>{
+     const tx=db.transaction('images',action==='list'?'readonly':'readwrite'),s=tx.objectStore('images');
+     const request=action==='list'?s.getAll():action==='save'?s.put(value):s.delete(value);
+     tx.oncomplete=()=>resolve(request.result);
+     tx.onabort=()=>reject(tx.error);
+   });
+ }finally{db.close();}
+}
+async function keepPrint(data,name,label){
+ await photos('save',{id:name,label,data,at:Date.now()});
+}
+// The landing page and live scene use the same two rooms. The inactive
+// dialog closes before its sibling opens, so Escape always exits in one step.
+function roomNavigation(bar,active){
+ const rail=document.createElement('div');
+ rail.className='room-links';rail.setAttribute('role','navigation');rail.setAttribute('aria-label','馆内展区');
+ const icons=['M3 21V10a6 6 0 0 1 12 0v11m-6 0V10a6 6 0 0 1 12 0v11H3','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1'];
+ for(const [i,name] of ['美术馆','生物典藏'].entries()){
+   const el=document.createElement(i===active?'span':'button');
+   el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'+name;
+   if(i===active)el.setAttribute('aria-current','page');
+   else el.setAttribute('aria-controls',i?'atlas':'galleryHalls');
+   rail.append(el);
+ }
+ bar.querySelector('span').replaceWith(rail);
+ return rail.querySelector('button');
+}
+function galleryHalls(labels,choose,home,waterReturn){
+ const box=document.createElement('dialog');
+ box.id='galleryHalls';box.setAttribute('aria-label','太平洋美术馆');
+ box.innerHTML=`<div class="hall-wrap">
+ <div class="hall-bar"><img class="house-mark" src="tide.svg" alt=""><button class="hall-home">太平洋美术馆</button><span>PACIFIC GALLERY</span>
+ <button class="hall-saved">☆　我的收藏</button><button class="hall-close" aria-label="关闭美术馆">×</button></div>
+ <div class="hall-body"></div></div>`;
+ document.body.append(box);
+ const q=s=>box.querySelector(s),body=q('.hall-body');
+ let revision=0,previous,lastHall=null,scroll=0,priorKind='';
+ function room(item){lastHall=item;page(item.title,'选择作品，预览画面与互动方式',true);grid(item.ids,'works');}
+ const navigation=q('.hall-home');
+ const left=document.getElementById('leaveCollection');
+ left.dataset.short=home?'← 首页':'← 返回';
+ const atlas=document.getElementById('atlas');
+ const toAtlas=roomNavigation(q('.hall-bar'),0);
+ const toGallery=roomNavigation(atlas.querySelector('.atlas-head'),1);
+ const saved=q('.hall-saved');
+ const homeLinks=['galleryLink','collectionLink'];
+ for(const [i,icon] of q('.room-links').querySelectorAll('svg').entries()){
+   document.getElementById(homeLinks[i])?.prepend(icon.cloneNode(true));
+ }
+ let parked=null,atlasTop=0;
+ toAtlas.onclick=()=>{
+   parked={top:box.scrollTop,hall:lastHall,saved:body.classList.contains('saved-page'),poster:q('.hall-poster')?.dataset.work};
+   box.close();
+   atlas.dispatchEvent(new Event('browse-specimens'));
+   if(atlasTop)atlas.scrollTop=atlasTop;
+ };
+ toGallery.onclick=()=>{
+   atlasTop=atlas.scrollTop;
+   atlas.close();
+   previous=document.activeElement;
+   box.tabIndex=-1;box.showModal();
+   if(parked?.hall)room(parked.hall);
+   else if(parked?.saved)collection();
+   else overview(parked?.poster);
+   box.scrollTop=parked?.top||0;
+   parked=null;
+ };
+ atlas.addEventListener('close',()=>{if(!box.open&&!atlas.open){parked=null;atlasTop=0;}});
+ atlas.addEventListener('visitreset',()=>{parked=null;atlasTop=0;});
+ saved.hidden=kiosk;
+ q('.hall-close').onclick=()=>box.close();
+ saved.onclick=collection;
+ function page(title,sub,back){
+   box.dataset.sound=back&&title!=='我的收藏'?lastHall?.cover||'water':'water';
+   revision++;box.scrollTop=0;body.replaceChildren();
+   body.classList.toggle('saved-page',title==='我的收藏');
+   const toWater=!back&&waterReturn?.available();
+   navigation.textContent=back?'←　全部展厅':toWater?'← 回到水槽':home?'← 海遊館':'← 继续观赏';
+   navigation.dataset.short=back?'← 展厅':toWater?'← 水槽':home?'← 首页':'← 返回';
+   navigation.onclick=back?()=>overview():()=>{box.close();if(toWater)waterReturn.go();else home?.();};
+   const h=document.createElement('div');h.className='hall-heading';
+   h.dataset.eyebrow=title==='我的收藏'?'MY COLLECTION':back?'PACIFIC GALLERY   /   '+lastHall.letter:'PACIFIC GALLERY';
+   h.innerHTML='<strong></strong><span></span>';h.firstChild.textContent=title;h.lastChild.textContent=sub;body.append(h);
+   if(!kiosk&&title!=='我的收藏')h.append(saved);
+   if(box.open)box.focus({preventScroll:true});
+ }
+ function grid(list,kind){
+   const row=document.createElement('div');row.className='hall-row '+kind;body.append(row);
+   for(const item of list){
+     const hall=typeof item!=='string',id=hall?item.cover:item;
+     const b=document.createElement('button');
+     b.dataset.work=id;
+     b.innerHTML='<img alt="" decoding="async"><span class="hall-caption"><strong></strong><span></span></span>';
+     b.querySelector('img').src='previews/plates/'+id+'.jpg';
+     b.querySelector('strong').textContent=hall?item.title:labels[id];
+     b.querySelector('.hall-caption span').textContent=hall?item.note:verbs[id];
+     if(hall){
+       const mark=document.createElement('span');mark.className='hall-mark';mark.textContent=item.letter+'　/　'+item.ids.length+' 幅';
+       b.append(mark);b.onclick=()=>room(item);
+     }else b.onclick=()=>{scroll=box.scrollTop;priorKind=kind;box.close();choose(id,kind==='picks');};
+     row.append(b);
+   }
+ }
+ function overview(selected){
+   const live=waterReturn?.current?.();
+   const playing=halls.find(h=>h.ids.includes(live));
+   lastHall=null;
+   page('太平洋美术馆','5 个展厅　/　21 幅互动作品',false);
+   grid(halls,'doors');
+   const doors=q('.doors'),stage=document.createElement('div'),poster=document.createElement('button');
+   stage.className='hall-stage';poster.className='hall-poster';
+   poster.innerHTML='<img alt=""><span>本期推荐</span><strong></strong><small></small><b>观赏作品　↗</b>';
+   doors.before(stage);stage.append(poster,doors);
+   function feature(hall,id=picks.find(key=>hall.ids.includes(key))){
+     if(!id||poster.dataset.work===id)return;
+     poster.dataset.work=id;
+     poster.firstChild.src='previews/plates/'+id+'.jpg';
+     poster.querySelector('strong').textContent=labels[id];
+     poster.querySelector('small').textContent=verbs[id];
+     poster.querySelector('span').textContent=(id===live?'正在观赏':playing?'刚刚预览':'策展推荐')+'　 /　'+hall.title;
+     poster.querySelector('b').textContent=playing?'同厅作品　↗':'观赏作品　↗';
+   }
+   const selectedHall=halls.find(h=>h.ids.includes(selected));
+   if(selectedHall)feature(selectedHall,selected);
+   else if(playing)feature(playing,live);
+   else feature(halls[0]);
+   Array.from(doors.children).forEach((button,i)=>{
+     if(playing===halls[i])button.setAttribute('aria-current','location');
+     // A mouse parked over a doorway must not replace the live work or
+     // its same-room route while the collection is opening.
+     if(playing)return;
+     button.onpointerenter=e=>{if(e.pointerType==='mouse')feature(halls[i]);};
+     button.onfocus=()=>feature(halls[i]);
+   });
+   poster.onclick=()=>{
+     scroll=box.scrollTop;priorKind='hall-poster';box.close();choose(poster.dataset.work,!playing);
+   };
+   const heading=document.createElement('div');heading.className='hall-section';heading.textContent='策展精选　 /　初访六幅';body.append(heading);grid(picks,'picks');
+ }
+ function note(text){
+   const el=document.createElement('div');el.className='hall-note';el.textContent=text;body.append(el);return el;
+ }
+ async function collection(){
+   lastHall=null;
+   page('我的收藏','仅保存在当前浏览器，清除网站数据后会消失。',true);
+   const list=favorites();
+   if(list.length)grid(list,'works');else note('在作品图版上点「☆ 收藏」，下次可以从这里重访。');
+   const heading=note('我的留影');heading.className='hall-section';
+   const token=revision;
+   try{
+     const items=await photos('list');
+     if(token!==revision||!box.open)return;
+     if(!items.length){note('在三维水槽中留影，再点「存入收藏」。');return;}
+     const row=document.createElement('div');row.className='hall-photos';body.append(row);
+     for(const item of items.sort((a,b)=>b.at-a.at)){
+       const card=document.createElement('div');
+       card.innerHTML='<button class="hall-enlarge"><img alt=""></button><div><span></span><a>下载 ↓</a><button>删除</button></div>';
+       const image=card.querySelector('img');image.src=item.data;image.alt=item.label;
+       const a=card.querySelector('a');a.href=item.data;a.download=item.id;
+       card.querySelector('span').textContent=item.label+' · '+new Date(item.at).toLocaleDateString('zh-CN');
+       card.firstChild.onclick=()=>{const zoom=document.createElement('dialog');zoom.className='hall-zoom';zoom.setAttribute('aria-label','查看留影，点击关闭');zoom.append(image.cloneNode());box.append(zoom);zoom.onclick=()=>zoom.close();zoom.onclose=()=>zoom.remove();zoom.showModal();};
+       const del=card.lastChild.querySelector('button');
+       const cancel=document.createElement('button');cancel.hidden=true;cancel.textContent='取消';
+       card.lastChild.append(cancel);
+       cancel.onclick=()=>{del.textContent='删除';cancel.hidden=true;del.focus();};
+       del.onclick=async()=>{
+         if(cancel.hidden){cancel.hidden=false;del.textContent='确认删除';cancel.focus();return;}
+         try{await photos('delete',item.id);if(revision===token)collection();}catch{del.textContent='删除失败';}
+       };
+       row.append(card);
+     }
+   }catch{if(token===revision)note('此浏览器无法读取本机留影。你仍可在留影时直接下载。');}
+ }
+ box.addEventListener('close',()=>{if(box.open)return;revision++;body.replaceChildren();if(!document.querySelector('dialog[open]'))previous?.focus({preventScroll:true});});
+ return {
+   get returnLabel(){return '← '+(lastHall?.title||(priorKind==='picks'||priorKind==='hall-poster'?'全部展厅':'我的收藏'));},
+   resume(id){
+     box.showModal();
+     if(lastHall)room(lastHall);
+     else if(priorKind==='picks'||priorKind==='hall-poster')overview(id);
+     else collection();
+     box.scrollTop=scroll;
+     const card=priorKind==='hall-poster'?q('.hall-poster'):body.querySelector('.'+priorKind+' [data-work="'+id+'"]');
+     if(card){card.focus({preventScroll:true});card.scrollIntoView({block:'nearest'});}
+   },
+   open(saved=false){parked=null;atlasTop=0;previous=document.activeElement;overview();box.tabIndex=-1;box.showModal();box.focus({preventScroll:true});if(saved&&!kiosk)collection();box.scrollTop=0;},close(){box.close();},get isOpen(){return box.open;}};
+}
+
+const roomRoots={"water":147,"inkwash":196,"dunhuang":220,"ukiyo":165,"nacre":294,"lacquer":147,"embroidery":330,"firefly":330,"stars":294,"aurora":196,"abyss":98,"amber":165,"exposure":196,"cyanotype":247,"hourglass":147,"papercut":262,"glass":392,"bubble":330,"ice":523,"mosaic":220,"pointcloud":247,"pixel":262};
+// The first bars must play even when the models and sampled instruments are
+// still in transit. Write ahead on the audio clock; a shader compile can
+// block the UI thread for longer than the space between two notes.
+function roomMusic(ac,bus,root){
+ const level=ac.createGain(),echo=ac.createDelay(),returnLevel=ac.createGain();
+ level.connect(bus);level.connect(echo).connect(returnLevel).connect(bus);
+ echo.delayTime.value=.39;returnLevel.gain.value=.16;
+ const keys=ac.createPeriodicWave(new Float32Array(6),Float32Array.of(0,1,.21,.095,.04,.013));
+ const voices=new Map(),samples=new Map(),pending=[],requests=new AbortController();
+ function tuneNote(node,step,pitch){
+   const hz=root*2**(step/12);
+   if(node.frequency)node.frequency.value=hz*pitch;
+   else{
+     const relative=hz/pitch;
+     node.playbackRate.value=relative*2**(-Math.round(Math.log2(relative)));
+   }
+ }
+ // Use the same two Sound takes as the exhibition score. Only layer future
+ // attacks. A late download never interrupts or repeats a sounding note.
+ function layer(when,step,weight,pan,name){
+   const buffer=samples.get(name);
+   if(!buffer){
+     if(!stopped)pending.push({when,step,weight,pan,name});
+     return;
+   }
+   const source=ac.createBufferSource(),gain=ac.createGain(),side=ac.createStereoPanner();
+   source.buffer=buffer;side.pan.value=pan;
+   const pitch=name==='felt'?524:220;
+   tuneNote(source,step,pitch);
+   gain.gain.value=weight*(name==='felt'?2.4:1.55);
+   source.connect(gain).connect(side).connect(level);
+   voices.set(source,{when,step,pitch});
+   source.onended=()=>{voices.delete(source);source.disconnect();gain.disconnect();side.disconnect();};
+   source.start(when);
+ }
+ function load(){
+   if(ac.state!=='running'||stopped)return;
+   ac.removeEventListener('statechange',load);
+   for(const name of ['felt','harp']){
+     fetch('audio/'+name+'.wav',{signal:requests.signal,priority:'low'})
+       .then(r=>{if(!r.ok)throw Error();return r.arrayBuffer();})
+       .then(bytes=>ac.decodeAudioData(bytes))
+       .then(buffer=>{
+         if(stopped)return;
+         samples.set(name,buffer);
+         for(const p of pending)if(p.name===name&&p.when>ac.currentTime+.035)
+           layer(p.when,p.step,p.weight,p.pan,name);
+       }).catch(()=>{}); // The written part is playable without the samples.
+   }
+ }
+ // Seconds, semitones above D3, touch, stereo position.
+ const notes=[
+   [0,12,.22,-.21],[.11,0,.106,.1],[.69,19,.16,.27],[1.62,26,.13,.12],
+   [2.98,21,.115,-.28],[4.12,19,.078,.19],
+   [6.4,7,.108,-.22],[6.56,16,.15,.11],[7.48,14,.115,.32],[9.13,12,.105,-.19],
+   [12.8,9,.1,.18],[13,21,.15,-.27],[13.83,26,.095,.24],[15.47,28,.105,.1],
+   [17.62,19,.088,-.12],[19.2,0,.1,-.2],[19.38,16,.11,.27],[20.91,14,.1,.15],
+   [22.36,7,.075,-.11],[23.24,12,.075,-.16]
+ ];
+ let at=0,origin=ac.currentTime+.024,stopped=false;
+ ac.addEventListener('statechange',load);load();
+ function strike(t,step,weight,pan){
+   const side=ac.createStereoPanner();side.pan.value=pan;side.connect(level);
+   const name=step<12||step===26?'harp':'felt';
+   layer(t,step,weight,pan,name);
+   if(samples.has(name))weight*=.48;
+   // A short bright string attack over a softly sustained fundamental.
+   for(const [pitch,amount,attack,decay] of [[1,1,.036,step<12?1.15:.82],[2.004,.29,.012,.18]]){
+     const o=ac.createOscillator(),g=ac.createGain();
+     o.setPeriodicWave(keys);tuneNote(o,step,pitch);
+     g.gain.setValueAtTime(0,t);
+     g.gain.linearRampToValueAtTime(amount*weight,t+attack);
+     g.gain.setTargetAtTime(0,t+attack,decay);
+     o.connect(g).connect(side);
+     voices.set(o,{when:t,step,pitch});
+     o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect();};
+     o.start(t);o.stop(t+decay*7);
+   }
+ }
+ function schedule(){
+   const now=ac.currentTime;
+   if(stopped||ac.state==='closed')return;
+   while(pending.length&&pending[0].when<=now)pending.shift();
+   if(origin+notes[at][0]<now-.2)origin=now+.04-notes[at][0];
+   while(origin+notes[at][0]<now+6){
+     const [time,...args]=notes[at++];
+     strike(Math.max(now+.01,origin+time),...args);
+     if(at===notes.length){at=0;origin+=25.6;}
+   }
+ }
+ schedule();
+ const clock=setInterval(schedule,2400);
+ return {
+   mix(amount,frequency){
+     // Keep the current phrase and its tails. Only notes still to come
+     // adopt the key of the selected exhibit.
+     if(frequency!==root){
+       root=frequency;
+       for(const [node,note] of voices)
+         if(note.when>ac.currentTime+.01)tuneNote(node,note.step,note.pitch);
+     }
+     level.gain.setTargetAtTime(amount,ac.currentTime,.85);
+   },
+   leave(){
+     stopped=true;clearInterval(clock);ac.removeEventListener('statechange',load);requests.abort();
+     level.gain.setTargetAtTime(0,ac.currentTime,.16);
+     for(const o of voices.keys())o.stop(ac.currentTime+1.1);
+   }
+ };
+}
+
+// Shared by the light gallery, the arrival plate and the live tank.
+// A sustained, breathing register under the existing instruments. Times
+// are on the audio clock, so the music carries through a busy video frame.
+function roomTone(ac,destination){
+ const level=ac.createGain();
+ level.gain.value=0;level.connect(destination);
+ // A band of soft surf masks small silences between voices. It keeps
+ // its phase as the visitor turns a page and does not follow the key.
+ const air=ac.createBufferSource(),low=ac.createBiquadFilter(),surf=ac.createGain();
+ const buffer=ac.createBuffer(1,48000,12000),samples=buffer.getChannelData(0);
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+ air.loop=true;air.buffer=buffer;
+ low.type='bandpass';low.frequency.value=395;low.Q.value=.8;
+ surf.gain.value=.0055;
+ air.connect(low).connect(surf).connect(level);air.start();
+ const drift=ac.createOscillator(),swellDepth=ac.createGain();
+ drift.frequency.value=.076;swellDepth.gain.value=.002;
+ drift.connect(swellDepth).connect(surf.gain);drift.start();
+ const wave=ac.createPeriodicWave(new Float32Array(5),Float32Array.of(0,1,.135,.04,.011));
+ let current,previous,disposed=false;
+ function chord(frequency,shade){
+   let root=frequency;
+   while(root>175)root*=.5;
+   while(root<88)root*=2;
+   const envelope=ac.createGain(),nodes=[];
+   envelope.gain.value=0;envelope.connect(level);
+   const t=ac.currentTime;
+   // Slow independent swells on the tonic, fifth and octave. Keep the
+   // treble airy, with a darker registration in deep water.
+   for(const [ratio,weight,pan,period,cents,phase] of [
+     [1,.008,-.16,17,0,.75],[1.5,.006,.38,13.7,1.2,3.1],
+     [2,.006*shade,-.59,10.3,-2.5,-1.1],[3,.0038*shade,.55,14.2,2,-1.95],
+     [4,.002*shade,-.28,8.6,1.7,2.65]
+   ]){
+     const voice=ac.createOscillator(),gain=ac.createGain(),side=ac.createStereoPanner();
+     voice.setPeriodicWave(wave);voice.frequency.value=root*ratio;voice.detune.value=cents;
+     side.pan.value=pan;gain.gain.value=weight;
+     const swell=ac.createOscillator(),depth=ac.createGain();
+     // Different starting phases prevent a collective surge on every page.
+     swell.setPeriodicWave(ac.createPeriodicWave(Float32Array.of(0,Math.sin(phase)),Float32Array.of(0,Math.cos(phase))));
+     swell.frequency.value=1/period;depth.gain.value=weight*(ratio>=2?.96:.72);
+     swell.connect(depth).connect(gain.gain);
+     voice.connect(gain).connect(side).connect(envelope);
+     voice.start(t);swell.start(t);nodes.push(voice,swell);
+   }
+   envelope.gain.setTargetAtTime(1,t,.76);
+   return {
+     frequency,shade,
+     fade(){envelope.gain.setTargetAtTime(0,ac.currentTime,.58);},
+     stop(delay){
+       const end=ac.currentTime+delay;
+       if(delay<.1)envelope.gain.setTargetAtTime(0,ac.currentTime,.012);
+       for(const node of nodes)node.stop(end);
+       nodes[0].onended=()=>envelope.disconnect();
+     }
+   };
+ }
+ let volume=0,theme;
+ return {
+   tune(id,frequency,browsing,opening=false){
+     if(disposed)return;
+     if(id==='water'||browsing){
+       const key=frequency*2**Math.round(Math.log2(147/frequency));
+       theme??=roomMusic(ac,destination,key);
+       theme.mix(opening&&id==='water'?1.55:browsing?.81:.95,key);
+     }else if(theme){
+       theme.leave();theme=null;
+     }
+     const shade=['abyss','inkwash','lacquer','amber'].includes(id)?.48:
+       ['glass','stars','ice','aurora','nacre'].includes(id)?1.35:.86;
+     if(current?.frequency!==frequency||current.shade!==shade){
+       previous?.stop(.075);
+       previous=current;previous?.fade();previous?.stop(3.6);
+       current=chord(frequency,shade);
+     }
+     const target=browsing?6.5:id==='water'?4.5:2.25;
+     if(target!==volume){level.gain.setTargetAtTime(target,ac.currentTime,.56);volume=target;}
+   },
+   dispose(){
+     if(disposed)return;
+     disposed=true;theme?.leave();air.stop();drift.stop();current?.stop(.06);previous?.stop(.06);level.disconnect();
+   }
+ };
+}
+
+function musicControl(button){
+ button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/><path class="silent" d="M3 3l18 18"/></svg><span></span>';
+ return on=>{
+   button.setAttribute('aria-pressed',String(on));
+   button.setAttribute('aria-label',on?'关闭音乐':'开启音乐');
+   button.querySelector('span').textContent=on?'音乐已开':'开启音乐';
+   button.querySelector('.silent').style.display=on?'none':'';
+ };
+}
+
+// The same toggle is available while a modal makes the main toolbar inert.
+function roomButtons(toggle){
+ const buttons=[];
+ for(const sel of ['.hall-close','.scene-gallery-close','main #number']){
+   const ref=document.querySelector(sel);
+   if(!ref)continue;
+   const b=document.createElement('button');
+   b.type='button';b.className='room-sound';
+   b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/><path class="silent" d="M3 3l18 18"/></svg>';
+   b.onclick=toggle;
+   if(ref.matches('.hall-close')){
+     const end=document.createElement('div');end.className='hall-tools';
+     ref.before(end);end.append(b,ref);
+   }else ref.before(b);
+   buttons.push(b);
+ }
+ return on=>{
+   for(const b of buttons){
+     b.title=on?'关闭音景':'开启音景';
+     b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on));
+   }
+ };
+}
+
+const plates=[["firefly", "萤火海", "Small Lanterns"], ["inkwash", "水墨海", "Ink and Silence"], ["dunhuang", "敦煌海", "Mineral Tides"], ["stars", "星海", "A Sea of Stars"], ["nacre", "螺钿海", "Mother of Pearl"], ["ukiyo", "浮世海", "Floating World"], ["lacquer", "漆金海", "Gold on Lacquer"], ["aurora", "极光海", "Northern Lights"], ["amber", "琥珀海", "Suspended in Amber"], ["exposure", "长曝光海", "Open Shutter"], ["cyanotype", "蓝晒海", "Blueprints"], ["papercut", "纸雕海", "Cut Paper"], ["abyss", "深渊海", "Into the Abyss"], ["glass", "彩窗海", "Stained Glass"], ["pointcloud", "点云海", "Points in Space"], ["embroidery", "刺绣海", "A Stitch in Time"], ["bubble", "气泡海", "Air and Water"], ["hourglass", "沙漏海", "Falling Sand"], ["ice", "冰镜海", "Under Ice"], ["mosaic", "马赛克海", "Tesserae"], ["pixel", "像素海", "Low Resolution"]], $=id=>document.getElementById(id);
+const captions={
+ firefly:'顺着绿光寻找藏在深蓝里的小鱼。等鱼群游近，看它们怎样把光传开。',
+ inkwash:'朱日落在鱼群左侧。看鲸鲨的背鳍怎样从墨色里浮出，身上的白点又怎样透出纸色。',
+ dunhuang:'从左上方的莲瓣看起，沿着石青色的鱼背向右，目光再随下方的朱红飘带折返。',
+ stars:'鲸鲨背上的白斑与远处星点相接。循着鱼群的弧线，找一找光晕里的行星。',
+ nacre:'一点紫、一点绿，暗处的鱼鳍像嵌进黑漆的贝壳。看看哪一颗白斑先透出彩光。',
+ ukiyo:'远山和浪尖共用一片蓝。试着从重叠的波峰之间，辨出掠过浪尖的鱼影。',
+ lacquer:'朱日、漆黑的海和细细的金波。看一群鱼从暗处游过，哪一道鳍先亮起来？',
+ aurora:'横划拨动七道光弦。松开手，光点游向鱼群，再按相反的顺序回到你指尖经过的地方。',
+ amber:'轻点游鱼，将它封进一枚琥珀。移开琥珀，看看时间把它带去了哪里。',
+ abyss:'一圈回声照亮暗处的鳐鱼。试着从鱼群边缘发出另一圈，等两道波纹相遇。',
+ glass:'沿着玫瑰窗划出一道彩光。抬手换色，等鱼群从一片彩光游进另一片。',
+ exposure:'看鱼尾后面淡淡的蓝色拖影，再看远处鱼群的银光。哪一种游速更容易留下痕迹？',
+ cyanotype:'从上方看鳐鱼滑过沙底。沿着胸鳍的白边划过，等深蓝底片慢慢显影。',
+ papercut:'顺着纸窗边缘的刻痕向深处看。纸浪之间藏着一轮暖阳，蝠鲼正从层层剪影间游来。',
+ pointcloud:'从鲸鲨身上牵出一束星尘，再松手，看粒子追着游动的尾鳍回到原处。',
+ embroidery:'沿鱼群拉出一段金线，松手后看鱼儿怎样在青绢上接着绣下去。',
+ bubble:'按住吹出一颗泡泡，移到鱼身上细看鳞片。松手，它会带着这一刻浮向水面。',
+ hourglass:'看金砂落下。按住让时间停驻，上滑回看刚才游过的鱼，下滑快进。',
+ ice:'指尖融开一扇冰窗。沿着游鱼划出一条水痕，等霜花从两侧重新合拢。',
+ mosaic:'补好壁画上的五处缺口。最后一片陶片归位时，小鱼会游离墙面，转身回到海里。',
+ pixel:'一笔画出鱼身，停留换色。松开手，看你的像素鱼摆着尾巴游进水槽。'
+};
+const main=document.querySelector('main'),frame=$('frame'),slider=$('slider'),rail=$('rail');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let at=-1,start=null,compare=false;
+let leaving=false;
+const expectWindow=()=>{
+ if(at>=0||$('enter').dataset.warm)return;
+ $('enter').dataset.warm='true';
+ const cover=new Image();
+ cover.src=matchMedia('(max-aspect-ratio:1/1)').matches?'previews/prologue-phone.jpg':'previews/prologue.jpg';
+};
+for(const event of ['pointerenter','pointerdown','focus'])$('enter').addEventListener(event,expectWindow);
+$('enter').addEventListener('click',e=>{
+ if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ if(leaving){e.preventDefault();return;}
+ const sounding=gallerySound.depart();
+ if(at>=0?!sounding:reduced.matches)return;
+ e.preventDefault();if(leaving)return;
+ const destination=e.currentTarget.href;
+ leaving=true;main.classList.add('approach');
+ setTimeout(()=>location.assign(destination),280);
+});
+window.addEventListener('pageshow',()=>{main.classList.remove('approach');leaving=false;});
+let selectedPlate='';
+const lobby=galleryHalls(Object.fromEntries(plates),key=>{
+ selectedPlate=key;show(plates.findIndex(([id])=>id===key));
+},()=>location.replace('./index.html'));
+const gallerySound=(()=>{
+ const box=$('galleryHalls'),pref='kaiyukan.sound';
+ let ac,bus,room,timeout,muted=false;
+ const preference=()=>{try{muted=localStorage.getItem(pref)==='off';}catch{}};
+ preference();
+ const home=$('homeSound'),drawHome=musicControl(home);
+ home.hidden=typeof AudioContext==='undefined';
+ function toggle(event){
+   muted=event.currentTarget.getAttribute('aria-pressed')==='true';
+   try{localStorage.setItem(pref,muted?'off':'on');}catch{}
+   update();
+ }
+ const drawRoom=roomButtons(toggle);
+ home.onclick=toggle;
+ function paint(on){drawRoom(on);drawHome(on);}
+ function update(){
+   const atHome=!box.open&&at<0;
+   const id=atHome?'water':box.open?box.dataset.sound:plates[at]?.[0];
+   clearTimeout(timeout);
+   if(muted||!id||document.hidden||leaving||$('atlas').open){
+     paint(false);
+     if(bus){
+       bus.gain.setTargetAtTime(0,ac.currentTime,.09);
+       timeout=setTimeout(()=>ac.suspend().catch(()=>{}),650);
+     }
+     return;
+   }
+   try{
+     if(!ac){
+       ac=new AudioContext();bus=ac.createGain();bus.gain.value=0;
+       bus.connect(ac.destination);room=roomTone(ac,bus);
+       ac.onstatechange=()=>paint(ac.state==='running'&&!muted);
+     }
+     if(ac.state!=='running')ac.resume().catch(()=>{});
+     room.tune(id,roomRoots[id]||roomRoots.water,true,atHome);
+     bus.gain.setTargetAtTime(atHome?.30:.27,ac.currentTime,atHome?.055:.26);
+     paint(ac.state==='running');
+   }catch{paint(false);}
+ }
+ const observer=new MutationObserver(update);
+ observer.observe(box,{attributes:true,attributeFilter:['open','data-sound']});
+ observer.observe($('atlas'),{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',update);
+ document.addEventListener('click',e=>{
+   if(!leaving&&ac?.state==='suspended'&&!muted&&!e.target.closest('.room-sound,#homeSound'))update();
+ });
+ window.addEventListener('pageshow',()=>{preference();update();});
+ window.addEventListener('pagehide',()=>{if(ac)ac.suspend().catch(()=>{});});
+ return {update,depart(){
+   if(at<0){
+     if(muted)return false;
+     // Ask during the trusted click, before navigation changes documents.
+     if(!ac||ac.state!=='running')update();
+     if(bus)bus.gain.setTargetAtTime(0,ac.currentTime+.12,.037);
+     return true;
+   }
+   if(!ac||muted||ac.state!=='running')return false;
+   bus.gain.setTargetAtTime(0,ac.currentTime,.053);
+   return true;
+ }};
+})();
+const updateStar=favoriteButton(frame,()=>plates[at]?.[0]);updateStar();
+const routes=[['inkwash','长按盖印'],['dunhuang','牵起飘带'],['stars','划线连星']];
+for(const [key,action] of routes){
+ const i=plates.findIndex(([id])=>id===key);
+ const b=document.createElement('button');b.type='button';
+ b.innerHTML='<img loading="lazy" fetchpriority="low" alt="" src="previews/plates/'+key+'.jpg"><span><strong>'+plates[i][1]+'</strong><small>'+action+'</small></span><i aria-hidden="true">↗</i>';
+ b.onclick=()=>show(i);$('workRail').append(b);
+}
+$('visitGuide').onclick=()=>$('visitMap').showModal();
+$('mapArt').onclick=()=>{$('visitMap').close();lobby.open();};
+$('visitMap').onclick=e=>{if(e.target!==e.currentTarget)return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();};
+const tabs=plates.map(([key,title],i)=>{
+ const tab=document.createElement('button');tab.textContent=title;
+ tab.onclick=()=>show(i);rail.append(tab);return tab;
+});
+function centerTab(){
+ if(at<0)return;
+ const current=tabs[at].getBoundingClientRect();
+ const slots=Number(getComputedStyle(rail).getPropertyValue('--slots'));
+ rail.scrollLeft=Math.max(0,at-Math.floor(slots/2))*current.width;
+}
+function comparison(enabled,ratio=50){
+ if(enabled)$('original').src='previews/originals/'+plates[at][0]+'.jpg';
+ compare=enabled;
+ slider.value=enabled?ratio:0;
+ frame.style.setProperty('--split',slider.value+'%');
+ const fraction=Number(slider.value)/100;
+ const width=frame.getBoundingClientRect().width;
+ frame.style.setProperty('--grip',Math.max(22-fraction*width,Math.min(0,width*(1-fraction)-22))+'px');
+ $('compare').hidden=!enabled;
+ $('toggle').setAttribute('aria-pressed',String(enabled));
+ $('toggle').textContent=enabled?'收起对照':'原景对照';
+ $('tip').textContent=enabled?'拖动分界线对照原景':'左右轻扫切换作品';
+ slider.setAttribute('aria-valuetext','原景 '+slider.value+'%，'+plates[at][1]+' '+(100-slider.value)+'%');
+ $('leftTag').hidden=ratio<21;
+ $('rightTag').hidden=ratio>74;
+}
+function artwork(key){
+ const image=$('ocean');
+ $('problem').hidden=true;
+ $('toggle').disabled=false;
+ image.style.visibility='';
+ frame.setAttribute('aria-busy','true');
+ image.onload=()=>{frame.removeAttribute('aria-busy');if(!reduced.matches&&image.animate)image.animate([{opacity:.45},{opacity:1}],{duration:220})};
+ image.onerror=()=>{
+   frame.removeAttribute('aria-busy');image.style.visibility='hidden';
+   comparison(false);$('problem').hidden=false;$('toggle').disabled=true;
+ };
+ image.src='previews/plates/'+key+'.jpg';
+ image.alt=plates[at][1]+' · 三维水槽艺术图版';
+}
+function show(i,write=true){
+ const first=at<0;
+ at=(i+plates.length)%plates.length;
+ const [key,title,en]=plates[at];
+ gallerySound.update();
+ $('back').textContent=selectedPlate===key?lobby.returnLabel:'全部展厅';
+ $('frame').querySelector('source')?.remove();
+ main.classList.add('exhibit');
+ $('light').hidden=$('traffic').hidden=document.querySelector('header small').hidden=true;
+ $('back').hidden=false;
+ document.querySelector('h1').textContent=title;
+ document.querySelector('em').textContent=en;
+ document.querySelector('p').textContent=captions[key];
+ document.title=title+' · 海遊館';
+ $('meta').textContent='太平洋　 /　艺术图版';
+ $('enter').href='aquarium.html?mode='+key+'&paint=1';
+ $('enter').textContent='进入互动展景 ↗';
+ if(first)window.scrollTo(0,0);
+ $('number').firstChild.nodeValue=String(at+1).padStart(2,'0');
+ $('rightTag').textContent=title;
+ tabs.forEach((tab,j)=>{if(j===at)tab.setAttribute('aria-current','true');else tab.removeAttribute('aria-current')});
+ centerTab();artwork(key);comparison(false);updateStar();
+ if(write)history[first?'pushState':'replaceState'](null,'','#plates/'+key);
+ if(first&&write)tabs[at].focus({preventScroll:true});
+
+}
+$('retryImage').onclick=()=>artwork(plates[at][0]);
+$('toggle').onclick=()=>{
+ if(!$('problem').hidden){$('retryImage').focus();return}
+ comparison(!compare);
+ if(compare)slider.focus({preventScroll:true});
+};
+slider.oninput=()=>comparison(true,slider.value);
+$('prev').onclick=()=>show(at<0?plates.length-1:at-1);
+$('next').onclick=()=>show(at+1);
+$('galleryLink').onclick=$('light').onclick=()=>lobby.open();
+$('back').onclick=()=>selectedPlate===plates[at]?.[0]?lobby.resume(selectedPlate):lobby.open();
+const species=specimenOrder(new Map([{"id": "48", "cn": "鲸鲨", "ja": "ジンベエザメ", "en": "Whale shark", "latin": "Rhincodon typus", "group": "鲨类"}, {"id": "49", "cn": "路氏双髻鲨", "ja": "アカシュモクザメ", "en": "Scalloped hammerhead", "latin": "Sphyrna lewini", "group": "鲨类"}, {"id": "265", "cn": "沙虎鲨", "ja": "シロワニ", "en": "Sand tiger Shark", "latin": "Carcharias taurus", "group": "鲨类"}, {"id": "239", "cn": "乌翅真鲨（黑鳍礁鲨）", "ja": "ツマグロ", "en": "Blacktip reef shark", "latin": "Carcharhinus melanopterus", "group": "鲨类"}, {"id": "234", "cn": "灰三齿鲨（白鳍礁鲨）", "ja": "ネムリブカ", "en": "Whitetip reef shark", "latin": "Triaenodon obesus", "group": "鲨类"}, {"id": "232", "cn": "豹纹鲨", "ja": "トラフザメ", "en": "Zebra shark", "latin": "Stegostoma fasciatum", "group": "鲨类"}, {"id": "227", "cn": "日本须鲨", "ja": "オオセ", "en": "Japanese wobbegong", "latin": "Orectolobus japonicus", "group": "鲨类"}, {"id": "226", "cn": "条纹斑竹鲨", "ja": "イヌザメ", "en": "Brownbanded bambooshark", "latin": "Chiloscyllium punctatum", "group": "鲨类"}, {"id": "233", "cn": "日本异齿鲨", "ja": "ネコザメ", "en": "Japanese bullhead shark", "latin": "Heterodontus japonicus", "group": "鲨类"}, {"id": "231", "cn": "皱唇鲨", "ja": "ドチザメ", "en": "Banded houndshark", "latin": "Triakis scyllium", "group": "鲨类"}, {"id": "238", "cn": "日本半皱唇鲨", "ja": "エイラクブカ", "en": "Japanese topeshark", "latin": "Hemitriakis japanica", "group": "鲨类"}, {"id": "206", "cn": "礁蝠鲼", "ja": "ナンヨウマンタ", "en": "Alfred manta", "latin": "Mobula alfredi", "group": "鳐类"}, {"id": "64", "cn": "日本蝠鲼（棘尾蝠鲼）", "ja": "イトマキエイ", "en": "Spinetail devil ray", "latin": "Mobula mobular", "group": "鳐类"}, {"id": "50", "cn": "斑点鹰鳐", "ja": "マダラトビエイ", "en": "Spotted eagle ray", "latin": "Aetobatus ocellatus", "group": "鳐类"}, {"id": "51", "cn": "爪哇牛鼻鲼", "ja": "ウシバナトビエイ", "en": "Flapnose ray", "latin": "Rhinoptera javanica", "group": "鳐类"}, {"id": "63", "cn": "波口鲎头鳐", "ja": "シノノメサカタザメ", "en": "Bowmouth guitarfish", "latin": "Rhina ancylostoma", "group": "鳐类"}, {"id": "277", "cn": "澳洲尖犁头鳐", "ja": "トンガリサカタザメ", "en": "Bottlenose wedgefish", "latin": "Rhynchobatus australiae", "group": "鳐类"}, {"id": "242", "cn": "豹纹窄尾魟", "ja": "ヒョウモンオトメエイ", "en": "Honeycomb stingray", "latin": "Himantura leoparda", "group": "鳐类"}, {"id": "236", "cn": "斑点尾魟", "ja": "マダラエイ", "en": "Round ribbontail ray", "latin": "Taeniurops meyeni", "group": "鳐类"}, {"id": "52", "cn": "短尾魟", "ja": "ホシエイ", "en": "Short-tail stingray", "latin": "Bathytoshia brevicaudata", "group": "鳐类"}, {"id": "53", "cn": "尖吻土魟", "ja": "ヤジリエイ", "en": "Sharpnose stingray", "latin": "Telatrygon acutirostra", "group": "鳐类"}, {"id": "54", "cn": "粉鞭魟", "ja": "オグロオトメエイ", "en": "Pink whipray", "latin": "Himantura fai", "group": "鳐类"}, {"id": "224", "cn": "赤魟", "ja": "アカエイ", "en": "Whip stingray", "latin": "Hemitrygon akajei", "group": "鳐类"}, {"id": "82", "cn": "翻车鱼", "ja": "マンボウ", "en": "Ocean sunfish", "latin": "Mola mola", "group": "硬骨鱼"}, {"id": "66", "cn": "鞍带石斑鱼", "ja": "タマカイ", "en": "Giant grouper", "latin": "Epinephelus lanceolatus", "group": "硬骨鱼"}, {"id": "65", "cn": "玛拉巴石斑鱼", "ja": "ヤイトハタ", "en": "Malabar grouper", "latin": "Epinephelus malabaricus", "group": "硬骨鱼"}, {"id": "61", "cn": "褐石斑鱼", "ja": "クエ", "en": "Longtooth grouper", "latin": "Epinephelus bruneus", "group": "硬骨鱼"}, {"id": "145", "cn": "裂唇鱼（清洁鱼）", "ja": "ホンソメワケベラ", "en": "Bluestreak cleaner wrasse", "latin": "Labroides dimidiatus", "group": "硬骨鱼"}, {"id": "149", "cn": "长印鱼", "ja": "コバンザメ", "en": "Live sharksucker", "latin": "Echeneis naucrates", "group": "硬骨鱼"}, {"id": "57", "cn": "大眼鲹", "ja": "ギンガメアジ", "en": "Bigeye trevally", "latin": "Caranx sexfasciatus", "group": "硬骨鱼"}, {"id": "56", "cn": "印度羽鳃鲐", "ja": "グルクマ", "en": "Indian mackerel", "latin": "Rastrelliger kanagurta", "group": "硬骨鱼"}, {"id": "58", "cn": "日本竹荚鱼", "ja": "マアジ", "en": "Japanese jack mackerel", "latin": "Trachurus japonicus", "group": "硬骨鱼"}, {"id": "59", "cn": "浪人鲹", "ja": "ロウニンアジ", "en": "Giant trevally", "latin": "Caranx ignobilis", "group": "硬骨鱼"}, {"id": "228", "cn": "蓝鳍鲹", "ja": "カスミアジ", "en": "Bluefin trevally", "latin": "Caranx melampygus", "group": "硬骨鱼"}, {"id": "230", "cn": "双带鲹", "ja": "ツムブリ", "en": "Rainbow runner", "latin": "Elagatis bipinnulata", "group": "硬骨鱼"}, {"id": "229", "cn": "斐氏鲳鲹", "ja": "コバンアジ", "en": "Small spotted dart", "latin": "Trachinotus baillonii", "group": "硬骨鱼"}, {"id": "237", "cn": "卵形鲳鲹", "ja": "マルコバン", "en": "Snubnose pompano", "latin": "Trachinotus blochii", "group": "硬骨鱼"}, {"id": "235", "cn": "东方狐鲣", "ja": "ハガツオ", "en": "Striped bonito", "latin": "Sarda orientalis", "group": "硬骨鱼"}, {"id": "225", "cn": "大眼海鲢", "ja": "イセゴイ", "en": "Indo-Pacific tarpon", "latin": "Megalops cyprinoides", "group": "硬骨鱼"}, {"id": "62", "cn": "驼背笛鲷", "ja": "ヒメフエダイ", "en": "Humpback red snapper", "latin": "Lutjanus gibbus", "group": "硬骨鱼"}, {"id": "189", "cn": "四线笛鲷", "ja": "ヨスジフエダイ", "en": "Common bluestripe snapper", "latin": "Lutjanus kasmira", "group": "硬骨鱼"}, {"id": "113", "cn": "星斑裸颊鲷", "ja": "ハマフエフキ", "en": "Spangled emperor", "latin": "Lethrinus nebulosus", "group": "硬骨鱼"}, {"id": "241", "cn": "雷氏胡椒鲷", "ja": "ヒレグロコショウダイ", "en": "Lesson's thicklip", "latin": "Plectorhinchus lessonii", "group": "硬骨鱼"}].map(row=>[row.id,row])));
+const browse=specimenPicker(species,id=>{
+ history.replaceState({fish:id},'',location.href);
+ location.assign('aquarium.html?follow='+id);
+});
+$('leaveCollection').onclick=()=>$('atlas').close();
+$('atlas').addEventListener('close',()=>{
+ if(location.hash.split('/')[0]==='#species')history.replaceState(null,'',location.pathname+location.search);
+});
+function route(){
+ if(location.hash.split('/')[0]==='#species'){
+   browse.restore(history.state?.fish||location.hash.split('/')[1]);
+   browse.open();return;
+ }
+ if($('atlas').open)$('atlas').close();
+ if(['#gallery','#collection'].includes(location.hash)){
+   lobby.open(location.hash==='#collection');
+   history.replaceState(null,'',location.pathname+location.search);
+   return;
+ }
+ if(location.hash==='#plates'||location.hash.startsWith('#plates/')){
+   const key=location.hash.split('/')[1];
+   show(Math.max(0,plates.findIndex(([id])=>id===key)),false);
+ }else if(at>=0)location.reload();
+}
+route();
+window.addEventListener('hashchange',()=>{lobby.close();route()});
+window.addEventListener('resize',()=>{centerTab();if(compare)comparison(true,slider.value)});
+frame.addEventListener('pointerdown',e=>{
+ if(compare||at<0||!e.isPrimary||e.button!==0||!$('problem').hidden)return;
+ start=[e.clientX,e.clientY];frame.setPointerCapture(e.pointerId);
+});
+frame.addEventListener('pointercancel',()=>{start=null});
+frame.addEventListener('pointerup',e=>{
+ if(!start||!e.isPrimary)return;
+ const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
+ if(!compare&&Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.5)show(at+(dx<0?1:-1));
+});
+document.onkeydown=e=>{
+ if($('atlas').open||lobby.isOpen||$('visitMap').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape'&&compare){comparison(false);$('toggle').focus();return}
+ if(e.target===slider)return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault();show(at<0?(e.key==='ArrowRight'?0:plates.length-1):at+(e.key==='ArrowRight'?1:-1));
+   if(rail.contains(e.target))tabs[at].focus({preventScroll:true});
+ }
+};
+</script></body></html>
