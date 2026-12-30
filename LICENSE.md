@@ -12,11 +12,17 @@ The author's rights in original models, textures, illustrations, exhibition artw
 
 Suggested credit · [Kaiyukan Pacific](https://github.com/ChowChowMan/kaiyukan-pacific) by ChowChowMan, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Changes: describe your edits here.
 
+## Asset provenance · 资产来源
+
+ChowChowMan generated the biological models using personal Meshy credits with the Private option selected. The public runtime files include 43 primary GLBs and 42 additional levels of detail under [lod](docs/assets-lite/lod/). The author used GPT-6.3 Astra to generate the 21 artistic scenes and the site's audio, and for programming assistance.
+
+作者周周人使用个人积分在 Meshy 生成生物模型，生成时选择「私有」。作者使用 GPT-6.3 Astra 生成 21 种艺术展景和站内音频。上文 CC BY-NC 4.0 适用于这些资产中作者有权许可的部分，包括模型的低细节版本。生成平台的可见性设置与本仓库的对外许可是两件事。
+
 ## Third-party material · 第三方内容
 
 - [Three.js](docs/vendor/THREE-LICENSE.txt) and [Draco](docs/vendor/DRACO-LICENSE.txt), including the decoder in docs/assets-lite/draco/, retain their own licenses.
 - See [credits](docs/sources.html) for Poly Haven CC0 materials, photographs, individual authors and source licenses. CC0 materials remain CC0. Reference photographs and aquarium records are not relicensed here.
-- Models were made with Meshy. These grants cover only rights the author holds and can license. No exclusive rights in AI outputs, third-party components, names, logos or trademarks are asserted.
+- These grants cover only rights the author holds and can license. No exclusive rights in AI outputs, third-party components, names, logos or trademarks are asserted.
 
 ## 中文说明
 
