@@ -45,3 +45,14 @@ python -m http.server 8765 --bind 127.0.0.1 --directory docs
 - [运行资产](docs/assets-lite/) 包括 85 个 GLB 文件和 Draco 解码器。图版、光照、音效见 docs 下的 previews、surfaces、lighting、audio。模型编号不等同于物种数量。
 
 第三方素材和软件请查阅[来源与署名](docs/sources.html)及 [vendor](docs/vendor/)。公开展示不代表所有素材都可以任意再分发。制作笔记中的 src 路径仅用于说明原工程结构。
+
+
+## 使用许可 · Licensing
+
+| 内容 | 许可 |
+| --- | --- |
+| 自有代码与复现 Skills / Code and Skills | [MIT](LICENSE-MIT.txt) |
+| 作者有权许可的原创模型、贴图、美术和音频 / Original creative assets | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| 第三方软件与素材 / Third-party works | [各自许可及署名](docs/sources.html) |
+
+[分项许可与署名示例 · Full terms and attribution](LICENSE.md)。如需将整个水族馆用于商业项目，请单独核对资产权限。
